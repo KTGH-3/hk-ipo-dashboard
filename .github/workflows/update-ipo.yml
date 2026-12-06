@@ -1,0 +1,89 @@
+name: 更新港股打新数据
+
+on:
+  schedule:
+    # 每天 UTC 23:10 = 北京 07:10，更新在售新股（轻量，约 2-4 分钟）
+    - cron: '10 23 * * *'
+    # 每周日 UTC 21:00 = 北京周一 05:00，另加一次：重建近 14 个月历史库（较重）
+    - cron: '0 21 * * 0'
+  # 支持在网页上手动点一次
+  workflow_dispatch:
+    inputs:
+      full:
+        description: '同时重建近 14 个月历史库（较慢）'
+        type: boolean
+        default: false
+
+# 提交回仓库 + 部署到 GitHub Pages 都需要权限
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+# 避免两次任务同时跑互相覆盖
+concurrency:
+  group: ipo-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: 检出仓库
+        uses: actions/checkout@v4
+
+      - name: 安装 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: .github/requirements.txt
+
+      - name: 安装依赖
+        run: pip install -r .github/requirements.txt
+
+      - name: 抓取数据并自动评分
+        run: |
+          FULL="${{ github.event.inputs.full }}"
+          CRON="${{ github.event.schedule }}"
+          if [ "$FULL" = "true" ] || [ "$CRON" = "0 21 * * 0" ]; then
+            echo ">> 全量模式：更新在售新股 + 重建历史库（脚本会自动与旧库合并，保留保荐人等字段）"
+            python3 港股打新自动更新.py 45 14
+          else
+            echo ">> 增量模式：仅更新在售新股"
+            python3 港股打新自动更新.py 45 0
+          fi
+
+      - name: 生成站点文件
+        run: |
+          mkdir -p _site
+          cp "港股打新自动评分台.html" _site/index.html
+          cp hk_ipo_data.json _site/hk_ipo_data.json
+          cp hk_ipo_history.json _site/hk_ipo_history.json
+          cp hk_ipo_grey.json _site/hk_ipo_grey.json
+          # 加一个禁止缓存的配置，保证每天更新后访客能立刻看到新数据
+          printf 'User-agent: *\nAllow: /\n' > _site/robots.txt
+          ls -la _site/
+
+      - name: 配置 Pages
+        uses: actions/configure-pages@v5
+
+      - name: 上传 Pages 产物
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: update
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: 部署到 GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
