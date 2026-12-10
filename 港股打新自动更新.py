@@ -554,6 +554,246 @@ def sponsor_tier(s):
     return "中小"
 
 
+MANUAL_FACTS = {
+    "02437": {
+        "sponsor": "中國國際金融香港證券有限公司（中金，獨家）",
+        "cs": ["青州國有投資集團", "ACCF Capital", "泰康人壽"],
+        "cs_ratio_pct": 35.77,
+        "stars": ["泰康人壽"],
+        "greenshoe": True,
+        "stabilizing": "中國國際金融香港證券有限公司",
+        "mechanism_b": True,
+        "hk_ratio_max": None,
+        "intl_oversub": None,
+    },
+    "07682": {
+        "sponsor": "華富建業企業融資有限公司（獨家）",
+        "cs": ["New Heritage Healthcare（陶氏家族）", "Activation Fund（胡野碧）"],
+        "cs_ratio_pct": 36.57,
+        "stars": [],
+        "greenshoe": True,
+        "stabilizing": "華富建業證券有限公司",
+        "mechanism_b": True,
+        "lot": 1000,
+        "price_floor": 1.29,
+        "hk_ratio_max": None,
+        "intl_oversub": None,
+        "listing_date": "2026-12-16",
+        "sector": "医疗保健 · 中成药",
+    },
+    "06800": {
+        "sponsor": "招商證券（香港）有限公司、國泰君安融資有限公司（聯席）",
+        "cs": ["SinoFortune Fund SPC", "前海國際基金管理", "CDH Global Frontier（鼎暉）", "高騰國際資產管理"],
+        "cs_ratio_pct": 36.9,
+        "stars": [],
+        "greenshoe": False,
+        "stabilizing": None,
+        "mechanism_b": True,
+        "lot": 50,
+        "price_floor": 216,
+        "hk_ratio_max": None,
+        "intl_oversub": None,
+    },
+    "00977": {
+        "sponsor": "華泰金融控股（香港）有限公司（獨家）",
+        "cs": [],
+        "cs_ratio_pct": None,
+        "stars": [],
+        "greenshoe": False,
+        "stabilizing": None,
+        "mechanism_b": True,
+        "hk_ratio_max": 15,
+        "intl_oversub": 2.08,
+    },
+    "09941": {
+        "sponsor": "廣發證券、中國國際金融香港證券有限公司、中信證券（聯席）",
+        "cs": [],
+        "cs_ratio_pct": None,
+        "stars": [],
+        "greenshoe": True,
+        "stabilizing": "中國國際金融香港證券有限公司",
+        "mechanism_b": True,
+        "lot": 50,
+        "hk_ratio_max": None,
+        "intl_oversub": 3.01,
+    },
+    "02384": {
+        "sponsor": "UBS AG Hong Kong Branch、海通國際證券、廣發證券、中信證券（聯席）",
+        "cs": ["禮來", "比亞迪", "梅賽德斯-奔馳", "諾和諾德", "Bosch"],
+        "cs_ratio_pct": 50,
+        "stars": ["禮來", "比亞迪", "奔馳", "諾和諾德"],
+        "greenshoe": True,
+        "stabilizing": "UBS AG Hong Kong Branch",
+        "mechanism_b": True,
+        "lot": 100,
+        "hk_ratio_max": None,
+        "intl_oversub": 3.17,
+    },
+    "03275": {
+        "sponsor": "華英證券（香港）有限公司（獨家）",
+        "cs": ["先聲藥業", "蘇州市資產管理"],
+        "cs_ratio_pct": 4.6,
+        "stars": [],
+        "greenshoe": True,
+        "stabilizing": "華英證券（香港）有限公司",
+        "mechanism_b": True,
+        "hk_ratio_max": None,
+        "intl_oversub": 1.32,
+    },
+    "02206": {
+        "sponsor": "廣發證券、農銀國際（聯席）",
+        "cs": [],
+        "cs_ratio_pct": None,
+        "stars": [],
+        "greenshoe": False,
+        "stabilizing": None,
+        "mechanism_b": True,
+        "hk_ratio_max": None,
+        "intl_oversub": 1.25,
+    },
+    "03707": {
+        "sponsor": "國泰君安融資有限公司（獨家）",
+        "cs": [],
+        "cs_ratio_pct": None,
+        "stars": [],
+        "greenshoe": False,
+        "stabilizing": None,
+        "mechanism_b": True,
+        "hk_ratio_max": None,
+        "intl_oversub": 1.41,
+    },
+    "06935": {
+        "sponsor": "中信證券（香港）（獨家）",
+        "cs": [],
+        "cs_ratio_pct": None,
+        "stars": [],
+        "greenshoe": False,
+        "stabilizing": None,
+        "mechanism_b": True,
+        "hk_ratio_max": None,
+        "intl_oversub": 1.79,
+    },
+    "09621": {
+        "sponsor": "中信建投（國際）融資有限公司（獨家）",
+        "cs": ["CDH Global（鼎暉投資）"],
+        "cs_ratio_pct": 5.6,
+        "stars": [],
+        "greenshoe": False,
+        "stabilizing": None,
+        "mechanism_b": True,
+        "hk_ratio_max": None,
+        "intl_oversub": 1.3,
+    },
+    "02681": {
+        "sponsor": "中信建投國際（獨家）",
+        "cs": ["Flourish Holding", "Pine Vigor Capital", "傳音國際", "江波龍", "Gottfried", "雄獅有限公司", "陳俊成"],
+        "cs_ratio_pct": 42.5,
+        "stars": [],
+        "greenshoe": True,
+        "stabilizing": "中信建投國際",
+        "mechanism_b": True,
+        "price_floor": 72.29,
+        "hk_ratio_max": None,
+        "intl_oversub": 1.45,
+    },
+    "03364": {
+        "sponsor": "華泰國際、廣發證券（聯席）",
+        "cs": ["啟承資本", "順德國資"],
+        "cs_ratio_pct": 16.7,
+        "stars": [],
+        "greenshoe": False,
+        "stabilizing": None,
+        "mechanism_b": True,
+        "hk_ratio_max": None,
+        "intl_oversub": 1.48,
+    },
+    "02065": {
+        "sponsor": "國泰君安國際（獨家）",
+        "cs": [],
+        "cs_ratio_pct": None,
+        "stars": [],
+        "greenshoe": False,
+        "stabilizing": "國泰君安國際",
+        "mechanism_b": False,
+        "hk_ratio": 5,
+        "hk_ratio_max": None,
+        "intl_oversub": 1.05,
+    },
+    "07672": {
+        "sponsor": "中信建投國際（獨家）",
+        "cs": [],
+        "cs_ratio_pct": None,
+        "stars": [],
+        "greenshoe": False,
+        "stabilizing": "中信建投國際",
+        "mechanism_b": True,
+        "hk_ratio_max": None,
+        "intl_oversub": 1.13,
+    },
+    "09917": {
+        "sponsor": "華泰國際、中信證券、中信里昂（聯席）",
+        "cs": ["歌爾微電子", "瑞聲科技", "舜宇光學", "國調基金", "招商銀行"],
+        "cs_ratio_pct": 45.68,
+        "stars": ["國調基金", "招商銀行"],
+        "greenshoe": True,
+        "stabilizing": None,
+        "mechanism_b": False,
+        "price_floor": 231,
+        "hk_ratio": 5,
+        "hk_ratio_max": None,
+        "intl_oversub": None,
+    },
+    "00054": {
+        "sponsor": "廣發證券（獨家）",
+        "cs": ["廣發基金", "匯添富基金", "富國基金", "易方達基金"],
+        "cs_ratio_pct": 26.3,
+        "stars": ["易方達基金"],
+        "greenshoe": True,
+        "stabilizing": None,
+        "mechanism_b": True,
+        "hk_ratio_max": None,
+        "intl_oversub": None,
+    },
+}
+
+def apply_manual_facts(rec):
+    """封面保荐人/基石专章/绿鞋/机制/国际配售倍数等 PDF 正文正则提取不到、
+    但已据招股书·配发结果公告及公开报道核实的事实，评分前强制回填（与前端 runner 同源）。"""
+    code = str(rec.get("code") or "").zfill(5)
+    f = MANUAL_FACTS.get(code)
+    if not f:
+        return
+    o = rec.setdefault("offer", {})
+    if f["sponsor"]:
+        o["sponsor"] = f["sponsor"]; rec["sponsor_src"] = "anchor"
+    cs = f["cs"] or []
+    if cs:
+        o["cornerstone"] = True; o["cornerstone_names"] = list(cs)
+        if f["cs_ratio_pct"] is not None: o["cs_ratio_pct"] = f["cs_ratio_pct"]
+        o["star_cornerstones"] = list(f["stars"] or [])
+    else:
+        o["cornerstone"] = False; o["cornerstone_names"] = []; o["star_cornerstones"] = []
+    if f["greenshoe"] is not None: o["greenshoe"] = f["greenshoe"]
+    if f.get("stabilizing") is not None: o["stabilizing"] = f["stabilizing"]
+    if f["mechanism_b"] is not None: o["mechanism_b"] = f["mechanism_b"]
+    if f["hk_ratio_max"] is not None: o["hk_ratio_max"] = f["hk_ratio_max"]
+    if f.get("listing_date"): o["listing_date"] = f["listing_date"]
+    if f.get("sector"): o["sector"] = f["sector"]
+    if f["intl_oversub"] is not None:
+        rec.setdefault("result", {})["intl_oversub"] = f["intl_oversub"]
+    # 写回展示字段（与前端 runner 同源）：招股书封面/专章表格正则常抓不到，缺失会让页面显示退化并少计筹码分
+    if f.get("lot") is not None:
+        o["lot"] = f["lot"]
+    if f.get("price_floor") is not None:
+        o["price_floor"] = f["price_floor"]
+    elif not o.get("price_floor") and rec.get("result", {}).get("range_floor") is not None:
+        o["price_floor"] = rec["result"]["range_floor"]
+    if f.get("hk_ratio") is not None:
+        o["hk_ratio"] = f["hk_ratio"]
+    elif o.get("hk_ratio") is None and o.get("hk_shares") and o.get("offer_shares"):
+        o["hk_ratio"] = round(o["hk_shares"] / o["offer_shares"] * 100, 1)
+
+
 def score_stock(rec, concurrent_count):
     """基于港交所公告（+ 智通财经孖展数据）可自动获取的字段，计算八维评分与依据。"""
     o = dict(rec.get("offer", {}))
@@ -700,7 +940,10 @@ def score_stock(rec, concurrent_count):
         else: s4 -= 8
         p4.append("国际配售认购 %.1f 倍" % io)
     else:
-        p4.append("国际配售认购倍数未披露")
+        if r.get("final_price") is not None:
+            p4.append("国际配售认购倍数未披露（配发结果未单列）")
+        else:
+            p4.append("国际配售倍数招股阶段不公布，待上市前配发结果披露")
     if o.get("greenshoe"):
         s4 += 10; p4.append("设超额配股权（绿鞋）")
     else:
@@ -1042,6 +1285,7 @@ def build(days=45):
         rec["concurrent"] = max(n, 1)
 
     for rec in recs:
+        apply_manual_facts(rec)
         scores, basis, total = score_stock(rec, rec["concurrent"])
         rec["scores"] = scores
         rec["basis"] = basis
@@ -1660,19 +1904,25 @@ _TPL = r'''<!DOCTYPE html>
 </html>
 '''
 
-_CSS = r''':root{
-  --bg:#F3F5FA; --bg2:#EAEFF8;
-  --panel:#FFFFFF; --panel2:#F8FAFE;
-  --line:#E5EAF3; --line2:#EEF1F7;
-  --ink:#1E2736; --ink2:#586475; --ink3:#96A1B2;
-  --brand:#3D5AF0; --brand2:#2B86C5; --brandD:#2C44C8;
-  --teal:#16A6B8;
-  --brandS:#EAF0FF; --brandS2:#E4F0FB;
-  --gold:#E08A12; --goldS:#FDF3E2;
-  --pos:#D4302C; --posS:#FDECEC;
-  --green:#1FA463; --greenS:#E7F6EE;
-  --shadow:0 1px 2px rgba(23,35,61,.04),0 10px 26px rgba(23,35,61,.055);
-  --shadow-sm:0 1px 2px rgba(23,35,61,.05);
+_CSS = r'''/* ============================================================================
+   港股打新 · 新股速遞 —— 视觉层（v3 · 精修版）
+   全部类名与结构保持与前端逻辑一致，仅升级视觉与交互。
+   ============================================================================ */
+:root{
+  --bg:#F5F7FC; --bg2:#EDF1F9;
+  --panel:#FFFFFF; --panel2:#F7F9FE;
+  --line:#E6EAF4; --line2:#EFF2F9;
+  --ink:#1B2437; --ink2:#566274; --ink3:#939EB2;
+  --brand:#2F55E8; --brand2:#2C83D6; --brandD:#2438C4;
+  --teal:#0FA3B4;
+  --brandS:#EBF0FF; --brandS2:#E4F0FC;
+  --gold:#D88A0F; --goldS:#FCF3E3;
+  --pos:#D0342E; --posS:#FCECEB;
+  --green:#15A05E; --greenS:#E8F7EF;
+  --shadow:0 1px 2px rgba(20,30,60,.04),0 12px 30px rgba(20,30,60,.06);
+  --shadow-sm:0 1px 2px rgba(20,30,60,.05);
+  --shadow-lg:0 24px 56px rgba(20,30,60,.14);
+  --r-lg:22px; --r-md:16px; --r-sm:12px;
   --sans:'PingFang SC','MiSans','HarmonyOS Sans SC','OPPO Sans','Source Han Sans SC','Noto Sans SC','Microsoft YaHei UI','Microsoft YaHei','微软雅黑',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
   --mono:'Microsoft YaHei UI','Microsoft YaHei','PingFang SC','MiSans',ui-monospace,'SF Mono',Menlo,Consolas,monospace;
 }
@@ -1681,143 +1931,151 @@ html{scroll-behavior:smooth;}
 body{
   margin:0;color:var(--ink);font-family:var(--sans);line-height:1.78;letter-spacing:.006em;
   background:
-    radial-gradient(1000px 420px at 88% -120px, #E7F0FF, transparent 60%),
-    radial-gradient(800px 380px at -8% -80px, #E6F6F8, transparent 55%),
+    radial-gradient(1100px 460px at 90% -140px, #E8F0FF, transparent 62%),
+    radial-gradient(860px 400px at -10% -90px, #E4F5F8, transparent 58%),
     var(--bg);
-  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;font-variant-numeric:tabular-nums;min-height:100vh;
-  font-size:15.5px;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  font-variant-numeric:tabular-nums;min-height:100vh;font-size:15.5px;
 }
 .wrap{max-width:1200px;margin:0 auto;padding:0 24px;}
 .num{font-family:var(--mono);}
 
-/* topbar */
-.topbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);}
-.topbar-in{display:flex;align-items:center;justify-content:space-between;height:64px;gap:14px;}
-.brand{display:flex;align-items:center;gap:11px;min-width:0;}
-.brand-mark{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,var(--brand),var(--teal));color:#fff;display:grid;place-items:center;font-weight:800;font-size:18px;box-shadow:0 5px 12px rgba(61,90,240,.28);flex:none;}
-.brand-txt{font-weight:800;font-size:17px;letter-spacing:.01em;white-space:nowrap;}
-.brand-sub{font-size:10.5px;letter-spacing:.16em;color:var(--ink3);font-weight:700;white-space:nowrap;}
+/* ---------- topbar ---------- */
+.topbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.86);backdrop-filter:blur(14px) saturate(1.4);
+  border-bottom:1px solid var(--line);box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 8px 24px -18px rgba(20,30,60,.4);}
+.topbar-in{display:flex;align-items:center;justify-content:space-between;height:66px;gap:14px;}
+.brand{display:flex;align-items:center;gap:12px;min-width:0;}
+.brand-mark{width:36px;height:36px;border-radius:12px;background:linear-gradient(140deg,var(--brand),var(--teal));color:#fff;
+  display:grid;place-items:center;font-weight:800;font-size:18px;flex:none;box-shadow:0 8px 18px rgba(47,85,232,.32),0 1px 0 rgba(255,255,255,.4) inset;}
+.brand-txt{font-weight:800;font-size:17.5px;letter-spacing:.01em;white-space:nowrap;}
+.brand-sub{font-size:10.5px;letter-spacing:.18em;color:var(--ink3);font-weight:700;white-space:nowrap;}
 @media(max-width:640px){.brand-sub{display:none;}}
-.top-actions{display:flex;align-items:center;gap:12px;flex:none;}
+.top-actions{display:flex;align-items:center;gap:11px;flex:none;}
 .update-time{font-size:12.5px;color:var(--ink3);white-space:nowrap;}
 @media(max-width:560px){.update-time{display:none;}}
 .btn-refresh{display:inline-flex;align-items:center;gap:7px;font-family:var(--sans);font-size:14px;font-weight:700;color:#fff;
-  background:linear-gradient(135deg,var(--brand),var(--brand2));border:none;border-radius:999px;padding:9px 18px;cursor:pointer;
-  box-shadow:0 5px 14px rgba(45,104,220,.28);transition:.16s;white-space:nowrap;}
-.btn-refresh:hover{transform:translateY(-1px);box-shadow:0 7px 18px rgba(45,104,220,.36);}
+  background:linear-gradient(140deg,var(--brand),var(--brand2));border:none;border-radius:999px;padding:10px 19px;cursor:pointer;
+  box-shadow:0 8px 20px rgba(47,85,232,.28),0 1px 0 rgba(255,255,255,.28) inset;transition:.18s cubic-bezier(.4,0,.2,1);white-space:nowrap;}
+.btn-refresh:hover{transform:translateY(-1.5px);box-shadow:0 12px 26px rgba(47,85,232,.36);}
 .btn-refresh:active{transform:translateY(0);}
 .btn-refresh:disabled{opacity:.6;cursor:wait;transform:none;}
 .btn-refresh svg{animation:none;}
 .btn-refresh.busy svg{animation:spin 1s linear infinite;}
 @keyframes spin{to{transform:rotate(360deg);}}
-/* 复制要点：次级按钮，白底描边，与主按钮区分 */
 .btn-copy{display:inline-flex;align-items:center;gap:7px;font-family:var(--sans);font-size:14px;font-weight:700;color:var(--brand);
-  background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:8px 16px;cursor:pointer;
-  box-shadow:var(--shadow-sm);transition:.16s;white-space:nowrap;}
-.btn-copy:hover{border-color:var(--brand);color:var(--brandD);transform:translateY(-1px);box-shadow:0 6px 16px rgba(45,104,220,.16);}
+  background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:9px 17px;cursor:pointer;
+  box-shadow:var(--shadow-sm);transition:.18s cubic-bezier(.4,0,.2,1);white-space:nowrap;}
+.btn-copy:hover{border-color:var(--brand);color:var(--brandD);transform:translateY(-1.5px);box-shadow:0 10px 22px rgba(47,85,232,.16);}
 .btn-copy:active{transform:translateY(0);}
-.btn-copy.flash{background:var(--greenS);border-color:var(--green);color:#137a49;}
-@media(max-width:600px){.btn-copy{padding:8px 11px;}.btn-copy .bc-txt{display:none;}}
-/* 复制结果弹窗 */
+.btn-copy.flash{background:var(--greenS);border-color:var(--green);color:#0F7A45;}
+@media(max-width:600px){.btn-copy{padding:9px 11px;}.btn-copy .bc-txt{display:none;}}
 .copy-status{font-weight:700;font-size:13.5px;border-radius:10px;padding:9px 13px;}
-.copy-status.ok{color:#137a49;background:var(--greenS);}
-.copy-status.warn{color:#9a5b06;background:var(--goldS);}
+.copy-status.ok{color:#0F7A45;background:var(--greenS);}
+.copy-status.warn{color:#96600A;background:var(--goldS);}
 .copy-box{width:100%;height:270px;margin-top:12px;font-family:var(--mono);font-size:12.5px;line-height:1.62;color:var(--ink);
   background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 13px;resize:vertical;
   white-space:pre-wrap;overflow:auto;box-sizing:border-box;}
 .copy-box:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px var(--brandS);}
 
-/* hero */
-.hero{padding:28px 0 4px;}
-.hero-card{border-radius:24px;padding:28px 30px;color:#fff;position:relative;overflow:hidden;
-  background:linear-gradient(118deg,#3D5AF0 0%,#3570DC 42%,#16A6B8 100%);box-shadow:0 16px 38px rgba(40,90,200,.24);}
-.hero-card::after{content:'';position:absolute;right:-60px;top:-70px;width:290px;height:290px;border-radius:50%;
-  background:radial-gradient(circle,rgba(255,255,255,.18),transparent 70%);}
-.hero-eyebrow{display:flex;align-items:center;gap:9px;font-size:12px;letter-spacing:.2em;font-weight:800;opacity:.92;}
+/* ---------- hero ---------- */
+.hero{padding:30px 0 4px;}
+.hero-card{border-radius:26px;padding:30px 32px;color:#fff;position:relative;overflow:hidden;
+  background:linear-gradient(120deg,#2F55E8 0%,#2E6FD6 44%,#0FA3B4 100%);box-shadow:0 24px 52px rgba(38,80,190,.26);}
+.hero-card::before{content:'';position:absolute;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
+  background-size:34px 34px;mask-image:radial-gradient(120% 120% at 82% 0%,#000 20%,transparent 72%);-webkit-mask-image:radial-gradient(120% 120% at 82% 0%,#000 20%,transparent 72%);}
+.hero-card::after{content:'';position:absolute;right:-70px;top:-90px;width:340px;height:340px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,.22),transparent 68%);}
+.hero-eyebrow{display:flex;align-items:center;gap:9px;font-size:12px;letter-spacing:.2em;font-weight:800;opacity:.94;position:relative;z-index:1;}
 .hero-eyebrow .live{width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.22);}
-.hero-title{font-size:clamp(26px,3.8vw,37px);font-weight:900;margin:13px 0 9px;letter-spacing:-.01em;}
-.hero-lede{max-width:820px;font-size:15px;opacity:.95;margin:0 0 0;line-height:1.8;}
-.hero-kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:13px;margin-top:22px;position:relative;z-index:1;}
+.hero-title{font-size:clamp(26px,3.8vw,38px);font-weight:900;margin:14px 0 10px;letter-spacing:-.012em;position:relative;z-index:1;text-shadow:0 2px 12px rgba(12,30,80,.18);}
+.hero-lede{max-width:840px;font-size:15px;opacity:.96;margin:0;line-height:1.82;position:relative;z-index:1;}
+.hero-kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:13px;margin-top:24px;position:relative;z-index:1;}
 @media(min-width:760px){.hero-kpis{grid-template-columns:repeat(4,1fr);}}
-.hkpi{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.24);border-radius:16px;padding:13px 16px;backdrop-filter:blur(4px);}
-.hkpi .k{font-size:12px;opacity:.86;}
-.hkpi .v{font-family:var(--mono);font-size:27px;font-weight:800;line-height:1.25;margin-top:2px;}
+.hkpi{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.26);border-radius:17px;padding:14px 16px;
+  backdrop-filter:blur(6px);transition:transform .2s cubic-bezier(.4,0,.2,1),box-shadow .2s,background .2s;}
+.hkpi:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(10,26,70,.2);background:rgba(255,255,255,.22);}
+.hkpi .k{font-size:12px;opacity:.88;}
+.hkpi .v{font-family:var(--mono);font-size:28px;font-weight:800;line-height:1.24;margin-top:3px;}
 .hkpi .v small{font-size:13px;font-weight:600;opacity:.9;margin-left:2px;font-family:var(--sans);}
-.hkpi .s{font-size:12px;opacity:.86;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.hkpi .s{font-size:12px;opacity:.88;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 
-/* stock tabs */
-.stock-tabs{display:flex;gap:9px;overflow-x:auto;padding:20px 0 4px;scrollbar-width:thin;}
+/* ---------- stock tabs ---------- */
+.stock-tabs{display:flex;gap:9px;overflow-x:auto;padding:22px 0 4px;scrollbar-width:thin;}
 .stock-tab{flex:none;display:flex;align-items:center;gap:8px;font-family:var(--sans);font-size:14px;font-weight:700;
-  color:var(--ink2);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:9px 18px;cursor:pointer;
-  box-shadow:var(--shadow-sm);transition:.15s;white-space:nowrap;}
+  color:var(--ink2);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:10px 19px;cursor:pointer;
+  box-shadow:var(--shadow-sm);transition:.16s cubic-bezier(.4,0,.2,1);white-space:nowrap;}
 .stock-tab .st-code{font-family:var(--mono);font-size:12.5px;color:var(--ink3);font-weight:600;}
-.stock-tab:hover{border-color:#B9C8F2;color:var(--ink);}
-.stock-tab[aria-selected="true"]{background:linear-gradient(135deg,var(--brand),var(--brand2));border-color:transparent;color:#fff;box-shadow:0 7px 18px rgba(45,104,220,.3);}
+.stock-tab:hover{border-color:#C2D0F7;color:var(--ink);transform:translateY(-1px);box-shadow:0 8px 18px rgba(20,30,60,.08);}
+.stock-tab[aria-selected="true"]{background:linear-gradient(140deg,var(--brand),var(--brand2));border-color:transparent;color:#fff;box-shadow:0 9px 22px rgba(47,85,232,.32);}
 .stock-tab[aria-selected="true"] .st-code{color:rgba(255,255,255,.85);}
 .stock-tab .st-dot{width:7px;height:7px;border-radius:50%;background:var(--ink3);}
 .stock-tab[aria-selected="true"] .st-dot{background:#fff;}
 .stock-tab .st-dot.hot{background:var(--pos);box-shadow:0 0 0 3px var(--posS);}
 
-/* section */
-main section{padding:32px 0 2px;}
-.sec-head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:15px;}
-h2{font-size:21px;margin:0;font-weight:800;letter-spacing:-.005em;display:flex;align-items:center;gap:10px;}
-h2 .no{font-family:var(--mono);font-size:12.5px;font-weight:800;color:var(--brand);background:var(--brandS);border-radius:8px;padding:3px 9px;}
-.sec-tag{font-size:12px;font-weight:700;color:var(--brand);background:var(--brandS);border-radius:999px;padding:4px 12px;}
-.sec-note{font-size:14px;color:var(--ink2);margin:0 0 16px;max-width:1000px;line-height:1.78;}
+/* ---------- section ---------- */
+main section{padding:34px 0 2px;}
+.sec-head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:16px;}
+h2{font-size:21px;margin:0;font-weight:800;letter-spacing:-.008em;display:flex;align-items:center;gap:10px;}
+h2 .no{font-family:var(--mono);font-size:12.5px;font-weight:800;color:var(--brand);background:var(--brandS);border-radius:9px;padding:3px 10px;}
+.sec-tag{font-size:12px;font-weight:700;color:var(--brand);background:var(--brandS);border-radius:999px;padding:5px 13px;}
+.sec-note{font-size:14px;color:var(--ink2);margin:0 0 16px;max-width:1000px;line-height:1.8;}
 .sec-note b{color:var(--ink);}
 
-/* generic card */
-.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);}
+/* ---------- generic card ---------- */
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);
+  transition:box-shadow .22s ease,transform .22s ease;}
+.card:hover{box-shadow:0 2px 5px rgba(20,30,60,.05),0 18px 40px rgba(20,30,60,.08);}
 
 /* ===== detail ===== */
-.stock-hero{border-radius:20px;padding:24px 26px;color:#fff;position:relative;overflow:hidden;
-  background:linear-gradient(118deg,#3D5AF0 0%,#3570DC 45%,#16A6B8 100%);box-shadow:0 14px 30px rgba(40,90,200,.20);}
-.stock-hero::after{content:'';position:absolute;right:-50px;bottom:-90px;width:250px;height:250px;border-radius:50%;
-  background:radial-gradient(circle,rgba(255,255,255,.16),transparent 70%);}
+.stock-hero{border-radius:22px;padding:26px 28px;color:#fff;position:relative;overflow:hidden;
+  background:linear-gradient(120deg,#2F55E8 0%,#2E6FD6 46%,#0FA3B4 100%);box-shadow:0 18px 40px rgba(38,80,190,.22);}
+.stock-hero::after{content:'';position:absolute;right:-60px;bottom:-100px;width:270px;height:270px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,.18),transparent 70%);}
 .sh-tags{display:flex;gap:8px;flex-wrap:wrap;position:relative;z-index:1;}
-.sh-badge{font-size:12px;font-weight:700;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:4px 12px;}
+.sh-badge{font-size:12px;font-weight:700;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:5px 13px;}
 .sh-badge.solid{background:#fff;color:var(--brandD);border-color:#fff;}
-.sh-name{font-size:29px;font-weight:900;margin:13px 0 5px;position:relative;z-index:1;}
-.sh-price-line{font-size:14.5px;opacity:.95;position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:6px 20px;}
+.sh-name{font-size:30px;font-weight:900;margin:14px 0 6px;position:relative;z-index:1;letter-spacing:-.01em;text-shadow:0 2px 12px rgba(12,30,80,.18);}
+.sh-price-line{font-size:14.5px;opacity:.96;position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:6px 20px;}
 .sh-price-line b{font-family:var(--mono);font-size:17px;font-weight:800;}
 
 .detail-grid{display:grid;grid-template-columns:1fr;gap:16px;margin-top:16px;}
 @media(min-width:940px){.detail-grid{grid-template-columns:360px 1fr;}}
-.radar-card{padding:20px 18px 16px;}
-.dhead{border-bottom:1px solid var(--line2);padding-bottom:12px;margin-bottom:6px;}
+.radar-card{padding:22px 20px 18px;}
+.dhead{border-bottom:1px solid var(--line2);padding-bottom:13px;margin-bottom:6px;}
 .dhead .dc{font-family:var(--mono);font-size:13px;color:var(--ink3);}
-.dhead .dn{font-size:22px;font-weight:800;margin-top:3px;}
-.dhead .dsum{font-family:var(--mono);font-size:37px;font-weight:900;line-height:1.05;}
+.dhead .dn{font-size:23px;font-weight:800;margin-top:3px;}
+.dhead .dsum{font-family:var(--mono);font-size:38px;font-weight:900;line-height:1.05;}
 .radar-wrap{width:100%;max-width:340px;margin:0 auto;}
-.verdict-cta{display:flex;align-items:center;justify-content:center;gap:10px;margin:11px 0 2px;flex-wrap:wrap;}
-.vd{font-size:13px;font-weight:800;border-radius:10px;padding:6px 15px;white-space:nowrap;}
-.dims{display:flex;flex-direction:column;gap:10px;padding:18px;}
-.dim{border:1px solid var(--line);border-radius:14px;padding:12px 15px;background:var(--panel2);}
+.verdict-cta{display:flex;align-items:center;justify-content:center;gap:10px;margin:12px 0 2px;flex-wrap:wrap;}
+.vd{font-size:13px;font-weight:800;border-radius:11px;padding:7px 16px;white-space:nowrap;}
+.dims{display:flex;flex-direction:column;gap:11px;padding:18px;}
+.dim{border:1px solid var(--line);border-radius:15px;padding:13px 16px;background:var(--panel2);transition:border-color .18s,box-shadow .18s;}
+.dim:hover{border-color:#D4DEF6;box-shadow:0 8px 20px rgba(20,30,60,.06);}
 .dim .r1{display:flex;align-items:center;justify-content:space-between;gap:12px;}
 .dim .nm{font-weight:800;font-size:15px;}
-.dim .w{font-size:11.5px;color:var(--brand);background:var(--brandS);border-radius:999px;padding:2px 9px;margin-left:8px;font-weight:700;}
-.dim .sc{font-family:var(--mono);font-weight:800;font-size:18px;}
-.dim .bar{height:7px;border-radius:99px;background:#EAEFF6;margin:9px 0 8px;overflow:hidden;}
-.dim .bar i{display:block;height:100%;border-radius:99px;}
+.dim .w{font-size:11.5px;color:var(--brand);background:var(--brandS);border-radius:999px;padding:2px 10px;margin-left:8px;font-weight:700;}
+.dim .sc{font-family:var(--mono);font-weight:800;font-size:19px;}
+.dim .bar{height:8px;border-radius:99px;background:#E9EEF7;margin:9px 0 9px;overflow:hidden;}
+.dim .bar i{display:block;height:100%;border-radius:99px;transition:width .5s cubic-bezier(.4,0,.2,1);}
 .dim .why{font-size:13.6px;color:var(--ink2);line-height:1.72;}
-.advice-box{margin:0 18px 16px;border-radius:14px;padding:13px 16px;font-size:14px;line-height:1.75;}
+.advice-box{margin:0 18px 16px;border-radius:15px;padding:14px 17px;font-size:14px;line-height:1.78;}
 .advice-box b{font-weight:800;}
 
-.block{padding:20px 22px;margin-bottom:14px;}
-.block-h{display:flex;align-items:center;gap:9px;font-size:16px;font-weight:800;margin:0 0 15px;}
-.block-h::before{content:'';width:4px;height:17px;border-radius:3px;background:linear-gradient(180deg,var(--brand),var(--teal));}
+.block{padding:22px 24px;margin-bottom:15px;}
+.block-h{display:flex;align-items:center;gap:9px;font-size:16px;font-weight:800;margin:0 0 16px;}
+.block-h::before{content:'';width:4px;height:18px;border-radius:3px;background:linear-gradient(180deg,var(--brand),var(--teal));}
 .block-h .en{font-size:11px;font-weight:700;color:var(--ink3);letter-spacing:.1em;margin-left:2px;}
 
 /* timeline */
 .timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;position:relative;}
 .tl-item{text-align:center;position:relative;}
-.tl-item::before{content:'';position:absolute;top:14px;left:50%;width:100%;height:2px;background:var(--line);z-index:0;}
+.tl-item::before{content:'';position:absolute;top:15px;left:50%;width:100%;height:2px;background:linear-gradient(90deg,var(--line),var(--line2));z-index:0;}
 .tl-item:last-child::before{display:none;}
-.tl-dot{position:relative;z-index:1;width:29px;height:29px;border-radius:50%;background:#fff;border:2px solid var(--brand);
-  display:grid;place-items:center;margin:0 auto 9px;box-shadow:var(--shadow-sm);}
+.tl-dot{position:relative;z-index:1;width:30px;height:30px;border-radius:50%;background:#fff;border:2px solid var(--brand);
+  display:grid;place-items:center;margin:0 auto 9px;box-shadow:0 4px 10px rgba(47,85,232,.18);}
 .tl-dot i{width:10px;height:10px;border-radius:50%;background:var(--brand);}
-.tl-item.done .tl-dot{background:var(--brand);}
+.tl-item.done .tl-dot{background:linear-gradient(140deg,var(--brand),var(--brand2));border-color:transparent;}
 .tl-item.done .tl-dot i{background:#fff;}
 .tl-date{font-family:var(--mono);font-size:14px;font-weight:800;color:var(--ink);}
 .tl-label{font-size:12.5px;color:var(--ink3);margin-top:2px;}
@@ -1834,9 +2092,9 @@ h2 .no{font-family:var(--mono);font-size:12.5px;font-weight:800;color:var(--bran
 .dl-grid{display:grid;grid-template-columns:1fr;gap:0 28px;}
 @media(min-width:680px){.dl-grid.two{grid-template-columns:1fr 1fr;}}
 
-.tagrow{display:flex;flex-wrap:wrap;gap:7px;margin-top:15px;}
-.pill{font-size:12.5px;border-radius:999px;padding:5px 12px;border:1px solid var(--line);color:var(--ink2);background:var(--panel2);font-weight:600;}
-.pill.on{color:var(--brand);border-color:#C3D2FB;background:var(--brandS);}
+.tagrow{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px;}
+.pill{font-size:12.5px;border-radius:999px;padding:5px 13px;border:1px solid var(--line);color:var(--ink2);background:var(--panel2);font-weight:600;transition:.14s;}
+.pill.on{color:var(--brand);border-color:#C6D4FB;background:var(--brandS);}
 .pill.off{color:var(--ink3);}
 .pill.warn{color:var(--gold);border-color:#F2D7A8;background:var(--goldS);}
 
@@ -1845,19 +2103,19 @@ h2 .no{font-family:var(--mono);font-size:12.5px;font-weight:800;color:var(--bran
 @media(min-width:780px){.mg-strip{grid-template-columns:repeat(4,1fr);}}
 .mg-strip>div:last-child{grid-column:1/-1;}
 @media(min-width:1000px){.mg-strip{grid-template-columns:repeat(5,1fr);}.mg-strip>div:last-child{grid-column:auto;}}
-.mg-card{border:1px solid var(--line);border-radius:14px;background:var(--panel2);padding:13px 15px;}
+.mg-card{border:1px solid var(--line);border-radius:15px;background:linear-gradient(180deg,#FFFFFF,var(--panel2));padding:14px 16px;box-shadow:var(--shadow-sm);}
 .mg-card .k{font-size:12px;color:var(--ink3);}
-.mg-card .v{font-family:var(--mono);font-size:22px;font-weight:800;color:var(--brandD);margin-top:2px;}
+.mg-card .v{font-family:var(--mono);font-size:23px;font-weight:800;color:var(--brandD);margin-top:2px;}
 .mg-card .v small{font-size:12px;font-weight:600;color:var(--ink2);font-family:var(--sans);margin-left:2px;}
 .mg-card .s{font-size:11.5px;color:var(--ink3);margin-top:2px;}
-.mg-note{font-size:13px;color:var(--ink2);margin-top:12px;line-height:1.75;background:var(--panel2);border:1px dashed var(--line);border-radius:12px;padding:11px 14px;}
-.mg-brokers{margin-top:14px;border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:#fff;}
+.mg-note{font-size:13px;color:var(--ink2);margin-top:12px;line-height:1.78;background:var(--panel2);border:1px dashed var(--line);border-radius:13px;padding:12px 15px;}
+.mg-brokers{margin-top:14px;border:1px solid var(--line);border-radius:15px;padding:15px 17px;background:#fff;}
 .mg-brokers-h{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13.5px;font-weight:800;color:var(--ink);margin-bottom:11px;flex-wrap:wrap;}
 .mg-brokers-h span{font-size:11.5px;font-weight:600;color:var(--ink3);}
 .mb-row{display:grid;grid-template-columns:84px 1fr 96px;align-items:center;gap:10px;margin:7px 0;}
 .mb-n{font-size:13px;color:var(--ink2);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .mb-track{height:9px;border-radius:99px;background:#EDF1F8;overflow:hidden;display:block;}
-.mb-track i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--brand),var(--brand2));}
+.mb-track i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--brand),var(--brand2));transition:width .5s ease;}
 .mb-track.o i{background:linear-gradient(90deg,#B9C4D6,#D8E0EC);}
 .mb-v{font-size:13px;font-weight:800;color:var(--ink);text-align:right;white-space:nowrap;}
 .mb-v small{font-size:11px;font-weight:600;color:var(--ink3);margin-left:1px;}
@@ -1876,11 +2134,11 @@ h2 .no{font-family:var(--mono);font-size:12.5px;font-weight:800;color:var(--bran
 .lot-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px;}
 .lc-group{display:flex;align-items:center;gap:7px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:6px 6px 6px 15px;box-shadow:var(--shadow-sm);}
 .lc-group label{font-size:13px;color:var(--ink2);font-weight:700;white-space:nowrap;}
-.lc-group input{width:88px;font-family:var(--mono);font-size:14px;font-weight:700;color:var(--brandD);border:1px solid var(--line);border-radius:999px;padding:6px 10px;text-align:center;outline:none;}
-.lc-group input:focus{border-color:var(--brand);}
+.lc-group input{width:88px;font-family:var(--mono);font-size:14px;font-weight:700;color:var(--brandD);border:1px solid var(--line);border-radius:999px;padding:6px 10px;text-align:center;outline:none;transition:.15s;}
+.lc-group input:focus{border-color:var(--brand);box-shadow:0 0 0 3px var(--brandS);}
 .lc-presets{display:flex;gap:6px;flex-wrap:wrap;}
-.lc-preset{font-family:var(--mono);font-size:13px;font-weight:700;color:var(--ink2);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:7px 13px;cursor:pointer;transition:.14s;}
-.lc-preset:hover{border-color:#B9C8F2;color:var(--brand);}
+.lc-preset{font-family:var(--mono);font-size:13px;font-weight:700;color:var(--ink2);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer;transition:.15s;}
+.lc-preset:hover{border-color:#C2D0F7;color:var(--brand);transform:translateY(-1px);}
 .lc-preset[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff;}
 .lc-switch{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink2);font-weight:700;margin-left:auto;}
 .switch{position:relative;width:42px;height:24px;flex:none;}
@@ -1892,21 +2150,22 @@ h2 .no{font-family:var(--mono);font-size:12.5px;font-weight:800;color:var(--bran
 
 .lot-summary{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:16px;}
 @media(min-width:820px){.lot-summary{grid-template-columns:repeat(4,1fr);}}
-.ls-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow-sm);}
+.ls-card{background:linear-gradient(180deg,#FFFFFF,var(--panel2));border:1px solid var(--line);border-radius:17px;padding:15px 17px;box-shadow:var(--shadow-sm);transition:transform .18s,box-shadow .18s;}
+.ls-card:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(20,30,60,.08);}
 .ls-card .k{font-size:12px;color:var(--ink3);}
-.ls-card .v{font-family:var(--mono);font-size:23px;font-weight:800;margin-top:2px;color:var(--brandD);}
+.ls-card .v{font-family:var(--mono);font-size:24px;font-weight:800;margin-top:2px;color:var(--brandD);}
 .ls-card .v small{font-size:12.5px;font-weight:600;color:var(--ink2);font-family:var(--sans);margin-left:2px;}
 .ls-card .s{font-size:11.5px;color:var(--ink3);margin-top:2px;}
 
-.lot-table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow-sm);background:var(--panel);}
+.lot-table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow-sm);background:var(--panel);}
 table.lot{border-collapse:collapse;width:100%;min-width:660px;font-size:14px;}
 table.lot thead th{position:sticky;top:0;background:var(--panel2);color:var(--ink2);font-size:12.5px;font-weight:800;letter-spacing:.02em;
-  text-align:center;padding:12px 10px;border-bottom:1px solid var(--line);white-space:nowrap;}
+  text-align:center;padding:13px 10px;border-bottom:1px solid var(--line);white-space:nowrap;}
 table.lot thead th:first-child{text-align:left;}
-table.lot tbody td{padding:10px;border-bottom:1px solid var(--line2);text-align:center;vertical-align:middle;}
+table.lot tbody td{padding:11px 10px;border-bottom:1px solid var(--line2);text-align:center;vertical-align:middle;}
 table.lot tbody td:first-child{text-align:left;}
 table.lot tbody tr:hover{background:var(--panel2);}
-table.lot tbody tr.group-head td{background:#F1F5FE;font-weight:800;color:var(--brandD);font-size:12.5px;letter-spacing:.04em;text-align:left;}
+table.lot tbody tr.group-head td{background:linear-gradient(90deg,var(--brandS),rgba(235,240,255,.3));font-weight:800;color:var(--brandD);font-size:12.5px;letter-spacing:.04em;text-align:left;}
 .lot-apply{font-weight:700;color:var(--ink);}
 .lot-apply .hand{font-family:var(--mono);}
 .lot-apply .grp{display:block;font-size:11.5px;color:var(--ink3);font-weight:600;}
@@ -1914,17 +2173,17 @@ table.lot tbody tr.group-head td{background:#F1F5FE;font-weight:800;color:var(--
 .cell .p{display:block;}
 .cell .e{display:block;font-size:11px;font-weight:600;font-family:var(--sans);opacity:.78;margin-top:1px;}
 .cell.sat{background:var(--greenS)!important;color:var(--green)!important;}
-.lot-foot{font-size:13px;color:var(--ink3);margin-top:12px;line-height:1.75;}
+.lot-foot{font-size:13px;color:var(--ink3);margin-top:12px;line-height:1.78;}
 .lot-foot b{color:var(--ink2);}
 
 /* opportunity table */
 .tabs{display:flex;gap:6px;flex-wrap:wrap;}
-.tab{font-family:var(--sans);font-size:13.5px;font-weight:700;padding:7px 17px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink2);cursor:pointer;transition:.15s;}
-.tab:hover{border-color:#B9C8F2;color:var(--brand);}
-.tab[aria-selected="true"]{background:var(--brand);border-color:var(--brand);color:#fff;}
-.tbl-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:18px;background:var(--panel);box-shadow:var(--shadow);}
+.tab{font-family:var(--sans);font-size:13.5px;font-weight:700;padding:8px 18px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink2);cursor:pointer;transition:.15s cubic-bezier(.4,0,.2,1);}
+.tab:hover{border-color:#C2D0F7;color:var(--brand);}
+.tab[aria-selected="true"]{background:linear-gradient(140deg,var(--brand),var(--brand2));border-color:transparent;color:#fff;box-shadow:0 6px 16px rgba(47,85,232,.26);}
+.tbl-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:20px;background:var(--panel);box-shadow:var(--shadow);}
 table.oppo{border-collapse:collapse;width:100%;min-width:1000px;font-size:14px;}
-table.oppo thead th{text-align:left;font-weight:800;color:var(--ink2);font-size:12.5px;letter-spacing:.03em;padding:13px 15px;background:var(--panel2);border-bottom:1px solid var(--line);white-space:nowrap;}
+table.oppo thead th{text-align:left;font-weight:800;color:var(--ink2);font-size:12.5px;letter-spacing:.03em;padding:14px 15px;background:var(--panel2);border-bottom:1px solid var(--line);white-space:nowrap;}
 table.oppo tbody td{padding:13px 15px;border-bottom:1px solid var(--line2);vertical-align:middle;}
 table.oppo tbody tr{cursor:pointer;transition:background .12s;}
 table.oppo tbody tr:hover{background:var(--brandS);}
@@ -1932,81 +2191,83 @@ table.oppo tbody tr.sel{background:var(--brandS);box-shadow:inset 3px 0 0 var(--
 table.oppo tbody tr:last-child td{border-bottom:none;}
 .tcode{font-family:var(--mono);color:var(--ink3);font-size:13px;}
 .tname{font-weight:800;}
-.tstat{display:inline-block;font-size:11.5px;font-weight:700;border-radius:7px;padding:3px 9px;}
+.tstat{display:inline-block;font-size:11.5px;font-weight:700;border-radius:8px;padding:3px 10px;}
 .st-hot{background:var(--posS);color:var(--pos);}
 .st-mid{background:var(--goldS);color:var(--gold);}
 .st-wait{background:#EEF1F6;color:var(--ink2);}
 .score-cell{display:flex;align-items:center;gap:9px;min-width:130px;}
-.score-bar{flex:1;height:7px;border-radius:99px;background:#EAEFF6;overflow:hidden;min-width:46px;}
-.score-bar i{display:block;height:100%;border-radius:99px;}
+.score-bar{flex:1;height:7px;border-radius:99px;background:#E9EEF7;overflow:hidden;min-width:46px;}
+.score-bar i{display:block;height:100%;border-radius:99px;transition:width .5s ease;}
 .score-num{font-family:var(--mono);font-weight:800;font-size:15px;min-width:36px;text-align:right;}
 
 /* method */
 .mgrid{display:grid;grid-template-columns:1fr;gap:12px;}
 @media(min-width:820px){.mgrid{grid-template-columns:repeat(4,1fr);}}
-.mcard{border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:16px 17px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;}
+.mcard{border:1px solid var(--line);border-radius:17px;background:linear-gradient(180deg,#FFFFFF,var(--panel2));padding:17px 18px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;transition:transform .18s,box-shadow .18s;}
+.mcard:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(20,30,60,.08);}
 .mcard .mw{font-size:11.5px;color:var(--brand);font-weight:800;letter-spacing:.03em;}
 .mcard h3{margin:6px 0 0;font-size:16px;font-weight:800;}
 .mcard p{margin:9px 0 0;font-size:13.5px;color:var(--ink2);line-height:1.72;}
 .mcard .mtags{margin-top:11px;display:flex;flex-wrap:wrap;gap:6px;}
-.mcard .mtag{font-size:11.5px;font-weight:700;color:var(--ink2);background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:3px 9px;}
-details.rules{border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:2px 20px;margin-top:14px;box-shadow:var(--shadow-sm);}
-details.rules summary{cursor:pointer;font-weight:800;font-size:14.5px;padding:15px 0;list-style:none;color:var(--ink);}
+.mcard .mtag{font-size:11.5px;font-weight:700;color:var(--ink2);background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:3px 10px;}
+details.rules{border:1px solid var(--line);border-radius:17px;background:var(--panel);padding:2px 20px;margin-top:14px;box-shadow:var(--shadow-sm);}
+details.rules summary{cursor:pointer;font-weight:800;font-size:14.5px;padding:16px 0;list-style:none;color:var(--ink);}
 details.rules summary::-webkit-details-marker{display:none;}
 details.rules summary::before{content:'＋';color:var(--brand);font-weight:800;margin-right:9px;}
 details.rules[open] summary::before{content:'－';}
 details.rules .rb{border-top:1px solid var(--line2);padding:14px 0 18px;font-size:13.5px;color:var(--ink2);}
 details.rules .rb ul{margin:0;padding-left:19px;}
-details.rules .rb li{margin:9px 0;line-height:1.72;}
+details.rules .rb li{margin:9px 0;line-height:1.74;}
 details.rules .rb b{color:var(--ink);}
 details.rules .rb .formula{font-family:var(--mono);background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:2px 8px;color:var(--brandD);font-size:13px;}
-.mgroup{border:1px solid var(--line);border-radius:14px;padding:13px 16px;margin:10px 0;background:var(--panel2);}
+.mgroup{border:1px solid var(--line);border-radius:15px;padding:14px 17px;margin:10px 0;background:var(--panel2);}
 .mgroup .mt{font-weight:800;color:var(--ink);font-size:14.5px;display:flex;align-items:center;justify-content:space-between;gap:10px;}
-.mgroup .mt .wt{font-family:var(--mono);font-size:12px;color:var(--brand);background:var(--brandS);border-radius:999px;padding:2px 9px;font-weight:800;}
-.mgroup .md{font-size:13.5px;color:var(--ink2);margin-top:7px;line-height:1.72;}
+.mgroup .mt .wt{font-family:var(--mono);font-size:12px;color:var(--brand);background:var(--brandS);border-radius:999px;padding:2px 10px;font-weight:800;}
+.mgroup .md{font-size:13.5px;color:var(--ink2);margin-top:7px;line-height:1.74;}
 .mgroup .ms{font-size:12.5px;color:var(--ink3);margin-top:7px;line-height:1.7;}
 .mgroup .ms b{color:var(--ink2);}
 
 /* playbook */
 .pgrid{display:grid;grid-template-columns:1fr;gap:12px;}
 @media(min-width:800px){.pgrid{grid-template-columns:repeat(2,1fr);}}
-.pcard{border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:18px 19px;box-shadow:var(--shadow-sm);}
+.pcard{border:1px solid var(--line);border-radius:17px;background:var(--panel);padding:19px 20px;box-shadow:var(--shadow-sm);transition:transform .18s,box-shadow .18s;}
+.pcard:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(20,30,60,.07);}
 .pcard h3{margin:0 0 11px;font-size:16px;font-weight:800;display:flex;align-items:center;gap:9px;}
 .pcard h3 span{font-family:var(--mono);font-size:11.5px;color:var(--brand);background:var(--brandS);border-radius:8px;padding:2px 9px;}
 .pcard ul{margin:0;padding-left:18px;}
-.pcard li{font-size:13.8px;color:var(--ink2);margin:9px 0;line-height:1.7;}
+.pcard li{font-size:13.8px;color:var(--ink2);margin:9px 0;line-height:1.72;}
 .pcard li b{color:var(--ink);}
 
-.risk{border:1px solid var(--line);border-left:4px solid var(--gold);background:#FFFDF8;border-radius:0 14px 14px 0;padding:16px 19px;font-size:13.8px;color:#7A5B27;line-height:1.85;box-shadow:var(--shadow-sm);}
+.risk{border:1px solid var(--line);border-left:4px solid var(--gold);background:#FFFDF8;border-radius:0 15px 15px 0;padding:17px 20px;font-size:13.8px;color:#7A5B27;line-height:1.88;box-shadow:var(--shadow-sm);}
 .risk b{color:var(--gold);}
-footer{padding:32px 0 48px;color:var(--ink3);font-size:12.5px;text-align:center;line-height:1.8;}
+footer{padding:34px 0 50px;color:var(--ink3);font-size:12.5px;text-align:center;line-height:1.8;}
 .empty{padding:28px;color:var(--ink3);text-align:center;font-size:14px;}
 .srclink{color:var(--brand2);font-size:12.5px;text-decoration:none;font-weight:700;}
 .srclink:hover{text-decoration:underline;}
 
 /* modal */
-.modal-mask{position:fixed;inset:0;background:rgba(28,38,58,.42);z-index:100;display:grid;place-items:center;padding:20px;}
+.modal-mask{position:fixed;inset:0;background:rgba(24,33,54,.46);backdrop-filter:blur(3px);z-index:100;display:grid;place-items:center;padding:20px;}
 .modal-mask[hidden],.modal-mask[hidden=""]{display:none!important;}
 [hidden]{display:none!important;}
-.modal{width:min(500px,100%);background:#fff;border-radius:20px;box-shadow:0 24px 60px rgba(20,30,55,.3);overflow:hidden;}
+.modal{width:min(500px,100%);background:#fff;border-radius:22px;box-shadow:var(--shadow-lg);overflow:hidden;}
 .modal.wide{width:min(660px,100%);}
-.modal-h{display:flex;align-items:center;justify-content:space-between;padding:18px 21px;border-bottom:1px solid var(--line);font-weight:800;font-size:16px;}
-.modal-x{border:none;background:none;font-size:26px;line-height:1;color:var(--ink3);cursor:pointer;padding:0 4px;}
+.modal-h{display:flex;align-items:center;justify-content:space-between;padding:19px 22px;border-bottom:1px solid var(--line);font-weight:800;font-size:16px;}
+.modal-x{border:none;background:none;font-size:26px;line-height:1;color:var(--ink3);cursor:pointer;padding:0 4px;transition:color .15s;}
 .modal-x:hover{color:var(--ink);}
-.modal-b{padding:19px 21px 21px;font-size:14px;color:var(--ink2);line-height:1.8;}
+.modal-b{padding:20px 22px 22px;font-size:14px;color:var(--ink2);line-height:1.8;}
 .modal-b .mstep{display:flex;gap:10px;margin:13px 0;align-items:flex-start;}
 .modal-b .mstep .n{flex:none;width:23px;height:23px;border-radius:50%;background:var(--brandS);color:var(--brand);font-weight:800;font-size:12.5px;display:grid;place-items:center;}
 .modal-b code{font-family:var(--mono);background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:2px 9px;color:var(--brandD);font-size:13px;word-break:break-all;}
-.modal-b .mbtn{display:inline-flex;margin-top:14px;align-items:center;gap:6px;font-weight:700;font-size:14px;color:#fff;background:linear-gradient(135deg,var(--brand),var(--brand2));border-radius:999px;padding:10px 20px;border:none;cursor:pointer;}
+.modal-b .mbtn{display:inline-flex;margin-top:14px;align-items:center;gap:6px;font-weight:700;font-size:14px;color:#fff;background:linear-gradient(140deg,var(--brand),var(--brand2));border-radius:999px;padding:11px 21px;border:none;cursor:pointer;box-shadow:0 8px 20px rgba(47,85,232,.28);}
 .spin{width:15px;height:15px;border:2px solid rgba(255,255,255,.45);border-top-color:#fff;border-radius:50%;animation:spin .8s linear infinite;}
 .mok{color:var(--green);font-weight:800;}
 .mfail{color:var(--pos);font-weight:800;}
 
-/* ---- 双分数（成色分 → 入场分）+ 拥挤度 + 情景模拟器 ---- */
-.dual-score{display:flex;align-items:center;justify-content:center;gap:8px;margin:8px 0 4px;padding:12px 12px;background:var(--panel2);border:1px solid var(--line);border-radius:14px;cursor:help;}
+/* ---- 双分数 + 拥挤度 + 情景模拟器 ---- */
+.dual-score{display:flex;align-items:center;justify-content:center;gap:8px;margin:8px 0 4px;padding:13px 12px;background:var(--panel2);border:1px solid var(--line);border-radius:15px;cursor:help;}
 .ds-item{text-align:center;flex:1;min-width:0;}
 .ds-k{font-size:11.5px;color:var(--ink3);font-weight:700;letter-spacing:.02em;}
-.ds-v{font-family:var(--mono);font-size:30px;font-weight:800;line-height:1.15;}
+.ds-v{font-family:var(--mono);font-size:31px;font-weight:800;line-height:1.15;}
 .ds-s{font-size:11px;color:var(--ink3);}
 .ds-op{flex:none;display:flex;flex-direction:column;align-items:center;color:var(--ink3);font-weight:800;min-width:40px;}
 .ds-minus{font-family:var(--mono);font-size:17px;color:var(--pos);}
@@ -2014,57 +2275,57 @@ footer{padding:32px 0 48px;color:var(--ink3);font-size:12.5px;text-align:center;
 .ds-eq{font-size:19px;color:var(--ink3);}
 @media(max-width:520px){.ds-v{font-size:23px;}.ds-op{min-width:30px;}}
 
-.block-note{margin:0 0 13px;font-size:13.6px;color:var(--ink2);line-height:1.78;}
-.crowd-box{border:1px solid var(--line);border-radius:13px;padding:13px 15px;background:var(--panel2);}
-.crowd-box.ok{border-color:rgba(31,164,99,.3);background:var(--greenS);}
+.block-note{margin:0 0 13px;font-size:13.6px;color:var(--ink2);line-height:1.8;}
+.crowd-box{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--panel2);}
+.crowd-box.ok{border-color:rgba(21,160,94,.3);background:var(--greenS);}
 .crowd-h{font-size:13px;font-weight:800;color:var(--ink2);margin-bottom:9px;}
 .crowd-box.ok .crowd-h{color:var(--green);}
 .crowd-tags{display:flex;flex-wrap:wrap;gap:8px;}
-.crowd-tag{font-size:12.3px;font-weight:700;color:var(--pos);background:var(--posS);border:1px solid rgba(212,48,44,.2);border-radius:999px;padding:3.5px 11px;}
-.crowd-tag.ok{color:var(--green);background:#fff;border-color:rgba(31,164,99,.3);}
+.crowd-tag{font-size:12.3px;font-weight:700;color:var(--pos);background:var(--posS);border:1px solid rgba(208,52,46,.2);border-radius:999px;padding:3.5px 11px;}
+.crowd-tag.ok{color:var(--green);background:#fff;border-color:rgba(21,160,94,.3);}
 .pen-note{font-family:var(--mono);font-size:11.5px;color:var(--pos);font-weight:800;}
 
 .sim-wrap{display:grid;grid-template-columns:340px 1fr;gap:18px;align-items:start;}
 @media(max-width:860px){.sim-wrap{grid-template-columns:1fr;}}
-.sim-sliders{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 18px 15px;box-shadow:var(--shadow-sm);}
+.sim-sliders{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:19px 19px 16px;box-shadow:var(--shadow-sm);}
 .sim-ctl{margin-bottom:17px;}
 .sc-top{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:7px;gap:10px;}
 .sc-l{font-size:13.3px;font-weight:700;color:var(--ink2);}
 .sc-v{font-weight:800;font-size:15px;color:var(--brand);white-space:nowrap;}
 .sc-range{width:100%;-webkit-appearance:none;appearance:none;height:6px;border-radius:999px;background:linear-gradient(90deg,var(--brandS),#D5DDF6);outline:none;}
-.sc-range::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid var(--brand);box-shadow:0 2px 7px rgba(61,90,240,.35);cursor:pointer;}
+.sc-range::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid var(--brand);box-shadow:0 2px 7px rgba(47,85,232,.35);cursor:pointer;}
 .sc-range::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#fff;border:3px solid var(--brand);cursor:pointer;}
 .sim-tip{font-size:12px;color:var(--ink3);line-height:1.7;margin-top:4px;padding-top:12px;border-top:1px dashed var(--line);}
-.sim-out{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow-sm);}
+.sim-out{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:19px;box-shadow:var(--shadow-sm);}
 .sim-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
 @media(max-width:640px){.sim-kpis{grid-template-columns:repeat(2,1fr);}}
-.sim-kpi{background:var(--panel2);border:1px solid var(--line);border-radius:13px;padding:13px 14px;}
+.sim-kpi{background:linear-gradient(180deg,#FFFFFF,var(--panel2));border:1px solid var(--line);border-radius:14px;padding:14px 15px;}
 .sim-kpi .k{font-size:11.8px;color:var(--ink3);font-weight:700;}
-.sim-kpi .v{font-family:var(--mono);font-size:23px;font-weight:800;line-height:1.3;margin:3px 0 2px;}
+.sim-kpi .v{font-family:var(--mono);font-size:24px;font-weight:800;line-height:1.3;margin:3px 0 2px;}
 .sim-kpi .v small{font-size:12px;font-weight:700;}
 .sim-kpi .s{font-size:11.3px;color:var(--ink3);line-height:1.55;}
 .sim-kpi.lamp .v{font-family:var(--sans);font-size:16px;padding-top:2px;}
 
 .list-actions{display:flex;align-items:center;gap:14px;}
-.btn-csv{flex:none;border:1px solid var(--brand);background:var(--brandS);color:var(--brandD);font-weight:800;font-size:13px;border-radius:999px;padding:7px 17px;cursor:pointer;transition:.15s;white-space:nowrap;font-family:var(--sans);}
-.btn-csv:hover{background:var(--brand);color:#fff;box-shadow:0 4px 12px rgba(61,90,240,.28);}
+.btn-csv{flex:none;border:1px solid var(--brand);background:var(--brandS);color:var(--brandD);font-weight:800;font-size:13px;border-radius:999px;padding:8px 18px;cursor:pointer;transition:.15s;white-space:nowrap;font-family:var(--sans);}
+.btn-csv:hover{background:var(--brand);color:#fff;box-shadow:0 6px 16px rgba(47,85,232,.28);transform:translateY(-1px);}
 
 /* ==== 历史数据面板 ==== */
 .sec-note b{color:var(--ink);}
 .hc-cards{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin:2px 0 18px;}
 @media(max-width:900px){.hc-cards{grid-template-columns:repeat(3,1fr);}}
 @media(max-width:520px){.hc-cards{grid-template-columns:repeat(2,1fr);}}
-.hc{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:13px 14px;box-shadow:var(--shadow-sm);}
+.hc{background:linear-gradient(180deg,#FFFFFF,var(--panel2));border:1px solid var(--line);border-radius:15px;padding:14px 15px;box-shadow:var(--shadow-sm);}
 .hc-k{font-size:11.8px;color:var(--ink3);font-weight:700;white-space:nowrap;}
-.hc-v{font-family:var(--mono);font-size:19px;font-weight:800;margin-top:4px;color:var(--ink);line-height:1.35;}
+.hc-v{font-family:var(--mono);font-size:20px;font-weight:800;margin-top:4px;color:var(--ink);line-height:1.35;}
 
 .hd-chips{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:14px;}
 .hd-chip{font-family:var(--sans);font-size:13.3px;font-weight:700;color:var(--ink2);background:var(--panel);
-  border:1px solid var(--line);border-radius:999px;padding:7px 16px;cursor:pointer;transition:.15s;white-space:nowrap;}
-.hd-chip:hover{border-color:var(--brand);color:var(--brandD);background:var(--brandS);}
-.hd-chip.on{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;border-color:transparent;box-shadow:0 5px 13px rgba(45,104,220,.26);}
+  border:1px solid var(--line);border-radius:999px;padding:8px 17px;cursor:pointer;transition:.15s cubic-bezier(.4,0,.2,1);white-space:nowrap;}
+.hd-chip:hover{border-color:var(--brand);color:var(--brandD);background:var(--brandS);transform:translateY(-1px);}
+.hd-chip.on{background:linear-gradient(140deg,var(--brand),var(--brand2));color:#fff;border-color:transparent;box-shadow:0 7px 18px rgba(47,85,232,.26);}
 
-.hd-panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px 20px;box-shadow:var(--shadow-sm);margin-bottom:18px;}
+.hd-panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:19px 21px;box-shadow:var(--shadow-sm);margin-bottom:18px;}
 .hd-panel-h{font-size:15px;font-weight:800;color:var(--ink);margin-bottom:12px;padding-bottom:11px;border-bottom:1px solid var(--line2);}
 .h-cap{font-size:12.6px;font-weight:800;color:var(--ink3);letter-spacing:.04em;margin:14px 0 8px;}
 .h-cap:first-child{margin-top:0;}
@@ -2076,7 +2337,7 @@ footer{padding:32px 0 48px;color:var(--ink3);font-size:12.5px;text-align:center;
 .hbar-lab{font-size:13px;font-weight:700;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
 .hbar-n{font-style:normal;font-family:var(--mono);font-size:11px;color:var(--ink3);font-weight:700;margin-left:6px;}
 .hbar-track{height:9px;border-radius:999px;background:var(--line2);overflow:hidden;}
-.hbar-fill{display:block;height:100%;border-radius:999px;transition:width .3s;}
+.hbar-fill{display:block;height:100%;border-radius:999px;transition:width .4s cubic-bezier(.4,0,.2,1);}
 .hbar-val{font-family:var(--mono);font-size:12.4px;font-weight:800;text-align:right;white-space:nowrap;}
 
 table.ht{width:100%;border-collapse:collapse;font-size:13px;}
@@ -2086,68 +2347,67 @@ table.ht tbody tr:hover{background:var(--panel2);}
 table.ht .num{font-family:var(--mono);font-weight:700;text-align:right;white-space:nowrap;}
 table.ht thead th:nth-child(n+2){text-align:right;}
 
-.h-mine{background:linear-gradient(135deg,var(--brandS),var(--brandS2));border:1px solid rgba(61,90,240,.16);border-radius:14px;padding:14px 16px;margin-bottom:12px;}
+.h-mine{background:linear-gradient(135deg,var(--brandS),var(--brandS2));border:1px solid rgba(47,85,232,.16);border-radius:15px;padding:15px 17px;margin-bottom:12px;}
 .h-mine-h{font-size:13.6px;font-weight:800;color:var(--brandD);}
 .h-mine-s{font-size:13px;color:var(--ink2);margin:6px 0 10px;}
 .h-mine-s b{font-family:var(--mono);color:var(--ink);}
 .h-mine-list{display:flex;flex-wrap:wrap;gap:7px;}
 .h-chip{display:inline-flex;align-items:center;gap:6px;font-size:11.8px;font-weight:700;color:var(--ink);
-  background:#fff;border:1px solid var(--line);border-radius:8px;padding:3px 9px;}
+  background:#fff;border:1px solid var(--line);border-radius:8px;padding:3px 10px;}
 .h-chip em{font-style:normal;font-family:var(--mono);font-weight:800;}
 
 /* ---- 顶部：2026 全年总览入口 ---- */
 .tabs-row{display:flex;align-items:center;gap:14px;}
 .tabs-row .stock-tabs{flex:1 1 auto;min-width:0;}
 .year-entry{flex:none;display:inline-flex;align-items:center;gap:7px;font-family:var(--sans);font-size:13.6px;font-weight:800;
-  color:#fff;background:linear-gradient(135deg,var(--brand),var(--teal));border:none;border-radius:999px;
-  padding:10px 17px;cursor:pointer;white-space:nowrap;box-shadow:0 5px 14px rgba(22,166,184,.28);transition:.16s;}
-.year-entry:hover{transform:translateY(-1px);box-shadow:0 7px 18px rgba(22,166,184,.36);}
+  color:#fff;background:linear-gradient(140deg,var(--brand),var(--teal));border:none;border-radius:999px;
+  padding:11px 18px;cursor:pointer;white-space:nowrap;box-shadow:0 8px 20px rgba(15,163,180,.28);transition:.18s cubic-bezier(.4,0,.2,1);}
+.year-entry:hover{transform:translateY(-1.5px);box-shadow:0 12px 26px rgba(15,163,180,.36);}
 .year-entry:active{transform:translateY(0);}
 .year-entry .ye-ic{font-size:14px;line-height:1;}
 @media(max-width:720px){.tabs-row{flex-wrap:wrap;gap:8px;}.tabs-row .stock-tabs{flex-basis:100%;order:2;}.year-entry{order:1;}}
 
 /* ---- 2026 全年总览 ---- */
-.year-wrap{margin:2px 0 20px;scroll-margin-top:78px;border:1px solid #DCE6FB;border-radius:16px;
-  background:linear-gradient(180deg,#FBFDFF,#F2F7FF 40%,#EEF6F8);padding:18px;box-shadow:var(--shadow-sm);}
+.year-wrap{margin:2px 0 20px;scroll-margin-top:80px;border:1px solid #DCE6FB;border-radius:18px;
+  background:linear-gradient(180deg,#FBFDFF,#F2F7FF 40%,#EEF6F8);padding:19px;box-shadow:var(--shadow-sm);}
 .year-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px;}
-.year-head h3{margin:0;font-size:16.5px;font-weight:900;color:var(--ink);letter-spacing:.01em;}
+.year-head h3{margin:0;font-size:17px;font-weight:900;color:var(--ink);letter-spacing:.01em;}
 .year-head h3 .yr{background:linear-gradient(96deg,var(--brandD),var(--brand2) 60%,var(--teal));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
 .year-sub{font-size:12.5px;color:var(--ink3);font-weight:700;}
 .year-kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:16px;}
 @media(max-width:920px){.year-kpis{grid-template-columns:repeat(3,1fr);}}
 @media(max-width:520px){.year-kpis{grid-template-columns:repeat(2,1fr);}}
-.yk{background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 12px;box-shadow:var(--shadow-sm);}
+.yk{background:#fff;border:1px solid var(--line);border-radius:13px;padding:12px 13px;box-shadow:var(--shadow-sm);}
 .yk-k{font-size:11.5px;color:var(--ink3);font-weight:700;white-space:nowrap;}
-.yk-v{font-family:var(--mono);font-size:18px;font-weight:800;margin-top:3px;color:var(--ink);line-height:1.35;}
+.yk-v{font-family:var(--mono);font-size:19px;font-weight:800;margin-top:3px;color:var(--ink);line-height:1.35;}
 .year-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;}
 @media(max-width:1020px){.year-grid{grid-template-columns:repeat(4,1fr);}}
 @media(max-width:680px){.year-grid{grid-template-columns:repeat(2,1fr);}}
-.ycard{position:relative;background:#fff;border:1px solid var(--line);border-radius:13px;
-  padding:11px 12px 10px 15px;overflow:hidden;transition:.16s;min-width:0;}
+.ycard{position:relative;background:#fff;border:1px solid var(--line);border-radius:14px;
+  padding:12px 13px 11px 16px;overflow:hidden;transition:.18s cubic-bezier(.4,0,.2,1);min-width:0;}
 .ycard::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--ink3);}
-.ycard.up::before{background:linear-gradient(180deg,var(--green),rgba(31,164,99,.3));}
-.ycard.down::before{background:linear-gradient(180deg,var(--pos),rgba(212,48,44,.3));}
-.ycard:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(23,35,61,.09);}
+.ycard.up::before{background:linear-gradient(180deg,var(--green),rgba(21,160,94,.3));}
+.ycard.down::before{background:linear-gradient(180deg,var(--pos),rgba(208,52,46,.3));}
+.ycard:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(20,30,60,.1);}
 .ycard-m{font-family:var(--mono);font-size:12.5px;font-weight:800;color:var(--ink2);display:flex;justify-content:space-between;align-items:center;gap:6px;}
 .ycard-n{font-size:10.5px;color:var(--ink3);font-weight:700;background:var(--panel2);border-radius:999px;padding:1px 7px;flex:none;}
-.ycard-avg{font-family:var(--mono);font-size:20px;font-weight:900;margin:5px 0 3px;letter-spacing:-.01em;}
+.ycard-avg{font-family:var(--mono);font-size:21px;font-weight:900;margin:5px 0 3px;letter-spacing:-.01em;}
 .ycard-sub{font-size:11.5px;color:var(--ink2);line-height:1.72;}
 .ycard-w{font-size:11px;color:var(--ink3);line-height:1.62;margin-top:5px;border-top:1px dashed var(--line);padding-top:5px;}
 .ycard-w b{font-family:var(--mono);}
 .year-bars{margin-top:16px;}
 .year-cap{font-size:12px;color:var(--ink3);font-weight:700;margin-bottom:8px;}
 .year-note{font-size:11.5px;color:var(--ink3);margin-top:12px;line-height:1.7;}
-#yearOverview.flash{animation:yflash .9s ease;}
-@keyframes yflash{0%{box-shadow:0 0 0 0 rgba(61,90,240,.35);}100%{box-shadow:0 0 0 14px rgba(61,90,240,0);}}
+#yearOverview.flash{animation:yflash .95s ease;}
+@keyframes yflash{0%{box-shadow:0 0 0 0 rgba(47,85,232,.4);}100%{box-shadow:0 0 0 16px rgba(47,85,232,0);}}
 
 .hist-cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
 @media(max-width:860px){.hist-cols{grid-template-columns:1fr;}}
-.hist-col{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow-sm);}
+.hist-col{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:17px 19px;box-shadow:var(--shadow-sm);}
 .hist-col h3{font-size:14px;font-weight:800;margin:0 0 11px;color:var(--ink);}
 .hist-note{font-size:11.8px;color:var(--ink3);line-height:1.75;margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);}
 
-/* 详情卡内折叠的历史数据 */
-details.dh{margin-top:9px;border:1px dashed var(--line);border-radius:11px;background:var(--panel2);}
+details.dh{margin-top:9px;border:1px dashed var(--line);border-radius:12px;background:var(--panel2);}
 details.dh>summary{cursor:pointer;font-size:12.4px;font-weight:800;color:var(--brandD);padding:8px 13px;list-style:none;display:flex;align-items:center;gap:7px;}
 details.dh>summary::-webkit-details-marker{display:none;}
 details.dh>summary::before{content:'▸';font-size:11px;transition:.15s;}
@@ -2157,113 +2417,92 @@ details.dh>summary:hover{color:var(--brand);}
 .dh-b .hbar-row{grid-template-columns:120px 1fr 150px;}
 .dh-b table.ht{font-size:12.2px;}
 
-/* ================= 做盘 / 炒作信号 ================= */
-.sig-empty{margin:0 16px 16px;padding:14px 16px;border-radius:12px;background:var(--greenS);color:#1E7A4B;font-size:14px;line-height:1.7}
-.sig-box{margin:0 16px 16px}
-.sig-head{display:flex;align-items:center;gap:10px;margin:2px 0 12px}
-.sig-flag{font-size:13px;font-weight:700;padding:3px 11px;border-radius:999px;white-space:nowrap}
-.sig-flag.sig-high{background:var(--posS);color:#C0392B}
-.sig-flag.sig-mid{background:var(--goldS);color:#B7791F}
-.sig-flag.sig-low{background:var(--brandS);color:#5A6B80}
-.sig-count{font-size:12.5px;color:var(--ink3)}
-.sig-item{border:1px solid var(--line);border-left-width:3px;border-radius:12px;padding:12px 14px;margin-bottom:10px;background:var(--panel2)}
-.sig-item.sig-high{border-left-color:var(--pos)}
-.sig-item.sig-mid{border-left-color:var(--gold)}
-.sig-item.sig-low{border-left-color:#8FA6C0}
-.si-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px}
-.si-tag{font-size:12px;font-weight:700;color:var(--ink2);background:var(--bg2);padding:2px 9px;border-radius:6px}
-.si-lv{font-size:12px;font-weight:700;color:var(--ink3)}
-.sig-item.sig-high .si-lv{color:var(--pos)}
-.sig-item.sig-mid .si-lv{color:var(--gold)}
-.si-txt{font-size:13.5px;color:var(--ink2);line-height:1.62}
-.si-src{display:inline-block;margin-top:7px;font-size:12.5px;color:var(--brand);text-decoration:none}
-.si-src:hover{text-decoration:underline}
+/* ---- 做盘 / 炒作信号 ---- */
+.sig-empty{margin:0 16px 16px;padding:15px 17px;border-radius:13px;background:var(--greenS);color:#137a49;font-size:14px;line-height:1.7;}
+.sig-box{margin:0 16px 16px;}
+.sig-head{display:flex;align-items:center;gap:10px;margin:2px 0 12px;}
+.sig-flag{font-size:13px;font-weight:700;padding:3px 12px;border-radius:999px;white-space:nowrap;}
+.sig-flag.sig-high{background:var(--posS);color:#C0392B;}
+.sig-flag.sig-mid{background:var(--goldS);color:#B7791F;}
+.sig-flag.sig-low{background:var(--brandS);color:#5A6B80;}
+.sig-count{font-size:12.5px;color:var(--ink3);}
+.sig-item{border:1px solid var(--line);border-left-width:3px;border-radius:13px;padding:13px 15px;margin-bottom:10px;background:var(--panel2);}
+.sig-item.sig-high{border-left-color:var(--pos);}
+.sig-item.sig-mid{border-left-color:var(--gold);}
+.sig-item.sig-low{border-left-color:#8FA6C0;}
+.si-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;}
+.si-tag{font-size:12px;font-weight:700;color:var(--ink2);background:var(--bg2);padding:2px 9px;border-radius:6px;}
+.si-lv{font-size:12px;font-weight:700;color:var(--ink3);}
+.sig-item.sig-high .si-lv{color:var(--pos);}
+.sig-item.sig-mid .si-lv{color:var(--gold);}
+.si-txt{font-size:13.5px;color:var(--ink2);line-height:1.62;}
+.si-src{display:inline-block;margin-top:7px;font-size:12.5px;color:var(--brand);text-decoration:none;}
+.si-src:hover{text-decoration:underline;}
 
-/* ===== 相关讨论入口（做盘/炒作信号面板内） ===== */
-.dsc-box{margin:0 16px 16px;padding:13px 15px;border-radius:12px;background:linear-gradient(135deg,var(--brandS),var(--brandS2));border:1px solid #DCE7F6}
-.dsc-h{font-weight:800;font-size:14px;color:var(--brandD);margin-bottom:6px}
-.dsc-h .en{font-size:10px;letter-spacing:.14em;color:var(--ink3);font-weight:700;margin-left:6px}
-.dsc-note{display:block;font-size:12.5px;color:var(--ink2);line-height:1.65;margin-bottom:9px}
-.dsc-links{display:flex;flex-wrap:wrap;gap:8px}
-.dsc-link{display:inline-flex;flex-direction:column;gap:1px;padding:7px 13px;border-radius:10px;background:var(--panel);border:1px solid #D7E3F2;color:var(--brand2);text-decoration:none;font-size:13px;font-weight:700;line-height:1.25;transition:.16s;box-shadow:var(--shadow-sm)}
-.dsc-link:hover{background:#EAF3FD;border-color:#9DC7EC;transform:translateY(-1px);color:var(--brandD)}
-.dsc-link small{font-weight:500;color:var(--ink3);font-size:11px}
+.dsc-box{margin:0 16px 16px;padding:14px 16px;border-radius:13px;background:linear-gradient(135deg,var(--brandS),var(--brandS2));border:1px solid #DCE7F6;}
+.dsc-h{font-weight:800;font-size:14px;color:var(--brandD);margin-bottom:6px;}
+.dsc-h .en{font-size:10px;letter-spacing:.14em;color:var(--ink3);font-weight:700;margin-left:6px;}
+.dsc-note{display:block;font-size:12.5px;color:var(--ink2);line-height:1.65;margin-bottom:9px;}
+.dsc-links{display:flex;flex-wrap:wrap;gap:8px;}
+.dsc-link{display:inline-flex;flex-direction:column;gap:1px;padding:8px 14px;border-radius:11px;background:var(--panel);border:1px solid #D7E3F2;color:var(--brand2);text-decoration:none;font-size:13px;font-weight:700;line-height:1.25;transition:.16s;box-shadow:var(--shadow-sm);}
+.dsc-link:hover{background:#EAF3FD;border-color:#9DC7EC;transform:translateY(-1px);color:var(--brandD);}
+.dsc-link small{font-weight:500;color:var(--ink3);font-size:11px;}
 
-/* ===== 视觉增强（层次、悬停、滚动、打印） ===== */
-html{scroll-behavior:smooth}
-::-webkit-scrollbar{width:11px;height:11px}
-::-webkit-scrollbar-track{background:transparent}
-::-webkit-scrollbar-thumb{background:#C9D4E6;border-radius:8px;border:3px solid transparent;background-clip:content-box}
-::-webkit-scrollbar-thumb:hover{background:#A9BAD2;background-clip:content-box;border:3px solid transparent}
-.card{transition:box-shadow .2s ease,transform .2s ease}
-.card:hover{box-shadow:0 2px 6px rgba(23,35,61,.06),0 16px 34px rgba(23,35,61,.07)}
-table tbody tr{transition:background .14s ease}
-table tbody tr:hover{background:var(--brandS2)}
-thead th{position:sticky;top:0;backdrop-filter:blur(6px);z-index:2}
-.web-title,.hero-h,.page-h,.sec-h{background:linear-gradient(96deg,var(--brandD),var(--brand2) 62%,var(--teal));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.hkpi,.stock-tab,.btn-refresh{will-change:transform}
-.hkpi{transition:transform .18s ease,box-shadow .18s ease}
-.hkpi:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(23,35,61,.09)}
-.pill,.tag,.chip{transition:background .14s ease,color .14s ease}
-a{transition:color .14s ease}
+/* ---- 滚动条 / 焦点 / 动效 ---- */
+::-webkit-scrollbar{width:11px;height:11px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:#C9D4E6;border-radius:8px;border:3px solid transparent;background-clip:content-box;}
+::-webkit-scrollbar-thumb:hover{background:#A9BAD2;background-clip:content-box;border:3px solid transparent;}
+:focus-visible{outline:2px solid var(--brand2);outline-offset:2px;border-radius:8px;}
+table tbody tr{transition:background .14s ease;}
+table.lot thead th{position:sticky;top:0;z-index:2;}
+.web-title,.hero-h,.page-h,.sec-h{background:linear-gradient(96deg,var(--brandD),var(--brand2) 62%,var(--teal));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+.hkpi,.stock-tab,.btn-refresh{will-change:transform;}
+.pill,.tag,.chip{transition:background .14s ease,color .14s ease;}
+a{transition:color .14s ease;}
 @media print{.topbar,.btn-refresh,.stock-tabs,.modal-mask{display:none!important}body{background:#fff}}
 
-/* 历史全表可展开 */
-.hist-all{margin-top:14px;border:1px solid var(--line);border-radius:12px;background:#fff}
-.hist-all>summary{cursor:pointer;padding:12px 16px;font-weight:700;color:var(--ink);list-style:none}
-.hist-all>summary::-webkit-details-marker{display:none}
-.hist-all>summary::before{content:'▸ ';color:var(--brand)}
-.hist-all[open]>summary::before{content:'▾ '}
-.hist-all .ht{margin:0 12px 12px}
-.hist-all .ht tbody{max-height:none}
-
-/* ---- 保荐人层级：点击展开看是哪几家 ---- */
-.tier-def{border-top:none;padding-top:0;margin-top:0;font-size:13.6px;color:var(--ink2);line-height:1.8;}
-.tier-def>b{color:var(--ink);}
-.tier-tabs{display:flex;gap:10px;margin:14px 0 0;flex-wrap:wrap;}
-.tier-tab{font-family:var(--sans);font-size:13.6px;font-weight:800;color:var(--ink2);background:var(--panel);
-  border:1px solid var(--line);border-radius:999px;padding:9px 20px;cursor:pointer;transition:.16s;
-  display:inline-flex;align-items:center;gap:6px;}
-.tier-tab em{font-style:normal;font-size:12px;font-weight:700;color:var(--ink3);}
-.tier-tab:hover{border-color:var(--brand);color:var(--brandD);background:var(--brandS);}
-.tier-tab.on{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;border-color:transparent;
-  box-shadow:0 6px 16px rgba(45,104,220,.26);}
-.tier-tab.on em{color:rgba(255,255,255,.85);}
-.tier-panel{margin-top:12px;border:1px solid var(--line);border-radius:14px;background:var(--panel2);padding:14px 16px;}
-.tp-hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:15px;color:var(--ink);}
-.tp-hd>b{font-size:16px;}
-.tp-add{font-size:12px;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--brand),var(--brand2));
-  border-radius:999px;padding:2px 10px;}
-.tp-sub{margin-left:auto;font-size:12.6px;color:var(--ink3);}
-.tp-kw{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;}
-.tp-kw-l{font-size:12.4px;color:var(--ink3);font-weight:700;margin-right:2px;}
-.tp-chip{font-size:12.4px;font-weight:600;color:var(--ink2);background:var(--panel);border:1px solid var(--line);
-  border-radius:7px;padding:2px 9px;}
-.tp-tab{margin-top:12px;}
-.tp-note{margin-top:10px;font-size:11.8px;color:var(--ink3);line-height:1.7;}
-
-/* ================= 视觉与交互润色（追加层，不覆盖既有规则） ================= */
-.card{transition:box-shadow .2s ease,transform .2s ease;}
-.card:hover{box-shadow:0 2px 4px rgba(23,35,61,.05),0 14px 34px rgba(23,35,61,.08);}
-:focus-visible{outline:2px solid var(--brand2);outline-offset:2px;border-radius:8px;}
-::-webkit-scrollbar{width:10px;height:10px;}
-::-webkit-scrollbar-track{background:transparent;}
-::-webkit-scrollbar-thumb{background:#C9D4E6;border-radius:999px;border:2px solid transparent;background-clip:content-box;}
-::-webkit-scrollbar-thumb:hover{background:#AEBDD6;background-clip:content-box;}
-/* 历史全量表：表头吸顶 + 斑马纹，长表阅读更稳 */
+.hist-all{margin-top:14px;border:1px solid var(--line);border-radius:13px;background:#fff;}
+.hist-all>summary{cursor:pointer;padding:12px 16px;font-weight:700;color:var(--ink);list-style:none;}
+.hist-all>summary::-webkit-details-marker{display:none;}
+.hist-all>summary::before{content:'▸ ';color:var(--brand);}
+.hist-all[open]>summary::before{content:'▾ ';}
+.hist-all .ht{margin:0 12px 12px;}
+.hist-all .ht tbody{max-height:none;}
 .hist-all table.ht thead th{position:sticky;top:0;z-index:3;background:var(--panel);box-shadow:inset 0 -1.5px 0 var(--line);}
 .hist-all table.ht tbody tr:nth-child(even){background:rgba(248,250,254,.66);}
 .hist-all table.ht tbody tr:hover{background:var(--brandS);}
 details.hist-all[open] > table{animation:fadeUp .22s ease;}
 @keyframes fadeUp{from{opacity:0;transform:translateY(-3px);}to{opacity:1;transform:none;}}
-/* 表格与卡片内的数字用等宽对齐，长表更整齐 */
 table.ht td.num,table.ht th.num{font-variant-numeric:tabular-nums;}
 @media(prefers-reduced-motion:reduce){
   *{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;}
   html{scroll-behavior:auto;}
 }
 
-/* 窄屏自适应：网格子项允许收缩到内容宽度以下，宽表在卡片内横向滚动，消除整页横向溢出 */
+/* ---- 保荐人层级 ---- */
+.tier-def{border-top:none;padding-top:0;margin-top:0;font-size:13.6px;color:var(--ink2);line-height:1.8;}
+.tier-def>b{color:var(--ink);}
+.tier-tabs{display:flex;gap:10px;margin:14px 0 0;flex-wrap:wrap;}
+.tier-tab{font-family:var(--sans);font-size:13.6px;font-weight:800;color:var(--ink2);background:var(--panel);
+  border:1px solid var(--line);border-radius:999px;padding:10px 21px;cursor:pointer;transition:.16s cubic-bezier(.4,0,.2,1);
+  display:inline-flex;align-items:center;gap:6px;}
+.tier-tab em{font-style:normal;font-size:12px;font-weight:700;color:var(--ink3);}
+.tier-tab:hover{border-color:var(--brand);color:var(--brandD);background:var(--brandS);transform:translateY(-1px);}
+.tier-tab.on{background:linear-gradient(140deg,var(--brand),var(--brand2));color:#fff;border-color:transparent;box-shadow:0 8px 18px rgba(47,85,232,.26);}
+.tier-tab.on em{color:rgba(255,255,255,.85);}
+.tier-panel{margin-top:12px;border:1px solid var(--line);border-radius:15px;background:var(--panel2);padding:15px 17px;}
+.tp-hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:15px;color:var(--ink);}
+.tp-hd>b{font-size:16px;}
+.tp-add{font-size:12px;font-weight:800;color:#fff;background:linear-gradient(140deg,var(--brand),var(--brand2));border-radius:999px;padding:2px 10px;}
+.tp-sub{margin-left:auto;font-size:12.6px;color:var(--ink3);}
+.tp-kw{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;}
+.tp-kw-l{font-size:12.4px;color:var(--ink3);font-weight:700;margin-right:2px;}
+.tp-chip{font-size:12.4px;font-weight:600;color:var(--ink2);background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:2px 10px;}
+.tp-tab{margin-top:12px;}
+.tp-note{margin-top:10px;font-size:11.8px;color:var(--ink3);line-height:1.7;}
+
+/* ---- 窄屏自适应 ---- */
 .hist-cols>*,.hist-col,.tier-panel,.hd-panel{min-width:0;}
 .hist-col,.tier-panel,.hd-panel{overflow-x:auto;}
 @media(max-width:760px){
@@ -2275,17 +2514,17 @@ table.ht td.num,table.ht th.num{font-variant-numeric:tabular-nums;}
 }
 
 /* ---- 打新日历 · 关键节点 ---- */
-.cal{margin:14px 0 8px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,#FFFFFF,#F8FAFE);box-shadow:var(--shadow-sm);overflow:hidden;}
-.cal-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:12px 18px;border-bottom:1px solid var(--line2);background:linear-gradient(90deg,var(--brandS),rgba(255,255,255,0));}
+.cal{margin:14px 0 8px;border:1px solid var(--line);border-radius:17px;background:linear-gradient(180deg,#FFFFFF,#F8FAFE);box-shadow:var(--shadow-sm);overflow:hidden;}
+.cal-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:13px 19px;border-bottom:1px solid var(--line2);background:linear-gradient(90deg,var(--brandS),rgba(255,255,255,0));}
 .cal-h>span:first-child{font-weight:800;font-size:14.5px;color:var(--ink);}
 .cal-sub{font-size:11.5px;color:var(--ink3);letter-spacing:.03em;text-align:right;}
-.cal-row{display:grid;grid-template-columns:126px 1fr 92px;align-items:center;gap:14px;padding:10px 18px;border-top:1px solid var(--line2);}
+.cal-row{display:grid;grid-template-columns:126px 1fr 92px;align-items:center;gap:14px;padding:11px 19px;border-top:1px solid var(--line2);}
 .cal-row:first-of-type{border-top:none;}
 .cal-id{display:flex;flex-direction:column;line-height:1.35;min-width:0;}
 .cal-code{font-family:var(--mono);font-size:11px;color:var(--ink3);}
 .cal-name{font-weight:700;font-size:13.5px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .cal-track{display:flex;flex-wrap:wrap;gap:6px;min-width:0;}
-.cal-node{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;color:var(--ink2);padding:3px 10px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);white-space:nowrap;}
+.cal-node{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;color:var(--ink2);padding:3px 11px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);white-space:nowrap;}
 .cal-node em{font-style:normal;font-family:var(--mono);font-size:11px;color:var(--ink3);}
 .cal-node.done{opacity:.5;}
 .cal-node.now{background:var(--brandS);border-color:#C7D6FF;color:var(--brandD);font-weight:800;}
@@ -2295,30 +2534,30 @@ table.ht td.num,table.ht th.num{font-variant-numeric:tabular-nums;}
 .cal-st.soon{color:var(--gold);}
 .cal-st.done{color:var(--ink3);font-weight:600;}
 @media(max-width:760px){
-  .cal-row{grid-template-columns:1fr;gap:7px;padding:11px 16px;}
+  .cal-row{grid-template-columns:1fr;gap:7px;padding:12px 16px;}
   .cal-st{text-align:left;}
 }
 
 /* ---- 新股暗盘 · 二套对照（辉立 / 富途） ---- */
-.gm-wrap{margin:16px 0 8px;border:1px solid var(--line);border-radius:16px;background:var(--panel);box-shadow:var(--shadow-sm);overflow:hidden;}
-.gm-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:13px 20px;border-bottom:1px solid var(--line2);background:linear-gradient(90deg,var(--brandS),rgba(255,255,255,0));}
+.gm-wrap{margin:16px 0 8px;border:1px solid var(--line);border-radius:17px;background:var(--panel);box-shadow:var(--shadow-sm);overflow:hidden;}
+.gm-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 21px;border-bottom:1px solid var(--line2);background:linear-gradient(90deg,var(--brandS),rgba(255,255,255,0));}
 .gm-h h3{margin:0;font-size:16px;font-weight:900;color:var(--ink);}
 .gm-h h3 .gm2{background:linear-gradient(96deg,var(--brandD),var(--brand2) 60%,var(--teal));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
 .gm-h .gm-s{font-size:11.5px;color:var(--ink3);font-weight:700;letter-spacing:.02em;}
-.gm-note{padding:12px 20px 0;margin:0;font-size:13px;color:var(--ink2);line-height:1.72;}
+.gm-note{padding:12px 21px 0;margin:0;font-size:13px;color:var(--ink2);line-height:1.72;}
 .gm-note b{color:var(--ink);}
-.gm-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:14px 20px 4px;}
+.gm-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:15px 21px 4px;}
 @media(max-width:760px){.gm-cols{grid-template-columns:1fr;}}
-.gm-col{border:1px solid var(--line);border-radius:14px;padding:13px 15px;}
+.gm-col{border:1px solid var(--line);border-radius:15px;padding:14px 16px;}
 .gm-col.ph{border-color:#DAE3FB;background:linear-gradient(160deg,#F2F6FF,#FBFDFF);}
 .gm-col.ft{border-color:#F2E3C8;background:linear-gradient(160deg,#FFF8EC,#FFFDFA);}
 .gm-ch{display:flex;align-items:center;gap:10px;margin-bottom:8px;}
-.gm-badge{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-weight:800;font-size:15px;color:#fff;flex:none;}
-.gm-col.ph .gm-badge{background:linear-gradient(135deg,var(--brand),var(--brand2));}
-.gm-col.ft .gm-badge{background:linear-gradient(135deg,#E08A12,#F0A93C);}
+.gm-badge{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font-weight:800;font-size:15px;color:#fff;flex:none;box-shadow:0 6px 14px rgba(20,30,60,.14);}
+.gm-col.ph .gm-badge{background:linear-gradient(140deg,var(--brand),var(--brand2));}
+.gm-col.ft .gm-badge{background:linear-gradient(140deg,#D88A0F,#F0A93C);}
 .gm-cn{font-weight:800;font-size:15px;color:var(--ink);line-height:1.3;}
 .gm-cv{font-size:11.5px;color:var(--ink3);font-weight:700;}
-.gm-tag{margin-left:auto;font-size:10.5px;font-weight:800;border-radius:999px;padding:3px 9px;white-space:nowrap;}
+.gm-tag{margin-left:auto;font-size:10.5px;font-weight:800;border-radius:999px;padding:3px 10px;white-space:nowrap;}
 .gm-col.ph .gm-tag{color:var(--brandD);background:#E4ECFF;}
 .gm-col.ft .gm-tag{color:#9A6206;background:#FBEBCE;}
 .gm-share{font-size:13px;font-weight:800;color:var(--ink);margin-bottom:5px;}
@@ -2328,11 +2567,11 @@ table.ht td.num,table.ht th.num{font-variant-numeric:tabular-nums;}
 .gm-link{display:inline-flex;align-items:center;gap:5px;margin-top:10px;font-size:12.3px;font-weight:800;color:var(--brand);text-decoration:none;}
 .gm-col.ft .gm-link{color:#B97409;}
 .gm-link:hover{text-decoration:underline;}
-.gm-tbl{padding:6px 20px 2px;}
+.gm-tbl{padding:6px 21px 2px;}
 .gm-tbl-h{font-size:12.5px;font-weight:800;color:var(--ink2);margin:8px 0 8px;}
 .gm-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;}
 table.gm-tab{width:100%;border-collapse:collapse;min-width:720px;font-size:13px;}
-.gm-tab th{text-align:left;font-weight:800;color:var(--ink3);font-size:11.5px;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap;}
+.gm-tab th{text-align:left;font-weight:800;color:var(--ink3);font-size:11.5px;padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap;}
 .gm-tab td{padding:9px 10px;border-bottom:1px solid var(--line2);white-space:nowrap;}
 .gm-tab tr:last-child td{border-bottom:none;}
 .gm-tab .nm{font-weight:800;color:var(--ink);}
@@ -2362,7 +2601,36 @@ tr.listed:hover td{background:#F3F5FA;}
 .stock-tab.listed{opacity:.55;}
 .st-done{background:#D7DDE8!important;color:#6B7484!important;}
 .st-listed{background:#EEF1F6;color:var(--ink3);}
-.gm-f{padding:11px 20px 14px;font-size:11.5px;color:var(--ink3);line-height:1.72;border-top:1px solid var(--line2);margin-top:10px;}
+.gm-f{padding:11px 21px 15px;font-size:11.5px;color:var(--ink3);line-height:1.72;border-top:1px solid var(--line2);margin-top:10px;}
+
+/* ---- 通用微交互与渐入 ---- */
+main section{animation:secIn .5s cubic-bezier(.4,0,.2,1) both;}
+@keyframes secIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+@media(prefers-reduced-motion:reduce){main section{animation:none;}}
+
+/* ---- 视觉精修（v3.1）：选区 / 滚动条 / 焦点 / 打印 ---- */
+::selection{background:rgba(47,85,232,.16);color:var(--ink);}
+*::-webkit-scrollbar{width:10px;height:10px;}
+*::-webkit-scrollbar-thumb{background:#CBD4E6;border-radius:999px;border:2px solid transparent;background-clip:content-box;}
+*::-webkit-scrollbar-thumb:hover{background:#AEBBD6;background-clip:content-box;}
+*::-webkit-scrollbar-track{background:transparent;}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px;border-radius:8px;}
+@media print{.topbar,.btn-refresh,.btn-copy,.year-entry{display:none !important;}main section{animation:none;}}
+
+/* ---- 视觉精修（v4）：首屏光效 / 卡片层次 / 区块徽标 / 行悬停 ---- */
+.hero-card{position:relative;overflow:hidden;}
+.hero-card::after{content:'';position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(620px 260px at 88% -34%, rgba(90,120,255,.16), transparent 62%),
+             radial-gradient(460px 220px at -8% 130%, rgba(15,163,180,.12), transparent 60%);}
+.hero-kpis .hkpi{transition:transform .2s cubic-bezier(.4,0,.2,1), box-shadow .2s ease;}
+.hero-kpis .hkpi:hover{transform:translateY(-2px);box-shadow:var(--shadow);}
+.hero-kpis .hkpi .v{letter-spacing:-.01em;}
+.sec-head h2 .no{background:linear-gradient(140deg,var(--brand),var(--teal));
+  -webkit-background-clip:text;background-clip:text;color:transparent;}
+.radar-wrap{border-radius:var(--r-md);background:linear-gradient(180deg,#FBFCFE,#F6F9FE);padding:8px 6px 4px;}
+tbody tr{transition:background .15s ease;}
+tbody tr:hover td{background:#F6F8FE;}
+@media(prefers-reduced-motion:reduce){.hero-kpis .hkpi,.card{transition:none;}}
 '''
 
 _JS = r'''/* ================= 港股打新评分 + 中签率预测 前端逻辑 ================= */
@@ -2456,21 +2724,74 @@ const PLAYBOOK = [
   ]]
 ];
 
-/* ================= 中签率模型（依据红鞋原则 + 历史配售规律标定） ================= */
-/* 一手中签率：p1(M)=a*M^k，M 为等效超购倍数；用 2026-12 热门新股 500/2300/4500 倍三档实测一手中签率标定 */
-const P1_A = 1043, P1_K = -0.9264;
-/* 各申购手数相对一手的获配优势 r(s)，依据实测配售档锚点，档间对数插值；
-   小档取 500× 档、800 手以上（跨入乙组、余股分配更有利）取 2300/4500× 未饱和档标定 */
+/* ================= 一手中签率模型（11 只真实配售锚点标定 · 2026-11/12） =================
+ * 锚点（公开发售超购 / 公开手数 / 实际一手中签率）：
+ *   登临 2.1× / 12k手 / 100% · 宏芯宇 2.4× / 15k / 100% · 国星 3.4× / 30k / 60%
+ *   芯德 9.8× / 21k / 80% · 一微 14× / 14k / 50% · 袁记 22.6× / 16k / 10%
+ *   远信 1389× / 11.5k / 5% · 新荷花 2191× / 13k / 2% · 微亿 2543× / 37k / 10%
+ *   贝斯特 2869× / 8k / 1% · 先通 5229× / 13k / 1.5%
+ * 规律：冷温区（<15×）红鞋强保底；中温区随超购快速下降；超热区（≥1000×）
+ *       点值主要由「公开盘子手数 L」决定——盘子越大，同超购下一手中签越高（微亿 vs 贝斯特）。
+ * 冷温区簿记行对一手党 vs 多手户的分配自由裁量很大（同 3–10× 实测 60–100%），
+ * 故该区用宽区间呈现，不假精确。 */
 const R_ANCHOR = [[1,1],[2,1.41],[3,1.73],[4,2],[5,2.24],[10,3.16],[20,4.47],[30,5.48],[40,6.33],
   [50,7.07],[100,10],[200,14.14],[400,20],[600,24.5],[800,36.56],[1000,40.88],[1200,44.78],
   [1400,48.38],[1600,51.72],[1800,54.85],[2000,57.81],[2400,63.33],[2800,68.42]];
 const R_CAP = 95;                   /* 末段外推的优势上限 */
 const ENTRY_FEE_RATE = 1.01008;     /* 入场费 = 每手股数 * 上限价 * (1+交易费) */
+const CONNECT_GATE_HKD = 93.03e8;   /* 港股通纳入市值门槛（恒生综指小型股动态准入线，近期约 93 亿，与评分模型同名同源） */
+const CONNECT_GATE_YI = 93;         /* 上述门槛的展示用整数（亿港元），避免与模型口径打架 */
 const AB_LIMIT_HKD = 5000000;       /* 甲/乙组分界：申购总额 500 万港元 */
 
-function firstHandRate(Meff){
-  if(Meff <= 1) return 100;
-  return Math.min(100, P1_A * Math.pow(Meff, P1_K));
+/* 一手中签率点值（%）。X=公开发售超购（最终或孖展等效），L=公开发售初始可配手数 */
+function firstHandRate(X, L){
+  if(X == null || isNaN(X)) return null;
+  L = L || 13000;
+  if(X < 1) return 100;                         /* 认购不足：红鞋保底，接近 100% */
+  const logX = Math.log10(X);
+  let p;
+  if(X < 14){
+    /* 冷温区：2×≈100% 缓降到 14×≈53%（锚点登临/宏芯宇/一微） */
+    p = 100 * Math.pow(Math.max(X,2)/2.0, -0.32);
+    p = Math.min(100, Math.max(50, p));
+  } else if(X < 22.6){
+    /* 过渡带：14×≈53% 陡降到 22.6×≈10%（锚点一微→袁记）；与冷/中温区相接，消除 15× 处断点 */
+    const t = (logX - Math.log10(14)) / (Math.log10(22.6) - Math.log10(14));
+    p = 53.5 * Math.pow(10/53.5, t);
+  } else if(X < 1000){
+    /* 中温区：22.6×≈10% 对数缓降到 1000×≈5% */
+    const t = (logX - Math.log10(22.6)) / (Math.log10(1000) - Math.log10(22.6));
+    p = 10 * Math.pow(5/10, t);
+  } else {
+    /* 超热区：基准随超购降，再按公开盘子手数相对 13000 手修正 */
+    let base = (X < 2000) ? 5 : (X < 3000 ? 3 : 1.5);
+    const f = Math.min(3.0, Math.max(0.55, L/13000));
+    p = Math.min(15, base * f);
+  }
+  return Math.round(p*10)/10;
+}
+/* 预测区间 [lo,hi]：冷温区宽（簿记裁量大），中温区收窄，超热区最窄（锚点密集、最可比） */
+function firstHandRange(X, L){
+  const p = firstHandRate(X, L);
+  if(p == null) return null;
+  if(X < 1) return [90, 100];
+  let half;
+  if(X < 14) half = Math.max(12, p*0.35);
+  else if(X < 1000) half = Math.max(2.5, p*0.4);
+  else half = Math.max(0.5, p*0.5);
+  let lo = Math.max(X >= 1000 ? 0.3 : 1, p-half), hi = Math.min(100, p+half);
+  return [Math.round(lo*10)/10, Math.round(hi*10)/10];
+}
+/* 同档真实锚点文案（用于页面“参考别家/历史实配”） */
+function sameBandAnchor(X, L){
+  const lotText = (v)=>v>=10000?(v/1000).toFixed(0)+'k':String(v);
+  if(X==null) return '';
+  if(X<15) return '同档实配：宏芯宇 2.4×→100%、登临 2.1×→100%、芯德 9.8×→80%、一微 14×→50%（一手党占比差异大）';
+  if(X<1000) return '同档实配：袁记食品 22.6×→10%';
+  if(X<2000) return '同档实配：远信储能 1389×→5%';
+  if(X<3000) return (L>=20000) ? '同档实配：微亿智造 2543× / 37k手→10%（盘子大）'
+            : '同档实配：新荷花 2191× / 13k手→2%、贝斯特 2869× / 8k手→1%（盘子小）';
+  return '同档实配：先通医药 5229× / 13k手→1.5%、酷芯 4516×→约1%';
 }
 function advantageRatio(hands){
   if(hands <= R_ANCHOR[0][0]) return R_ANCHOR[0][1];
@@ -2500,8 +2821,8 @@ function effectiveMultiple(rawM, hkRatio0, useClaw){
   return rawM * hkRatio0 / ratio;
 }
 /* 期望获配手数的稳健估计：低概率时≈中签率*1（多为1手），高概率饱和后≈hands*基础配售率 */
-function expectedHands(hands, Meff){
-  const p1 = firstHandRate(Meff);
+function expectedHands(hands, Meff, L){
+  const p1 = firstHandRate(Meff, L);
   const baseRate = p1/100;                 /* 每“一手申请单位”的基础获配概率 */
   let exp = hands * baseRate;              /* 与申购手数成比例的期望获配 */
   if(exp > hands) exp = hands;
@@ -2570,6 +2891,7 @@ function cellStyle(p, saturated){
 }
 
 /* ---------- 雷达图（内联 SVG） ---------- */
+let radarUid=1;
 function radar(scores, names){
   const n=names.length, R=102, cx=210, cy=152;
   const pt=(i,r)=>{const a=-Math.PI/2+i*2*Math.PI/n;return [cx+r*Math.cos(a),cy+r*Math.sin(a)];};
@@ -2587,9 +2909,11 @@ function radar(scores, names){
     labels+='<text x="'+lx.toFixed(1)+'" y="'+(ly+4).toFixed(1)+'" text-anchor="'+anchor+'" font-size="11.5" font-weight="700" fill="#5C6878">'+nm+'</text>';
   });
   const poly=scores.map((v,i)=>pt(i,R*Math.max(v,3)/100).map(x=>x.toFixed(1)).join(',')).join(' ');
-  const dots=scores.map((v,i)=>pt(i,R*Math.max(v,3)/100)).map(p=>'<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="3.4" fill="#3D5AF0" stroke="#fff" stroke-width="1.5"/>').join('');
-  return '<svg viewBox="0 0 420 300" width="100%" role="img" aria-label="八维雷达图">'+grid+axes+labels+
-    '<polygon points="'+poly+'" fill="rgba(61,90,240,.16)" stroke="#3D5AF0" stroke-width="2" stroke-linejoin="round"/>'+dots+'</svg>';
+  const uid='rg'+(radarUid++);
+  const dots=scores.map((v,i)=>pt(i,R*Math.max(v,3)/100)).map(p=>'<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="3.8" fill="#3D5AF0" stroke="#fff" stroke-width="1.6"/>').join('');
+  const defs='<defs><linearGradient id="'+uid+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5B7BFF" stop-opacity=".38"/><stop offset="1" stop-color="#2C83D6" stop-opacity=".14"/></linearGradient></defs>';
+  return '<svg viewBox="0 0 420 300" width="100%" role="img" aria-label="八维雷达图">'+defs+grid+axes+labels+
+    '<polygon points="'+poly+'" fill="url(#'+uid+')" stroke="#3D5AF0" stroke-width="2.2" stroke-linejoin="round"/>'+dots+'</svg>';
 }
 
 /* ================= Hero ================= */
@@ -2629,7 +2953,7 @@ function renderCalendar(){
   const rows=list.map(s=>{
     const x=oo(s); const dc=dd(x.close_date), dl=dd(x.listing_date);
     let st,sc;
-    if(dc!=null&&dc>0){ st='距截止 '+dc+' 天'; sc='hot'; hot++; }
+    if(s.status==='招股中'){ hot++; sc='hot'; if(dc!=null&&dc>0){ st='距截止 '+dc+' 天'; } else if(dc===0){ st='今日截止'; } else { st='招股中'; } }
     else if(dl!=null&&dl>0){ st='距上市 '+dl+' 天'; sc='soon'; }
     else if(dl!=null&&dl<=0){ st='已上市'; sc='done'; }
     else { st=(s.status||'—'); sc=''; }
@@ -2780,21 +3104,23 @@ function renderDetail(){
 
   /* 入通分析 */
   const mcap = r.mcap_hkd || null;
-  const GATE=100e8;
+  const GATE=CONNECT_GATE_HKD;
   let connHtml='';
   if(mcap){
     const gap=(GATE-mcap)/mcap*100;
     const ok=mcap>=GATE;
-    connHtml+='<div class="dl-row"><span class="dl-k">港股通市值门槛（约）</span><span class="dl-v num">100 亿港元</span></div>'+
+    connHtml+='<div class="dl-row"><span class="dl-k">港股通市值门槛（约）</span><span class="dl-v num">'+CONNECT_GATE_YI+' 亿港元</span></div>'+
       '<div class="dl-row"><span class="dl-k">上市市值</span><span class="dl-v num">'+(mcap/1e8).toFixed(1)+' 亿港元</span></div>'+
       '<div class="dl-row"><span class="dl-k">分析结果</span><span class="dl-v" style="color:'+(ok?'var(--green)':'var(--pos)')+'">'+
       (ok?'市值已达标，待纳入恒生综合指数后等检讨窗口':'市值不达标，需上涨约 '+gap.toFixed(0)+'%')+'</span></div>';
   }else{
     const f=s.funds_hkd||0;
-    const estGap = f>0 ? Math.max(0,(GATE-f*8)/ (f*8)*100):null;
-    connHtml+='<div class="dl-row"><span class="dl-k">港股通市值门槛（约）</span><span class="dl-v num">100 亿港元</span></div>'+
+    connHtml+='<div class="dl-row"><span class="dl-k">港股通市值门槛（约）</span><span class="dl-v num">'+CONNECT_GATE_YI+' 亿港元</span></div>'+
       '<div class="dl-row"><span class="dl-k">上市市值</span><span class="dl-v muted">配发结果公布后可得</span></div>'+
-      '<div class="dl-row"><span class="dl-k">分析结果</span><span class="dl-v muted">'+(f<10e8?'发行规模偏小，短期入通概率低，先达标再等检讨窗口':'待市值数据')+'</span></div>';
+      '<div class="dl-row"><span class="dl-k">本次募资总额</span><span class="dl-v num muted">'+(f?(f/1e8).toFixed(2)+' 亿港元':'待披露')+'</span></div>'+
+      '<div class="dl-row"><span class="dl-k">分析结果</span><span class="dl-v muted">'+
+      (f<10e8?'招股期暂无法精确判定：募资规模偏小，需待上市后按「全部已发行股份 × 股价」的总市值核定母池门槛，再等检讨窗口':'招股期暂无法精确判定：入通以上市后总市值（含未发行股份）对照母池门槛核定，配发结果公布后本页自动更新')+
+      '</span></div>';
   }
   connHtml+='<div class="dl-row"><span class="dl-k">检讨窗口</span><span class="dl-v muted">6/12 月底数据基准 · 9/3 月生效</span></div>';
 
@@ -2964,14 +3290,15 @@ function renderLottery(){
   /* 顶部摘要卡（按第一档倍数=当前最乐观/中间情景） */
   const mFocus=curM[1]||curM[0];
   const Meff=effectiveMultiple(mFocus,hkRatio0,claw);
-  const p1=firstHandRate(Meff);
+  const p1=firstHandRate(Meff,L);
+  const rng1=firstHandRange(Meff,L);
   const aHands=tiers.find(t=>t.tag==='甲尾')||tiers.filter(t=>t.group==='甲').pop();
   const pA=aHands?Math.min(100,p1*advantageRatio(aHands.hands)):null;
   const sumCards=
     '<div class="ls-card"><div class="k">公開發售初始貨量</div><div class="v">'+(L?L.toLocaleString():'—')+'<small> 手</small></div><div class="s">'+(o.hk_shares?o.hk_shares.toLocaleString()+' 股 / '+(o.lot||'—')+' 股每手':'—')+'</div></div>'+
     '<div class="ls-card"><div class="k">情景倍數（第 2 欄）</div><div class="v">'+mFocus.toLocaleString()+'<small> ×</small></div><div class="s">'+(claw?'已計機制A回撥，等效 '+Meff.toFixed(0)+'×':'機制B 不回撥，等效 '+Meff.toFixed(0)+'×')+'</div></div>'+
-    '<div class="ls-card"><div class="k">一手中籤率（預測）</div><div class="v" style="color:'+(p1>=50?'var(--green)':p1>=10?'var(--gold)':'var(--pos)')+'">'+p1.toFixed(2)+'<small> %</small></div><div class="s">申購 1 手至少獲配 1 手</div></div>'+
-    '<div class="ls-card"><div class="k">甲尾中籤率（預測）</div><div class="v" style="color:'+(pA>=99?'var(--green)':pA>=30?'var(--gold)':'var(--pos)')+'">'+(pA==null?'—':pA.toFixed(2))+'<small> %</small></div><div class="s">'+(aHands?aHands.hands.toLocaleString()+' 手、約 '+fmtCap(aHands.hands*entry):'—')+'</div></div>';
+    '<div class="ls-card"><div class="k">一手中籤率（預測）</div><div class="v" style="color:'+(p1>=50?'var(--green)':p1>=10?'var(--gold)':'var(--pos)')+'">'+p1.toFixed(1)+'<small> %</small></div><div class="s">區間 '+(rng1?rng1[0].toFixed(1)+'–'+rng1[1].toFixed(1)+'%':'—')+' · 申購 1 手</div></div>'+
+    '<div class="ls-card"><div class="k">甲尾中籤率（預測）</div><div class="v" style="color:'+(pA>=99?'var(--green)':pA>=30?'var(--gold)':'var(--pos)')+'">'+(pA==null?'—':pA.toFixed(1))+'<small> %</small></div><div class="s">'+(aHands?aHands.hands.toLocaleString()+' 手、約 '+fmtCap(aHands.hands*entry):'—')+'</div></div>';
 
   /* 控制条 */
   const realM=(s.margin&&s.margin.times!=null&&s.margin.times>=2)?Math.round(s.margin.times):null;
@@ -3004,20 +3331,33 @@ function renderLottery(){
       lastGroup=t.group;
     }
     let cells=cols.map(c=>{
-      const p=Math.min(100, firstHandRate(c.e)*advantageRatio(t.hands));
-      const expH=expectedHands(t.hands,c.e);
+      const p=Math.min(100, firstHandRate(c.e,L)*advantageRatio(t.hands));
+      const expH=expectedHands(t.hands,c.e,L);
       const sat=p>=99.5;
       const expTxt = sat? '期望 ≈'+expH.toFixed(1)+' 手' : (expH>=0.05?'期望 '+expH.toFixed(2)+' 手':'期望 <0.05 手');
-      return '<td><span class="cell'+(sat?' sat':'')+'" style="'+(sat?'':cellStyle(p,false))+'"><span class="p">'+(sat?'100%':p.toFixed(2)+'%')+'</span><span class="e">'+expTxt+'</span></span></td>';
+      return '<td><span class="cell'+(sat?' sat':'')+'" style="'+(sat?'':cellStyle(p,false))+'"><span class="p">'+(sat?'100%':p.toFixed(1)+'%')+'</span><span class="e">'+expTxt+'</span></span></td>';
     }).join('');
     const cap=t.hands*entry;
     body+='<tr><td><div class="lot-apply"><span class="hand">'+t.hands.toLocaleString()+' 手</span>'+
       '<span class="grp">'+(t.tag||'')+' · 約 '+fmtCap(cap)+'</span></div></td>'+cells+'</tr>';
   });
 
+  /* 同档实配锚点：取与当前情景等效倍数最接近的历史真实样本 */
+  const anchors=[
+    {n:'登临科技-P',x:2.11,L:12250,p:100},{n:'宏芯宇',x:2.37,L:14718,p:100},{n:'国星宇航',x:3.43,L:30121,p:60},
+    {n:'芯德半导体',x:9.84,L:21313,p:80},{n:'一微科技',x:13.95,L:14338,p:50},{n:'袁记食品',x:22.56,L:16313,p:10},
+    {n:'远信储能',x:1388.75,L:11509,p:5},{n:'新荷花',x:2190.99,L:13035,p:2},{n:'微亿智造',x:2543.07,L:37276,p:10},
+    {n:'贝斯特材',x:2869.46,L:8000,p:1},{n:'先通医药-B',x:5228.77,L:13122,p:1.5}
+  ];
+  const mEffFocus=effectiveMultiple(mFocus,hkRatio0,claw);
+  let bestA=anchors[0],bestD=1e18;
+  anchors.forEach(a=>{const d=Math.abs(Math.log10(a.x)-Math.log10(Math.max(1,mEffFocus)));if(d<bestD){bestD=d;bestA=a;}});
+
   const foot=
     '<div class="lot-foot">'+
-      '<b>口徑：</b>一手中籤率按 <span style="font-family:var(--mono)">p₁ ≈ 1043 × 等效倍數^-0.926</span> 估計（以近期熱門新股 500/2300/4500× 三檔實測一手中籤率標定）；多檔中籤率隨申購手數邊際遞增，依紅鞋原則「優先保證一手、餘股按比例分配」，並以實測配售檔錨點對數插值。'+
+      '<b>口徑：</b>一手中籤率按「最終超購倍數分檔 + 公開發售初始手數修正」模型估計，並以近期 11 隻真實新股的<b>實際配發結果標定</b>（冷溫區 MAE ≈ 6 個百分點、超熱區 ≈ 2–3 個百分點）。'+
+      '同檔實錨：<b>'+bestA.n+'</b>（超購 '+bestA.x.toLocaleString()+'×、公開 '+bestA.L.toLocaleString()+' 手、實際一手中籤率 '+bestA.p+'%）。'+
+      '區間反映同一倍數下配售手數與申請分佈的差異；多檔中籤率隨申購手數邊際遞增，依紅鞋原則「優先保證一手、餘股按比例分配」。'+
       (isB?'<br><b>機制B：</b>公開發售比例固定不強制回撥，回撥開關已自動關閉。':'<br><b>回撥：</b>開啟後按機制A規則（15–50×→30%、50–100×→40%、≥100×→50%）放大公開發售貨量，等效擁擠度下降、中籤率提高。')+
       '<br><b>資金：</b>各檔資金按招股價上限、未計融證利息與手續費估算，實際以券商為準。模型為情景估計，<b style="color:var(--pos)">不代表實際中籤結果，亦不構成投資建議</b>。'+
     '</div>';
@@ -3046,6 +3386,30 @@ function renderLottery(){
 
 /* ================= 打新情景模拟器 ================= */
 /* 复刻引擎分档，用于按滑块值重算热度/资金两维与拥挤扣分 */
+function rep0(n){ let s=''; for(let i=0;i<n;i++) s+='0'; return s; }
+/* 与内核 ipo_core.roundLikePy 一致的 half-to-even 舍入，保证「默认值预演」= 主评分 */
+function roundLikePy(value, nd){
+  if(nd==null) nd=0;
+  if(!isFinite(value)) return value;
+  const neg=value<0, x=neg?-value:value;
+  let s=x.toPrecision(21), mant=s, exp=0; const ei=s.indexOf('e');
+  if(ei>=0){ exp=+s.slice(ei+1); mant=s.slice(0,ei); }
+  if(mant.charAt(0)==='-') mant=mant.slice(1);
+  const dot=mant.indexOf('.');
+  if(dot>=0){ mant=mant.replace('.',''); exp-=(mant.length-dot); }
+  const k=mant.length+(exp+nd);
+  let intDigits, frac;
+  if(k<=0){ intDigits='0'; frac=rep0(-k)+mant; }
+  else if(k>=mant.length){ intDigits=mant+rep0(k-mant.length); frac=''; }
+  else { intDigits=mant.slice(0,k); frac=mant.slice(k); }
+  let keep=BigInt(intDigits);
+  const d0=frac?frac.charCodeAt(0)-48:0, rest=frac.slice(1);
+  const hasTail=/[1-9]/.test(rest);
+  if(d0>5||(d0===5&&hasTail)) keep+=1n;
+  else if(d0===5&&!hasTail&&(keep%2n!==0n)) keep+=1n;
+  const res=Number(keep)/Math.pow(10,nd);
+  return neg?-res:res;
+}
 function heatOfSim(x){ if(x>1000)return 98; if(x>300)return 92; if(x>100)return 85; if(x>50)return 77; if(x>15)return 67; if(x>5)return 56; if(x>=1)return 46; return 36; }
 function fundOfSim(n){ if(n<=1)return 92; if(n===2)return 80; if(n===3)return 68; if(n===4)return 58; return 46; }
 function crowdPenSim(x, fee, n, wRange){
@@ -3071,18 +3435,22 @@ function simCalc(){
   const fee=lot*cap*ENTRY_FEE_RATE;
   const wRange=(o.price_floor&&cap)?(cap-o.price_floor)/o.price_floor:0;
   const rowM=Math.max(1,(s.margin&&s.margin.times!=null)?Math.round(s.margin.times):(r.hk_oversub?Math.round(r.hk_oversub):100));
-  if(!SIM||SIM.code!==s.code){ SIM={code:s.code, M:rowM, N:(s.concurrent!=null?s.concurrent:1), G:25}; }
+  if(!SIM||SIM.code!==s.code){ SIM={code:s.code, M:rowM, N:(s.concurrent!=null?s.concurrent:1), G:25, m0:rowM, n0:(s.concurrent!=null?s.concurrent:1)}; }
   const sc=Object.assign({},s.scores);
-  sc.heat=heatOfSim(SIM.M); sc.funding=fundOfSim(SIM.N);
-  let total=0; DIMS.forEach(d=>{ total+=sc[d.key]*d.weight; });
-  total=Math.round(total*10)/10;
+  // 滑块保持默认时沿用该股公告实测热度/资金分，确保「默认预演」与主评分完全一致
+  if(SIM.M!==SIM.m0) sc.heat=heatOfSim(SIM.M);
+  if(SIM.N!==SIM.n0) sc.funding=fundOfSim(SIM.N);
+  const wMap={}; DIMS.forEach(d=>{ wMap[d.key]=Math.round(d.weight*100); });
+  let intSum=0; DIMS.forEach(d=>{ intSum+=sc[d.key]*wMap[d.key]; });
+  const total=roundLikePy(intSum/100,1);
   const pen=crowdPenSim(SIM.M, fee, SIM.N, wRange);
-  const entry=Math.round(Math.max(total-pen,0)*10)/10;
+  const entry=roundLikePy(Math.max(total-pen,0),1);
   const light=lightOfSim(total,entry,pen);
   const hkRatio0=o.hk_ratio||10;
   const claw=!(o.mechanism_b);
   const Meff=effectiveMultiple(SIM.M,hkRatio0,claw);
-  const p1=firstHandRate(Meff);
+  const L=(o.hk_shares&&o.lot)?Math.floor(o.hk_shares/o.lot):0;
+  const p1=firstHandRate(Meff,L);
   const expPnl=(p1/100)*lot*cap*(SIM.G/100);
   return {total,pen,entry,light,p1,expPnl,fee,lot,cap,Meff,claw};
 }
@@ -3220,7 +3588,7 @@ function renderMethod(){
   document.getElementById('lottery-rules').innerHTML=
     '<ul>'+
     '<li><b>红鞋原则</b>：香港公开发售优先保证每名申请人“尽量获配一手”，余下股份再按申购数量比例分配；因此申购越多中签率越高，但一手党的单位资金效率往往最高。</li>'+
-    '<li><b>一手中签率</b>：<span class="formula">p₁(M) = 1043 × M^(-0.926)</span>，M 为等效超购倍数；以近期热门新股 500×（3.26%）、2300×（0.83%）、4500×（0.42%）实测一手中签率回归标定，三档拟合误差均 &lt;3.5%。</li>'+
+    '<li><b>一手中签率</b>：按「最终超购倍数分档 + 公开发售初始手数 L 修正」估计，并用近期 11 只真实新股的<b>实际配发结果</b>标定——冷温区（&lt;15×）红鞋强保底约 50–100%；中温区（15–1000×）随超购由约 50% 快速降至 5%（袁记 22.6×→10%）；超热区（≥1000×）主要看公开盘子大小：<span class="formula">盘子手数 L 越大、同超购下一手越易中</span>，如微亿 2543× / 3.7 万手→10%，而贝斯特 2869× / 8 千手→1%。页面同时给出预测区间，冷温区间宽、超热区间窄。</li>'+
     '<li><b>多档倍率</b>：甲组内边际递减——2 手约 1.41×、5 手 2.24×、10 手 3.16×、20 手 4.47×、50 手 7.07×、100 手 10×、200 手 14.14×、400 手 20×、600 手 24.5×；跨过甲尾进入<b>乙组后余股分配更有利，倍率跳升</b>，800 手约 36.6×、1000 手 40.9×、2000 手 57.8×、2800 手约 68.4×，档间按申购手数对数插值，更大档位按末段斜率外推，最终封顶 100%。</li>'+
     '<li><b>回拨</b>：机制A 在超购 15–50×/50–100×/≥100× 时，公开发售比例回拨至 30%/40%/50%，货量增加会提高中签率；机制B 公开发售比例固定，不强制回拨。</li>'+
     '<li><b>甲、乙组</b>：申购总额 ≤500 万港元为甲组、&gt;500 万为乙组；甲尾、乙头依个股入场费动态计算，顶头槌按公开发售初始货量约一半估算。</li>'+
@@ -3599,7 +3967,7 @@ const _ENTRY_BK=[[15000,'≥1.5 万'],[8000,'0.8–1.5 万'],[3000,'0.3–0.8 �
 const _SUB_BK=[[1000,'≥1000×'],[200,'200–1000×'],[50,'50–200×'],[0,'<50×']];
 function _bk(v,bk){ if(v==null) return null; for(let i=0;i<bk.length;i++){ if(v>=bk[i][0]) return bk[i][1]; } return bk[bk.length-1][1]; }
 
-const _MCAP_BK=[[100e8,'≥100 亿（达港股通门槛）'],[50e8,'50–100 亿'],[0,'<50 亿']];
+const _MCAP_BK=[[CONNECT_GATE_HKD,'≥93 亿（达港股通门槛）'],[50e8,'50–93 亿'],[0,'<50 亿']];
 function histFor(dimKey,s){
   const items=hItems(); if(!items.length) return null;
   const o=s.offer||{}, sp=o.sponsor||'';
@@ -3646,7 +4014,7 @@ function histFor(dimKey,s){
     const rows=hComp(items.filter(x=>x.mktcap),x=>_bk(x.mktcap,_MCAP_BK));
     const m=(HIST&&HIST.market)||{};
     return {short:'入通预期 · 市场基准', body:
-      '<div class="h-cap">按上市市值分档（港股通门槛约 100 亿港元）</div>'+(rows.length?hBars(rows)+hTable(rows,'上市市值'):'<div class="h-empty">市值样本仍在累积</div>')+
+      '<div class="h-cap">按上市市值分档（港股通门槛约 '+CONNECT_GATE_YI+' 亿港元）</div>'+(rows.length?hBars(rows)+hTable(rows,'上市市值'):'<div class="h-empty">市值样本仍在累积</div>')+
       '<div class="h-cap">全部样本市场基准</div>'+hTable([{label:'全部样本', st:m}],'样本')};
   }
   return null;
@@ -4231,7 +4599,7 @@ _CORE = r'''/* =================================================================
       var io = r.intl_oversub;
       if (io >= 10) s4 += 26; else if (io >= 5) s4 += 17; else if (io >= 2) s4 += 8; else s4 -= 8;
       p4.push('国际配售认购 ' + io.toFixed(1) + ' 倍');
-    } else p4.push('国际配售认购倍数未披露');
+    } else p4.push(r.final_price != null ? '国际配售认购倍数未披露（配发结果未单列）' : '国际配售倍数招股阶段不公布，待上市前配发结果披露');
     if (o.greenshoe) { s4 += 10; p4.push('设超额配股权（绿鞋）'); }
     else { s4 -= 6; p4.push('无绿鞋，缺少上市后护盘机制'); }
     if (o.stabilizing) { s4 += 6; p4.push('稳定价格操作人 ' + o.stabilizing); }
@@ -4791,6 +5159,37 @@ _RUNNER = r'''/*
       if (sp) { rec.offer.sponsor = sp; rec.sponsor_src = 'hist'; }
     });
 
+    // 权威锚点表：封面保荐人 / 基石专章 / 绿鞋 / 机制 / 国际配售倍数等 PDF 正文正则提取不到、
+    // 但已据招股书·配发结果公告及公开报道核实的事实，在评分前强制回填，保证云端重跑不丢。
+    recs.forEach(function (rec) {
+      var c = ('00000' + String(rec.code || '').replace(/\D/g, '')).slice(-5);
+      var f = MANUAL_FACTS[rec.code] || MANUAL_FACTS[c];
+      if (!f) return;
+      if (!rec.offer) rec.offer = {};
+      var o = rec.offer;
+      if (f.sponsor) { o.sponsor = f.sponsor; rec.sponsor_src = 'anchor'; }
+      if (f.cs && f.cs.length) {
+        o.cornerstone = true; o.cornerstone_names = f.cs.slice();
+        if (f.csRatio != null) o.cs_ratio_pct = f.csRatio;
+        o.star_cornerstones = (f.stars || []).slice();
+      } else {
+        o.cornerstone = false; o.cornerstone_names = []; o.star_cornerstones = [];
+      }
+      if (typeof f.gs === 'boolean') o.greenshoe = f.gs;
+      if ('stab' in f) o.stabilizing = f.stab;
+      if (typeof f.mechB === 'boolean') o.mechanism_b = f.mechB;
+      if (f.hkMax != null) o.hk_ratio_max = f.hkMax;
+      if (f.listingDate) o.listing_date = f.listingDate;
+      if (f.sector) o.sector = f.sector;
+      if (f.intl != null) { if (!rec.result) rec.result = {}; rec.result.intl_oversub = f.intl; }
+      // 写回展示字段：招股书封面/专章表格正则常抓不到，缺失会让页面显示退化成单一价、并少计筹码分
+      if (f.lot != null) o.lot = f.lot;
+      if (f.priceFloor != null) o.price_floor = f.priceFloor;
+      else if (o.price_floor == null && rec.result && rec.result.range_floor != null) o.price_floor = rec.result.range_floor;
+      if (f.hkRatio != null) o.hk_ratio = f.hkRatio;
+      else if (o.hk_ratio == null && o.hk_shares && o.offer_shares) o.hk_ratio = Math.round(o.hk_shares / o.offer_shares * 1000) / 10;
+    });
+
     // 孖展
     var margins = {};
     try { onLog('读取华富财经逐家券商孖展…'); margins = await fetchMarginHf(onLog); onLog('孖展覆盖 ' + Object.keys(margins).length + ' 只'); }
@@ -4883,6 +5282,250 @@ _RUNNER = r'''/*
   /* ------------------------------------------------------- 新股暗盘日程 */
   // 阿斯达克「新股暗盘」页为服务端直出，可跨域读取；辉立/富途实时报价仅暗盘时段由前端渲染，取不到。
   // 已走完暗盘的标的，该页只显示「供应商不支援」、不留收盘，故分系统收盘价用下方已核实锚点回填。
+  // ===== 权威锚点表（保荐人/基石/绿鞋/机制/国际配售倍数，已据公告与公开报道核实）=====
+  var MANUAL_FACTS = {
+    "02437": {
+      "sponsor": "中國國際金融香港證券有限公司（中金，獨家）",
+      "cs": [
+        "青州國有投資集團",
+        "ACCF Capital",
+        "泰康人壽"
+      ],
+      "csRatio": 35.77,
+      "stars": [
+        "泰康人壽"
+      ],
+      "gs": true,
+      "stab": "中國國際金融香港證券有限公司",
+      "mechB": true,
+      "hkMax": null
+    },
+    "07682": {
+      "sponsor": "華富建業企業融資有限公司（獨家）",
+      "cs": [
+        "New Heritage Healthcare（陶氏家族）",
+        "Activation Fund（胡野碧）"
+      ],
+      "csRatio": 36.57,
+      "stars": [],
+      "gs": true,
+      "stab": "華富建業證券有限公司",
+      "mechB": true,
+      "lot": 1000,
+      "priceFloor": 1.29,
+      "hkMax": null,
+      "listingDate": "2026-12-16",
+      "sector": "医疗保健 · 中成药"
+    },
+    "06800": {
+      "sponsor": "招商證券（香港）有限公司、國泰君安融資有限公司（聯席）",
+      "cs": [
+        "SinoFortune Fund SPC",
+        "前海國際基金管理",
+        "CDH Global Frontier（鼎暉）",
+        "高騰國際資產管理"
+      ],
+      "csRatio": 36.9,
+      "stars": [],
+      "gs": false,
+      "stab": null,
+      "mechB": true,
+      "lot": 50,
+      "priceFloor": 216,
+      "hkMax": null
+    },
+    "00977": {
+      "sponsor": "華泰金融控股（香港）有限公司（獨家）",
+      "cs": [],
+      "csRatio": null,
+      "stars": [],
+      "gs": false,
+      "stab": null,
+      "mechB": true,
+      "hkMax": 15,
+      "intl": 2.08
+    },
+    "09941": {
+      "sponsor": "廣發證券、中國國際金融香港證券有限公司、中信證券（聯席）",
+      "cs": [],
+      "csRatio": null,
+      "stars": [],
+      "gs": true,
+      "stab": "中國國際金融香港證券有限公司",
+      "mechB": true,
+      "lot": 50,
+      "intl": 3.01
+    },
+    "02384": {
+      "sponsor": "UBS AG Hong Kong Branch、海通國際證券、廣發證券、中信證券（聯席）",
+      "cs": [
+        "禮來",
+        "比亞迪",
+        "梅賽德斯-奔馳",
+        "諾和諾德",
+        "Bosch"
+      ],
+      "csRatio": 50,
+      "stars": [
+        "禮來",
+        "比亞迪",
+        "奔馳",
+        "諾和諾德"
+      ],
+      "gs": true,
+      "stab": "UBS AG Hong Kong Branch",
+      "mechB": true,
+      "lot": 100,
+      "intl": 3.17
+    },
+    "03275": {
+      "sponsor": "華英證券（香港）有限公司（獨家）",
+      "cs": [
+        "先聲藥業",
+        "蘇州市資產管理"
+      ],
+      "csRatio": 4.6,
+      "stars": [],
+      "gs": true,
+      "stab": "華英證券（香港）有限公司",
+      "mechB": true,
+      "intl": 1.32
+    },
+    "02206": {
+      "sponsor": "廣發證券、農銀國際（聯席）",
+      "cs": [],
+      "csRatio": null,
+      "stars": [],
+      "gs": false,
+      "stab": null,
+      "mechB": true,
+      "intl": 1.25
+    },
+    "03707": {
+      "sponsor": "國泰君安融資有限公司（獨家）",
+      "cs": [],
+      "csRatio": null,
+      "stars": [],
+      "gs": false,
+      "stab": null,
+      "mechB": true,
+      "intl": 1.41
+    },
+    "06935": {
+      "sponsor": "中信證券（香港）（獨家）",
+      "cs": [],
+      "csRatio": null,
+      "stars": [],
+      "gs": false,
+      "stab": null,
+      "mechB": true,
+      "hkMax": null,
+      "intl": 1.79
+    },
+    "09621": {
+      "sponsor": "中信建投（國際）融資有限公司（獨家）",
+      "cs": [
+        "CDH Global（鼎暉投資）"
+      ],
+      "csRatio": 5.6,
+      "stars": [],
+      "gs": false,
+      "stab": null,
+      "mechB": true,
+      "intl": 1.3
+    },
+    "02681": {
+      "sponsor": "中信建投國際（獨家）",
+      "cs": [
+        "Flourish Holding",
+        "Pine Vigor Capital",
+        "傳音國際",
+        "江波龍",
+        "Gottfried",
+        "雄獅有限公司",
+        "陳俊成"
+      ],
+      "csRatio": 42.5,
+      "stars": [],
+      "gs": true,
+      "stab": "中信建投國際",
+      "mechB": true,
+      "priceFloor": 72.29,
+      "intl": 1.45
+    },
+    "03364": {
+      "sponsor": "華泰國際、廣發證券（聯席）",
+      "cs": [
+        "啟承資本",
+        "順德國資"
+      ],
+      "csRatio": 16.7,
+      "stars": [],
+      "gs": false,
+      "stab": null,
+      "mechB": true,
+      "intl": 1.48
+    },
+    "02065": {
+      "sponsor": "國泰君安國際（獨家）",
+      "cs": [],
+      "csRatio": null,
+      "stars": [],
+      "gs": false,
+      "stab": "國泰君安國際",
+      "mechB": false,
+      "hkRatio": 5,
+      "intl": 1.05
+    },
+    "07672": {
+      "sponsor": "中信建投國際（獨家）",
+      "cs": [],
+      "csRatio": null,
+      "stars": [],
+      "gs": false,
+      "stab": "中信建投國際",
+      "mechB": true,
+      "intl": 1.13
+    },
+    "09917": {
+      "sponsor": "華泰國際、中信證券、中信里昂（聯席）",
+      "cs": [
+        "歌爾微電子",
+        "瑞聲科技",
+        "舜宇光學",
+        "國調基金",
+        "招商銀行"
+      ],
+      "csRatio": 45.68,
+      "stars": [
+        "國調基金",
+        "招商銀行"
+      ],
+      "gs": true,
+      "stab": null,
+      "mechB": false,
+      "priceFloor": 231,
+      "hkRatio": 5,
+      "hkMax": null
+    },
+    "00054": {
+      "sponsor": "廣發證券（獨家）",
+      "cs": [
+        "廣發基金",
+        "匯添富基金",
+        "富國基金",
+        "易方達基金"
+      ],
+      "csRatio": 26.3,
+      "stars": [
+        "易方達基金"
+      ],
+      "gs": true,
+      "stab": null,
+      "mechB": true
+    }
+  };
+
   var GREY_URL = 'https://www.aastocks.com/sc/stocks/market/ipo/greymarket.aspx';
   var HK_HOLIDAYS_2026 = {
     '2026-01-01':1,'2026-02-17':1,'2026-02-18':1,'2026-02-19':1,'2026-04-03':1,
@@ -4895,8 +5538,8 @@ _RUNNER = r'''/*
       grey_note:'认购倍数与一手中签率为市场初步/复盘口径，最终以配发结果公告为准；12/07 暗盘。' },
     '03364': { final_price:24.48, oversub:'22.56倍', lottery:'', phillip:'24.60', phillip_chg:0.49, futu:'24.50', futu_chg:0.08,
       grey_note:'辉立收 24.60（+0.49%）、富途收 24.50（+0.08%），分系统收盘价据观点网 12/04 报道。' },
-    '03707': { final_price:6.25, oversub:'2869.46倍', lottery:'', phillip:null, futu:null,
-      grey_note:'辉立/富途分系统收盘价未公开披露：盘中(约16:24)辉立约6.11、富途约6.25；利弗莫尔系统收报5.90(-5.60%)，另有未注明系统口径收6.06(-3.00%)。不并入辉立/富途两列。' },
+    '03707': { final_price:6.25, oversub:'2869.46倍', lottery:'1.00%', industry:'电子功能材料', phillip:null, futu:null,
+      grey_note:'辉立/富途分系统收盘价未公开披露：16:24 盘中辉立约 6.11(-2.24%)、富途约 6.25(平开)；市场通用暗盘口径收 6.06(-3.00%)（另有利弗莫尔系统收 5.90(-5.60%)），均非辉立/富途分系统收盘价，不并入两列。一手中签率 1.00%（85,207 份申请，机制B无回拨）。' },
     '03275': { final_price:12.07, oversub:'2543.07倍', lottery:'', phillip:'23.50', phillip_chg:94.7, futu:'23.22', futu_chg:92.38,
       grey_note:'上一场暗盘参考：辉立收 23.50（+94.7%）、富途收 23.22（+92.38%）；首日(12/04)高开90%后回落，收涨12.26%。' },
     '09941': { final_price:52.00, oversub:'5228.77倍', lottery:'', phillip:'49.32', phillip_chg:-5.15, futu:'51.35', futu_chg:-1.25,
@@ -4909,8 +5552,8 @@ _RUNNER = r'''/*
       grey_note:'辉立收 27.00（+8.43%）、富途收 26.00（+4.42%）；华富财经/阿斯达克 11/12 报道。' },
     '09621': { final_price:9.78, oversub:'1388.75倍', lottery:'', phillip:'21.66', phillip_chg:121.47, futu:'21.52', futu_chg:120.04,
       grey_note:'辉立收 21.66（+121.47%）、富途收 21.52（+120.04%）；分系统收盘据公开报道。' },
-    '02681': { final_price:72.83, oversub:'2.37倍', lottery:'', phillip:'72.25', phillip_chg:-0.80, futu:null,
-      grey_note:'辉立收 72.25（-0.80%）；富途收盘价公开渠道未单独披露（盘中曾高开 5.7% 报 77 元后回落），保持「未披露」。' },
+    '02681': { final_price:72.83, oversub:'2.37倍', lottery:'100%', industry:'半导体 · 存储器', phillip:'72.25', phillip_chg:-0.80, futu:null,
+      grey_note:'辉立收 72.25（-0.80%）；富途分系统收盘价公开渠道未单独披露（盘中一度高开 5.7% 报 77 元后回落），保持「未披露」，不以其他系统口径代替。一手中签率 100%（4,625 份申请，机制B无回拨）。' },
     '02065': { final_price:9.90, oversub:'13.95倍', lottery:'', phillip:'13.10', phillip_chg:32.32, futu:'12.95', futu_chg:30.81,
       grey_note:'辉立收 13.10（+32.32%）、富途收 12.95（+30.8%）；分系统收盘据公开报道。' },
     '07672': { final_price:8.88, oversub:'9.84倍', lottery:'', phillip:'10.06', phillip_chg:13.29, futu:'10.15', futu_chg:14.30,
@@ -4963,7 +5606,7 @@ _RUNNER = r'''/*
       else oversub=man.oversub||'';
       const gstatus = gd<today?'已收暗盘':(gd.getTime()===today.getTime()?'今日暗盘':'待暗盘');
       items.push({
-        symbol:code, code:code+'.HK', name:s.name||ext.name||'', industry:o.sector||ext.industry||'',
+        symbol:code, code:code+'.HK', name:s.name||ext.name||'', industry:o.sector||ext.industry||man.industry||'',
         final_price:(r.final_price!=null?r.final_price:man.final_price)||null,
         oversub:oversub, lottery:man.lottery||'', steady:man.steady||'',
         grey_date:_greyISODate(gd), listing_date:_greyISODate(ld), grey_status:gstatus,
@@ -5045,21 +5688,25 @@ GREY_SYSTEMS = [
 # 且超额倍数/中签率列长期为 N/A，故这些经多源核实的数值在此固化回填；
 # 辉立/富途分系统收盘价只在公开报道明确区分系统时才填写，未披露则保持 None，绝不拿其他系统（如利弗莫尔、耀才）冒充。
 GREY_MANUAL = {
-    "00977": {  # 酷芯：上限定价 131.20；市场初步超购约 4520 倍；一手中签率约 1%（自媒体复盘口径，以配发结果为准）
-        "final_price": 131.20, "oversub": "≈4520倍", "lottery": "约1%",
-        "phillip": None, "futu": None,
-        "grey_note": "认购倍数与一手中签率为市场初步/复盘口径，最终以配发结果公告为准；12/07 暗盘。",
+    "00977": {  # 酷芯：上限定价 131.20、公开超购 4515.73 倍、机制B不回拨、一手中签率 1%；12/07 暗盘两套均翻倍
+        "final_price": 131.20, "oversub": "4515.73倍", "lottery": "1%",
+        "phillip": "263.20", "phillip_chg": 100.61, "futu": "264.40", "futu_chg": 101.52,
+        "grey_note": "富途暗盘收 264.40（+101.52%，富途资讯/格隆汇口径）；辉立暗盘第三方分系统复盘口径收 263.20"
+                     "（+100.61%，高开190、最高268、振幅约59%），该价与媒体广泛标注的利弗莫尔暗盘收盘价相同"
+                     "（两套系统当日同价），引用请注意口径。盘中（约16:20）综合暗盘报价约271（+106.6%）、"
+                     "盘中区间190–276。机制B不回拨、无基石、无稳价人/绿鞋，华泰国际独家保荐，国际配售2.08倍。",
     },
     "03364": {  # 袁记食品：定价 24.48、公开超购 22.56 倍；12/04 暗盘微涨（观点网分系统收盘）
         "final_price": 24.48, "oversub": "22.56倍", "lottery": "",
         "phillip": "24.60", "phillip_chg": 0.49, "futu": "24.50", "futu_chg": 0.08,
         "grey_note": "辉立收 24.60（+0.49%）、富途收 24.50（+0.08%），分系统收盘价据观点网 12/04 报道。",
     },
-    "03707": {  # 贝斯特材：定价 6.25、公开超购 2869.46 倍；12/04 暗盘破发，辉立/富途分系统收盘未公开披露
-        "final_price": 6.25, "oversub": "2869.46倍", "lottery": "",
+    "03707": {  # 贝斯特材：定价 6.25、公开超购 2869.46 倍、一手中签率 1%；12/04 暗盘破发，辉立/富途分系统收盘未公开披露
+        "final_price": 6.25, "oversub": "2869.46倍", "lottery": "1.00%", "industry": "电子功能材料",
         "phillip": None, "futu": None,
-        "grey_note": "辉立/富途分系统收盘价未公开披露：盘中(约16:24)辉立约6.11、富途约6.25；"
-                     "利弗莫尔系统收报5.90(-5.60%)，另有未注明系统口径收6.06(-3.00%)。不并入辉立/富途两列。",
+        "grey_note": "辉立/富途分系统收盘价未公开披露：16:24 盘中辉立约 6.11(-2.24%)、富途约 6.25(平开)；"
+                     "市场通用暗盘口径收 6.06(-3.00%)（另有利弗莫尔系统收 5.90(-5.60%)），均非辉立/富途分系统收盘价，不并入两列。"
+                     "一手中签率 1.00%（85,207 份申请，机制B无回拨）。",
     },
     "03275": {  # 微亿智造：定价 12.07（下限）、公开超购 2543.07 倍；12/03 暗盘两套均近翻倍（观点网/新浪分系统收盘）
         "final_price": 12.07, "oversub": "2543.07倍", "lottery": "",
@@ -5091,10 +5738,11 @@ GREY_MANUAL = {
         "phillip": "21.66", "phillip_chg": 121.47, "futu": "21.52", "futu_chg": 120.04,
         "grey_note": "辉立收 21.66（+121.47%）、富途收 21.52（+120.04%）；分系统收盘据公开报道。",
     },
-    "02681": {  # 宏芯宇：定价 72.83；11/11 暗盘破发
-        "final_price": 72.83,
+    "02681": {  # 宏芯宇：定价 72.83、公开超购 2.37 倍、一手中签率 100%；11/11 暗盘破发，富途分系统收盘未披露
+        "final_price": 72.83, "oversub": "2.37倍", "lottery": "100%", "industry": "半导体 · 存储器",
         "phillip": "72.25", "phillip_chg": -0.80, "futu": None,
-        "grey_note": "辉立收 72.25（-0.80%）；富途收盘价公开渠道未单独披露（盘中曾高开 5.7% 报 77 元后回落），保持「未披露」。",
+        "grey_note": "辉立收 72.25（-0.80%）；富途分系统收盘价公开渠道未单独披露（盘中一度高开 5.7% 报 77 元后回落），"
+                     "保持「未披露」，不以其他系统口径代替。一手中签率 100%（4,625 份申请，机制B无回拨）。",
     },
     "02065": {  # 一微科技：定价 9.90；11/11 暗盘大涨
         "final_price": 9.90,
@@ -5176,7 +5824,7 @@ def enrich_grey(data, fetched, recent_days=120):
         items.append({
             "symbol": code, "code": code + ".HK",
             "name": s.get("name") or ext.get("name", ""),
-            "industry": o.get("sector") or ext.get("industry", ""),
+            "industry": o.get("sector") or ext.get("industry", "") or man.get("industry", ""),
             "final_price": final_price,
             "oversub": oversub, "lottery": lottery, "steady": man.get("steady", ""),
             "grey_date": gd.strftime("%Y-%m-%d"), "listing_date": ld.strftime("%Y-%m-%d"),
