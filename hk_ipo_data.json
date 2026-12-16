@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-15 00:19",
+ "generated_at": "2026-12-16 00:21",
  "source": "香港交易所披露易（HKEXnews）· 公告及通告 > 新上市 ＋ 华富财经《新股情報》逐家券商孖展明细",
  "dims": [
   {
@@ -101,7 +101,7 @@
     "n_brokers": 7,
     "other_yi": 9.6961
    },
-   "status": "招股中",
+   "status": "已截止",
    "funds_hkd": 1067200000.0,
    "concurrent": 1,
    "sponsor_src": "anchor",
@@ -171,6 +171,18 @@
    },
    "offer_date": "08/12/2026 06:04",
    "offer_link": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1208/2026120800006_c.pdf",
+   "result": {
+    "code": "07682",
+    "hk_oversub": 3008.28,
+    "intl_oversub": 1.25,
+    "valid_apps": 78473,
+    "offer_shares": 145000000,
+    "hk_shares": 14500000,
+    "intl_shares": 130500000,
+    "total_shares": 580000000
+   },
+   "result_date": "15/12/2026 21:59",
+   "result_link": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1215/2026121501404_c.pdf",
    "margin": {
     "source": "华富财经《新股情報》",
     "name": "保濟元和TCM",
@@ -199,28 +211,28 @@
    "scores": {
     "issuer": 52,
     "cornerstone": 62,
-    "heat": 92,
-    "institution": 66,
+    "heat": 98,
+    "institution": 58,
     "valuation": 62,
     "structure": 78,
     "funding": 92,
-    "connect": 45
+    "connect": 34
    },
    "basis": {
     "issuer": "保荐人 華富建業企業融資有限公司（獨家）（中小投行，定价与护盘能力待观察）；募资规模（按上限价估算）约 2.2 亿港元",
     "cornerstone": "基石占发售股份约 37%，锁仓较充分",
-    "heat": "实时孖展超购约 390 倍（华富财经《新股情報》 2026-12-10 17:37）；借出主力：輝立 37.00 億、富途 24.18 億、盈立 2.61 億、耀才 2.50 億；其余券商合计 16.52 億",
-    "institution": "国际配售倍数招股阶段不公布，待上市前配发结果披露；设超额配股权（绿鞋）；稳定价格操作人 華富建業證券有限公司",
+    "heat": "公开发售最终超购 3008.3 倍（已公布配发结果）；有效申请约 78,473 份",
+    "institution": "国际配售认购 1.2 倍；设超额配股权（绿鞋）；稳定价格操作人 華富建業證券有限公司",
     "valuation": "招股价区间宽达 20.2%，定价不确定；一手入场费约 1,566 港元（按上限价冻结）",
     "structure": "公开发售初始占比仅 10.0%（机制尚未回拨时），货量小；机制B：公开发售比例固定、不回拨，机构锁筹；有绿鞋；所属赛道：医疗保健 · 中成药",
     "funding": "同期在招新股约 1 只，孖展额度与资金集中，冲突小",
-    "connect": "发行规模约 2.2 亿港元，尚缺上市市值；港股通门槛约 93 亿港元，按规模看 差距明显"
+    "connect": "估算上市市值仅约 9.0 亿港元，不足港股通门槛（约 93 亿）的三分之一，入通希望渺茫"
    },
-   "total": 68.3,
-   "entry": 60.3,
-   "crowd_pen": 8,
+   "total": 67.3,
+   "entry": 50.3,
+   "crowd_pen": 17,
    "crowd_tags": [
-    "超购 >200×，偏向拥挤",
+    "超购 >2000×，一手中签率极低",
     "招股价区间 >20%，定价不确定"
    ],
    "light": "过热慎打",
