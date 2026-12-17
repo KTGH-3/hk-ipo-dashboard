@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-16 23:40",
+ "generated_at": "2026-12-17 23:39",
  "source": "香港交易所披露易（HKEXnews）· 公告及通告 > 新上市 ＋ 华富财经《新股情報》逐家券商孖展明细",
  "dims": [
   {
@@ -80,6 +80,21 @@
    },
    "offer_date": "10/12/2026 06:05",
    "offer_link": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1210/2026121000008_c.pdf",
+   "result": {
+    "final_price": 218.0,
+    "code": "06800",
+    "hk_oversub": 713.91,
+    "intl_oversub": 2.71,
+    "valid_apps": 46398,
+    "offer_shares": 4640000,
+    "hk_shares": 464000,
+    "intl_shares": 4176000,
+    "total_shares": 106800000,
+    "range_floor": 216.0,
+    "range_cap": 230.0
+   },
+   "result_date": "17/12/2026 22:16",
+   "result_link": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1217/2026121701554_c.pdf",
    "margin": {
     "source": "华富财经《新股情報》",
     "name": "晶存科技",
@@ -101,40 +116,41 @@
     "n_brokers": 7,
     "other_yi": 9.6961
    },
-   "status": "已截止",
-   "funds_hkd": 1067200000.0,
+   "status": "已定价",
+   "funds_hkd": 1011520000.0,
    "concurrent": 1,
    "sponsor_src": "anchor",
    "scores": {
     "issuer": 68,
     "cornerstone": 62,
-    "heat": 77,
-    "institution": 44,
-    "valuation": 73,
+    "heat": 92,
+    "institution": 52,
+    "valuation": 78,
     "structure": 72,
     "funding": 92,
-    "connect": 54
+    "connect": 84
    },
    "basis": {
-    "issuer": "二线保荐人 招商證券（香港）有限公司、國泰君安融資有限公司（聯席）；募资规模（按上限价估算）约 10.7 亿港元",
+    "issuer": "二线保荐人 招商證券（香港）有限公司、國泰君安融資有限公司（聯席）；募资规模约 10.1 亿港元",
     "cornerstone": "基石占发售股份约 37%，锁仓较充分",
-    "heat": "实时孖展超购约 72 倍（华富财经《新股情報》 2026-12-14 17:45）；借出主力：輝立 49.00 億、富途 15.06 億、盈立 2.82 億、信誠 1.00 億；其余券商合计 9.70 億",
-    "institution": "国际配售倍数招股阶段不公布，待上市前配发结果披露；无绿鞋，缺少上市后护盘机制",
-    "valuation": "招股价区间 6.5%，较窄；一手入场费约 11,616 港元（按上限价冻结）",
+    "heat": "公开发售最终超购 713.9 倍（已公布配发结果）；有效申请约 46,398 份",
+    "institution": "国际配售认购 2.7 倍；无绿鞋，缺少上市后护盘机制",
+    "valuation": "招股价区间 6.5%，较窄；最终定价 218.00 港元，落在区间偏下（约 14% 分位），留有一定安全垫；一手入场费约 11,010 港元",
     "structure": "公开发售初始占比仅 10.0%（机制尚未回拨时），货量小；机制B：公开发售比例固定、不回拨，机构锁筹",
     "funding": "同期在招新股约 1 只，孖展额度与资金集中，冲突小",
-    "connect": "发行规模约 10.7 亿港元，尚缺上市市值；港股通门槛约 93 亿港元，按规模看 仍有距离"
+    "connect": "估算上市市值约 232.8 亿港元，已越过港股通市值门槛（约 93 亿）"
    },
-   "total": 68.2,
-   "entry": 65.2,
-   "crowd_pen": 3,
+   "total": 75.0,
+   "entry": 64.0,
+   "crowd_pen": 11,
    "crowd_tags": [
+    "超购 >500×，申购拥挤",
     "入场费 >1 万港元"
    ],
-   "light": "积极可打",
-   "light_desc": "成色与资金效率俱佳，可按计划申购，注意暗盘与首日止盈。",
-   "verdict": "谨慎申购",
-   "advice": "有亮点也有短板，通常由情绪或估值单点驱动；建议小仓位、控制杠杆，止损前置。"
+   "light": "过热慎打",
+   "light_desc": "当前过于拥挤（中签率低、资金效率差），建议降杠杆、只做小仓或等拥挤度回落。",
+   "verdict": "积极申购",
+   "advice": "多个维度同时占优，可正常参与；仍建议按计划设置暗盘/首日止盈。"
   },
   {
    "code": "07682",
