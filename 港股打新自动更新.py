@@ -67,6 +67,7 @@ SECOND_TIER_SPONSORS = [
     "申萬", "申万", "興證", "兴证", "天風", "天风", "國信", "国信", "平安",
     "渣打", "星展", "DBS", "大和", "Daiwa", "野村", "Nomura", "麥格理", "麦格理",
     "Macquarie", "巴克萊", "巴克莱", "法巴", "東方匯理", "CICC",
+    "中國銀河", "中国银河", "國金", "国金",
 ]
 # 明星基石（主权基金 / 顶级资管 / 产业资本 / 头部私募）
 STAR_CORNERSTONES = [
@@ -104,6 +105,19 @@ ZT_HOME = "https://www.zhitongcaijing.com"
 
 # ---------------------------------------------------------------- 网络
 
+_BJ = datetime.timezone(datetime.timedelta(hours=8))
+
+
+def _bj_now():
+    """北京时间字符串（云端 runner 为 UTC，统一按 UTC+8，避免页面日期比真实晚一天）。"""
+    return datetime.datetime.now(_BJ).strftime("%Y-%m-%d %H:%M")
+
+
+def _bj_today():
+    """北京时间的今天（暗盘状态与窗口判定同用，避免 UTC 日期偏一天）。"""
+    return datetime.datetime.now(_BJ).date()
+
+
 def _get(url, timeout=45, retries=3):
     last = None
     for i in range(retries):
@@ -118,7 +132,7 @@ def _get(url, timeout=45, retries=3):
 
 
 def fetch_announcements(days=45, rows=400):
-    today = datetime.date.today()
+    today = _bj_today()
     frm = (today - datetime.timedelta(days=days)).strftime("%Y%m%d")
     to = today.strftime("%Y%m%d")
     q = {
@@ -545,11 +559,23 @@ def _clamp(v, lo=20, hi=100):
     return max(lo, min(hi, round(v)))
 
 
+_SP_STRIP_RE = re.compile(r"[\s\u3000\.·．・（）()【】\[\]，,、。;；:：/\\\-—_]+")
+
+
+def _sp_norm(s):
+    """保荐人名称归一化：去掉空白/标点/括号，统一大小写，便于繁简子串匹配（与 JS 侧 spNorm 一致）。"""
+    return _SP_STRIP_RE.sub("", str(s or "")).lower()
+
+
+FIRST_TIER_N = [_sp_norm(k) for k in FIRST_TIER_SPONSORS]
+SECOND_TIER_N = [_sp_norm(k) for k in SECOND_TIER_SPONSORS]
+
+
 def sponsor_tier(s):
-    s = s or ""
-    if any(k in s for k in FIRST_TIER_SPONSORS):
+    sn = _sp_norm(s)
+    if any(k in sn for k in FIRST_TIER_N):
         return "一线"
-    if any(k in s for k in SECOND_TIER_SPONSORS):
+    if any(k in sn for k in SECOND_TIER_N):
         return "二线"
     return "中小"
 
@@ -754,6 +780,82 @@ MANUAL_FACTS = {
         "hk_ratio_max": None,
         "intl_oversub": None,
     },
+    "03671": {  # 優艾智合機器人：一口价 16.20；中金独家保荐；公开占 5%
+        "sponsor": "中國國際金融香港證券有限公司（獨家）",
+        "cs": ["建精東投（合肥國資）"],
+        "cs_ratio_pct": 19.61,
+        "stars": [],
+        "greenshoe": True,
+        "stabilizing": "中國國際金融香港證券有限公司",
+        "mechanism_b": False,
+        "hk_ratio_max": None,
+        "intl_oversub": None,
+        "lot": 200,
+        "price_floor": 16.20,
+        "price_cap": 16.20,
+        "start_date": "2026-12-21",
+        "close_date": "2026-12-24",
+        "listing_date": "2026-12-30",
+        "sector": "工業機器人 · 具身智能",
+    },
+    "03917": {  # 昆侖新材：一口价 9.03（机制B）；中信建投国际 + 平安证券（香港）联席保荐
+        "sponsor": "中信建投（國際）融資有限公司、平安證券（香港）資本有限公司（聯席）",
+        "cs": [],
+        "cs_ratio_pct": None,
+        "stars": [],
+        "greenshoe": False,
+        "stabilizing": None,
+        "mechanism_b": True,
+        "hk_ratio_max": None,
+        "intl_oversub": None,
+        "lot": 500,
+        "price_floor": 9.03,
+        "price_cap": 9.03,
+        "offer_shares": 44684000,
+        "start_date": "2026-12-18",
+        "close_date": "2026-12-23",
+        "listing_date": "2026-12-29",
+        "sector": "新能源·储能",
+    },
+    "06155": {  # 曦華科技：一口价 38.88；农银国际独家保荐；无基石
+        "sponsor": "農銀國際融資有限公司（獨家）",
+        "cs": [],
+        "cs_ratio_pct": None,
+        "stars": [],
+        "greenshoe": False,
+        "stabilizing": None,
+        "mechanism_b": False,
+        "hk_ratio_max": None,
+        "intl_oversub": None,
+        "lot": 100,
+        "price_floor": 38.88,
+        "price_cap": 38.88,
+        "offer_shares": 11602500,
+        "hk_shares": 580200,
+        "start_date": "2026-12-21",
+        "close_date": "2026-12-24",
+        "listing_date": "2026-12-30",
+        "sector": "半導體 · 端側 AI 芯片",
+    },
+    "03257": {  # 精實測控：区间 26.31–36.83（机制B）；中金 + 浦银国际联席保荐
+        "sponsor": "中國國際金融香港證券有限公司、浦銀國際融資有限公司（聯席）",
+        "cs": ["香港道氏技術（A股 300409 全資子公司）"],
+        "cs_ratio_pct": 16.67,
+        "stars": [],
+        "greenshoe": True,
+        "stabilizing": "中國國際金融香港證券有限公司",
+        "mechanism_b": True,
+        "hk_ratio_max": None,
+        "intl_oversub": None,
+        "lot": 100,
+        "price_floor": 26.31,
+        "price_cap": 36.83,
+        "offer_shares": 11403500,
+        "start_date": "2026-12-21",
+        "close_date": "2026-12-24",
+        "listing_date": "2026-12-30",
+        "sector": "智能測控裝備",
+    },
 }
 
 def apply_manual_facts(rec):
@@ -786,8 +888,20 @@ def apply_manual_facts(rec):
         o["lot"] = f["lot"]
     if f.get("price_floor") is not None:
         o["price_floor"] = f["price_floor"]
-    elif not o.get("price_floor") and rec.get("result", {}).get("range_floor") is not None:
+    elif not o.get("price_floor") and (rec.get("result") or {}).get("range_floor") is not None:
         o["price_floor"] = rec["result"]["range_floor"]
+    if f.get("price_cap") is not None:
+        o["price_cap"] = f["price_cap"]
+    elif not o.get("price_cap") and (rec.get("result") or {}).get("range_cap") is not None:
+        o["price_cap"] = rec["result"]["range_cap"]
+    if f.get("offer_shares") is not None:
+        o["offer_shares"] = f["offer_shares"]
+    if f.get("hk_shares") is not None:
+        o["hk_shares"] = f["hk_shares"]
+    if f.get("start_date"):
+        o["start_date"] = f["start_date"]
+    if f.get("close_date"):
+        o["close_date"] = f["close_date"]
     if f.get("hk_ratio") is not None:
         o["hk_ratio"] = f["hk_ratio"]
     elif o.get("hk_ratio") is None and o.get("hk_shares") and o.get("offer_shares"):
@@ -1160,6 +1274,205 @@ def _ann_ts(a):
         return datetime.datetime.min
 
 
+# ---------------------------------------------------------------- 华富《新股情報》「今起招股」稿：招股详情自动补全
+# 招股书封面保荐人为图片 logo、PDF 正文正则常抓不到；华富《新股情報》「今起招股」稿
+# 以规整文字列出全部招股详情（保荐人、招股价、每手、入场费、基石、上市/定价日期），
+# 作为通用自动补全源，使任意新上市标的都能拿到关键字段，不再依赖手工锚点表。
+_HF_RES = [
+    ("offer_shares", re.compile(r"(?:發售股數|发售股数)[：:]\s*([\d,]+(?:\.\d+)?)\s*[萬万]股")),
+    ("hk_shares",    re.compile(r"([\d]+(?:\.\d+)?)\s*[萬万]股\s*\(\s*([\d]+(?:\.\d+)?)\s*%\s*\)\s*(?:為|为)香港發售")),
+    ("intl_shares",  re.compile(r"([\d]+(?:\.\d+)?)\s*[萬万]股\s*\(\s*([\d]+(?:\.\d+)?)\s*%\s*\)\s*(?:為|为)國際發售")),
+    ("price_all",    re.compile(r"(?:發售價|发售价)[：:]\s*([\d]+(?:\.\d+)?)\s*元\s*(?:至\s*([\d]+(?:\.\d+)?)\s*元)?")),
+    ("lot",          re.compile(r"每手(?:股數|股数)[：:]\s*([\d,]+)\s*股")),
+    ("entry",        re.compile(r"入場費[：:]\s*([\d,]+(?:\.\d+)?)\s*元")),
+    ("offer_range",  re.compile(r"公開發售日期[：:]\s*(\d{4})年(\d{1,2})月(\d{1,2})日\s*至\s*(\d{4})年(\d{1,2})月(\d{1,2})日")),
+    ("pricing_raw",  re.compile(r"定價日期[：:]\s*(\d{4})年(\d{1,2})月(\d{1,2})日")),
+    ("listing_raw",  re.compile(r"上市日期[：:]\s*(\d{4})年(\d{1,2})月(\d{1,2})日")),
+    ("sponsor",      re.compile(r"保薦人[：:]\s*([^；;。]+?)\s*(?:；\s*安排行|。|$)")),
+    ("gs",           re.compile(r"另有\s*([\d]+(?:\.\d+)?)\s*%\s*超額配股權")),
+    ("funds_raw",    re.compile(r"集資規模[：:]\s*([\d]+(?:\.\d+)?)\s*億\s*元?\s*(?:至\s*([\d]+(?:\.\d+)?)\s*億\s*元)?")),
+    ("cs_intro",     re.compile(r"基石投資者[：:]\s*[^，。]*?引入\s*(.+?)\s*為基石投資者")),
+    ("cs_amt",       re.compile(r"基石投資者[：:][^。]*?投資金額(?:共約|約|共)?\s*([\d,]+(?:\.\d+)?)\s*(億元|万元|萬元)")),
+]
+
+
+def _hf_parse_offer(text):
+    d = {}
+    for key, rx in _HF_RES:
+        m = rx.search(text)
+        if not m:
+            continue
+        g = m.groups()
+        try:
+            if key == "offer_shares":
+                d["offer_shares"] = int(round(float(g[0].replace(",", "")) * 10000))
+            elif key == "hk_shares":
+                d["hk_shares"] = int(round(float(g[0]) * 10000))
+                d["hk_pct"] = float(g[1])
+            elif key == "intl_shares":
+                d["intl_shares"] = int(round(float(g[0]) * 10000))
+            elif key == "price_all":
+                lo = float(g[0]); hi = float(g[1]) if g[1] else lo
+                d["price_floor"] = lo; d["price_cap"] = hi
+            elif key == "lot":
+                d["lot"] = int(g[0].replace(",", ""))
+            elif key == "entry":
+                d["entry_fee"] = float(g[0].replace(",", ""))
+            elif key == "offer_range":
+                d["start_date"] = "%04d-%02d-%02d" % (int(g[0]), int(g[1]), int(g[2]))
+                d["close_date"] = "%04d-%02d-%02d" % (int(g[3]), int(g[4]), int(g[5]))
+            elif key == "pricing_raw":
+                d["pricing_date"] = "%04d-%02d-%02d" % (int(g[0]), int(g[1]), int(g[2]))
+            elif key == "listing_raw":
+                d["listing_date"] = "%04d-%02d-%02d" % (int(g[0]), int(g[1]), int(g[2]))
+            elif key == "sponsor":
+                d["sponsor"] = re.sub(r"\s+", "", g[0])
+            elif key == "gs":
+                d["greenshoe"] = True
+            elif key == "funds_raw":
+                lo = float(g[0]); hi = float(g[1]) if g[1] else lo
+                d["funds_mid_yi"] = (lo + hi) / 2.0
+            elif key == "cs_intro":
+                d["cs_names"] = [re.sub(r"\s+", "", x) for x in re.split(r"[、及]", g[0]) if x.strip()]
+            elif key == "cs_amt":
+                _u = g[1] or "億元"
+                _v = float(g[0].replace(",", ""))
+                d["cs_amt_yi"] = _v if _u == "億元" else _v / 10000.0
+        except Exception:
+            continue
+    return d
+
+
+# 华富《新股情報》「今起招股」稿检索词：单关键词可能因措辞变化/限流而漏，多词依次回退并合并结果
+_HF_KWS = ("今起招股", "新股情報", "招股")
+_HF_CACHE_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "hk_ipo_hf.json")
+
+
+def _hf_merge(out, items):
+    """把华富接口返回的稿子解析后并入 out（同代码取字段更多者），返回本次新增条数。"""
+    added = 0
+    for a in items or []:
+        title = a.get("title") or ""
+        if "招股" not in title:
+            continue
+        body = a.get("body") or ""
+        body = re.sub(r"<[^>]+>", " ", body)
+        for _e, _r in (("&lt;", "<"), ("&gt;", ">"), ("&nbsp;", " "), ("&amp;", "&")):
+            body = body.replace(_e, _r)
+        body = re.sub(r"\s+", " ", body)
+        codes = re.findall(r"[（(](\d{5})[）)]", title)
+        if not codes:
+            codes = re.findall(r"[（(](\d{5})[）)]", body)
+        if not codes:
+            continue
+        f = _hf_parse_offer(body)
+        if not (f.get("sponsor") or f.get("price_cap")):
+            continue
+        for c in set(codes):
+            prev = out.get(c)
+            if prev is None or (len(f) > len(prev)):
+                out[c] = f
+                added += 1
+    return added
+
+
+def _hf_save_cache(out):
+    """把本次抓到的华富招股详情写成快照，供接口临时不可用时兜底。"""
+    try:
+        json.dump({"generated_at": _bj_now(), "items": out},
+                  open(_HF_CACHE_PATH, "w", encoding="utf-8"), ensure_ascii=False)
+        print("[hf] 缓存快照已写入 %d 只 -> %s" % (len(out), os.path.basename(_HF_CACHE_PATH)))
+    except Exception as e:
+        print("[hf] 缓存写入失败：%r" % e)
+
+
+def _hf_load_cache():
+    """接口全部失败时读取最近一次成功快照，避免新股保荐人/价区整片空白。"""
+    try:
+        c = json.load(open(_HF_CACHE_PATH, encoding="utf-8"))
+        it = c.get("items") or {}
+        if it:
+            print("[hf] 接口不可用，改用本地缓存快照（%s）%d 只" % (c.get("generated_at", "-"), len(it)))
+        return it
+    except Exception:
+        return {}
+
+
+def fetch_hf_offers(limit=60, retries=3):
+    """抓华富财经《新股情報》「今起招股」稿，返回 {代码: 招股详情 dict}（保荐人/招股价/每手/基石等）。
+    检索词按 _HF_KWS 依次回退并合并；全部检索词都失败时读本地缓存快照兜底。"""
+    out = {}
+    reached = False
+    for kw in _HF_KWS:
+        d = None
+        for i in range(retries):
+            try:
+                body = json.dumps({"keyword": kw, "limit": limit}).encode("utf-8")
+                req = urllib.request.Request(QUAM, data=body, headers=QUAM_HDR)
+                d = json.loads(urllib.request.urlopen(req, timeout=40).read().decode("utf-8", "ignore"))
+                break
+            except Exception:
+                if i == retries - 1:
+                    d = None
+                    break
+                time.sleep(2.0 * (i + 1))
+        if d is None:
+            print("[hf] 检索词「%s」抓取失败" % kw)
+            continue
+        reached = True
+        n = _hf_merge(out, d.get("items", []))
+        print("[hf] 检索词「%s」命中 %d 只（累计 %d 只）" % (kw, n, len(out)))
+        if kw == _HF_KWS[0] and len(out) >= 10:
+            break  # 首个检索词已覆盖当期全部招股稿，无需再搜其余词
+    if not reached:
+        return _hf_load_cache()
+    if out:
+        _hf_save_cache(out)
+    return out
+
+
+def apply_hf_facts(rec, f):
+    """用华富「今起招股」稿补全招股详情（优先级：已核实锚点表 > 华富稿 > PDF 正文正则）。"""
+    o = rec.setdefault("offer", {})
+    if f.get("sponsor"):
+        o["sponsor"] = f["sponsor"]
+        rec["sponsor_src"] = "hf"
+    if f.get("price_floor") is not None:
+        o["price_floor"] = f["price_floor"]
+    if f.get("price_cap") is not None:
+        o["price_cap"] = f["price_cap"]
+    if f.get("lot"):
+        o["lot"] = f["lot"]
+    if f.get("offer_shares"):
+        o["offer_shares"] = f["offer_shares"]
+    if f.get("hk_shares"):
+        o["hk_shares"] = f["hk_shares"]
+    if f.get("intl_shares"):
+        o["intl_shares"] = f["intl_shares"]
+    if f.get("hk_pct") is not None:
+        o["hk_ratio"] = f["hk_pct"]
+    if f.get("start_date"):
+        o["start_date"] = f["start_date"]
+    if f.get("close_date"):
+        o["close_date"] = f["close_date"]
+    if f.get("pricing_date"):
+        o["pricing_date"] = f["pricing_date"]
+    if f.get("listing_date"):
+        o["listing_date"] = f["listing_date"]
+    if f.get("greenshoe"):
+        o["greenshoe"] = True
+    if f.get("entry_fee"):
+        o["entry_fee"] = f["entry_fee"]
+    if f.get("cs_names"):
+        o["cornerstone"] = True
+        o["cornerstone_names"] = list(f["cs_names"])
+        if o.get("star_cornerstones") is None:
+            o["star_cornerstones"] = []
+        amt, mid = f.get("cs_amt_yi"), f.get("funds_mid_yi")
+        if amt and mid:
+            o["cs_ratio_pct"] = round(amt / mid * 100, 1)
+
+
 def build(days=45):
     anns = fetch_announcements(days=days)
     grouped = {}
@@ -1206,6 +1519,20 @@ def build(days=45):
     with ThreadPoolExecutor(max_workers=4) as ex:
         recs = list(ex.map(work, grouped.items()))
 
+    # 华富财经《新股情報》「今起招股」稿：招股详情规整（保荐人/招股价/每手/基石/日期），
+    # 招股书封面保荐人为 logo、PDF 正则常抓不到，故在此作通用补全（随后锚点表会再覆盖已核实项）
+    try:
+        _hf_off = fetch_hf_offers()
+        print("[hf] 今起招股稿 %d 只" % len(_hf_off))
+    except Exception as _e:
+        _hf_off = {}
+        print("[hf] 今起招股稿抓取失败（不影响其余评分）：%r" % _e)
+    for _rec in recs:
+        _c = str(_rec.get("code") or "").zfill(5)
+        _f = _hf_off.get(_c) or _hf_off.get(_rec.get("code"))
+        if _f:
+            apply_hf_facts(_rec, _f)
+
     # 孖展数据：优先华富财经《新股情報》逐家券商明细，回落智通财经合计口径
     margins = {}
     try:
@@ -1245,9 +1572,13 @@ def build(days=45):
         if hit:
             rec["margin"] = hit
 
+    # 手工锚点（补齐公告解析不到的展示字段）必须在状态/募资/评分之前应用，否则会用到空字段
+    for rec in recs:
+        apply_manual_facts(rec)
+
     # 状态判定（五档：招股中 / 已截止 / 已定价 / 已上市 / 待定）
     # 口径必须与前端刷新引擎 statusOf 完全一致：已到上市日（含当天）即「已上市」。
-    today = datetime.date.today()
+    today = _bj_today()
     for rec in recs:
         o = rec.get("offer", {})
         r = rec.get("result", {})
@@ -1272,7 +1603,7 @@ def build(days=45):
 
     # 同期在招数量：以标的招股截止日为基准，统计当日仍处招股期的新股数量（含标的自身，至少 1）
     # 口径与前端刷新引擎 activeAt 保持一致——不按当前状态筛选，避免已定价标的被漏计
-    _today = _parse_date(time.strftime("%Y-%m-%d"))
+    _today = _bj_today()
     for rec in recs:
         o = rec.get("offer", {})
         ref = _parse_date(o.get("close_date") or "") or _today
@@ -1285,7 +1616,6 @@ def build(days=45):
         rec["concurrent"] = max(n, 1)
 
     for rec in recs:
-        apply_manual_facts(rec)
         scores, basis, total = score_stock(rec, rec["concurrent"])
         rec["scores"] = scores
         rec["basis"] = basis
@@ -1311,8 +1641,32 @@ def build(days=45):
             return 3
         return 1
     recs.sort(key=lambda x: (_rank(x), -x["total"]))
+
+    # ---------------------------------------------------------------- 字段来源诊断
+    # 快速定位「某只新股为何保荐人/价区/每手/公配为空」：逐只打印关键字段缺失与保荐人来源，
+    # 云端 Actions 日志可直接看到，不必等页面渲染后再猜。
+    _FIELD_KEYS = ("sponsor", "price_floor", "price_cap", "lot", "offer_shares", "hk_ratio")
+    _gaps = []
+    for rec in recs:
+        o = rec.get("offer", {})
+        lack = [k for k in _FIELD_KEYS if not o.get(k)]
+        if lack:
+            _gaps.append((str(rec.get("code") or ""), rec.get("name") or "", lack,
+                          rec.get("sponsor_src") or "-"))
+    print("[diag] 关键字段体检：%d 只中 %d 只存在缺失" % (len(recs), len(_gaps)))
+    if _gaps:
+        for c, n, lack, src in _gaps:
+            print("  - %s %-14s 缺 %-30s（保荐人来源 %s）" % (c, n[:14], ",".join(lack), src))
+    else:
+        print("  - 保荐人 / 价区 / 每手 / 发售股数 / 公配占比 全部齐全")
+    _src_stat = {}
+    for rec in recs:
+        _k = rec.get("sponsor_src") or "（无）"
+        _src_stat[_k] = _src_stat.get(_k, 0) + 1
+    print("[diag] 保荐人来源分布：%s" % "、".join("%s %d 只" % (k, v) for k, v in sorted(_src_stat.items())))
+
     return {
-        "generated_at": datetime.datetime.now().strftime("%Y-%m-%d %H:%M"),
+        "generated_at": _bj_now(),
         "source": "香港交易所披露易（HKEXnews）· 公告及通告 > 新上市 ＋ 华富财经《新股情報》逐家券商孖展明细",
         "dims": [{"key": k, "name": n, "weight": w} for k, n, w in DIMS],
         "stocks": recs,
@@ -1374,7 +1728,7 @@ def _item_load(name):
 # ---------------------------------------------------------------- 阶段1：华富新股清单
 def fetch_upcoming(months=14):
     cache = _cache("up.json", {})
-    today = datetime.date.today()
+    today = _bj_today()
     for i in range(int(months) + 2):
         d1 = today - datetime.timedelta(days=int(i * 30.5))
         d0 = today - datetime.timedelta(days=int((i + 1) * 30.5))
@@ -1407,7 +1761,7 @@ def fetch_upcoming(months=14):
 
 def fetch_perf(months=14):
     cache = _cache("perf.json", {})
-    today = datetime.date.today()
+    today = _bj_today()
     for i in range(int(months) + 2):
         d1 = today - datetime.timedelta(days=int(i * 30.5))
         d0 = today - datetime.timedelta(days=int((i + 1) * 30.5))
@@ -1463,7 +1817,7 @@ def fetch_klines(codes):
 def fetch_ann(months=14):
     cache = _cache("ann.json", [])
     have = set((a.get("code"), a.get("title")) for a in cache)
-    today = datetime.date.today()
+    today = _bj_today()
     for i in range(int(months) + 2):
         d1 = today - datetime.timedelta(days=int(i * 30.5))
         d0 = today - datetime.timedelta(days=int((i + 1) * 30.5))
@@ -1743,7 +2097,7 @@ def build_history(months=14):
         if x.get("listing"):
             by_month.setdefault(x["listing"][:7], []).append(x)
     out = {
-        "generated_at": datetime.datetime.now().strftime("%Y-%m-%d %H:%M"),
+        "generated_at": _bj_now(),
         "source": "港交所披露易「新上市」公告 + 腾讯港股日K（未复权） + 华富财经",
         "window": {"from": (valid[-1]["listing"] if valid else None),
                    "to": (valid[0]["listing"] if valid else None),
@@ -1901,10 +2255,9 @@ _TPL = r'''<!DOCTYPE html>
 <script>/*__ENGINE_RUNNER__*/</script>
 <script>__JS__</script>
 </body>
-</html>
-'''
+</html>'''
 
-_CSS = r'''/* ============================================================================
+_CSS = r'''/*
    港股打新 · 新股速遞 —— 视觉层（v3 · 精修版）
    全部类名与结构保持与前端逻辑一致，仅升级视觉与交互。
    ============================================================================ */
@@ -1912,7 +2265,7 @@ _CSS = r'''/* ==================================================================
   --bg:#F5F7FC; --bg2:#EDF1F9;
   --panel:#FFFFFF; --panel2:#F7F9FE;
   --line:#E6EAF4; --line2:#EFF2F9;
-  --ink:#1B2437; --ink2:#566274; --ink3:#939EB2;
+  --ink:#1B2437; --ink2:#525E72; --ink3:#6E7A8F;
   --brand:#2F55E8; --brand2:#2C83D6; --brandD:#2438C4;
   --teal:#0FA3B4;
   --brandS:#EBF0FF; --brandS2:#E4F0FC;
@@ -2001,7 +2354,7 @@ body{
 .hkpi .s{font-size:12px;opacity:.88;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 
 /* ---------- stock tabs ---------- */
-.stock-tabs{display:flex;gap:9px;overflow-x:auto;padding:22px 0 4px;scrollbar-width:thin;}
+.stock-tabs{display:flex;flex-wrap:wrap;gap:9px;padding:20px 0 2px;max-height:none;}
 .stock-tab{flex:none;display:flex;align-items:center;gap:8px;font-family:var(--sans);font-size:14px;font-weight:700;
   color:var(--ink2);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:10px 19px;cursor:pointer;
   box-shadow:var(--shadow-sm);transition:.16s cubic-bezier(.4,0,.2,1);white-space:nowrap;}
@@ -2351,14 +2704,16 @@ table.ht thead th:nth-child(n+2){text-align:right;}
 .h-mine-h{font-size:13.6px;font-weight:800;color:var(--brandD);}
 .h-mine-s{font-size:13px;color:var(--ink2);margin:6px 0 10px;}
 .h-mine-s b{font-family:var(--mono);color:var(--ink);}
+.h-mine-thin{margin-left:8px;font-size:11.5px;font-weight:700;color:var(--gold);background:var(--goldS);border-radius:6px;padding:1px 7px;}
 .h-mine-list{display:flex;flex-wrap:wrap;gap:7px;}
 .h-chip{display:inline-flex;align-items:center;gap:6px;font-size:11.8px;font-weight:700;color:var(--ink);
   background:#fff;border:1px solid var(--line);border-radius:8px;padding:3px 10px;}
 .h-chip em{font-style:normal;font-family:var(--mono);font-weight:800;}
 
 /* ---- 顶部：2026 全年总览入口 ---- */
-.tabs-row{display:flex;align-items:center;gap:14px;}
+.tabs-row{display:flex;align-items:flex-start;gap:14px;}
 .tabs-row .stock-tabs{flex:1 1 auto;min-width:0;}
+.tabs-row .year-entry{margin-top:20px;}
 .year-entry{flex:none;display:inline-flex;align-items:center;gap:7px;font-family:var(--sans);font-size:13.6px;font-weight:800;
   color:#fff;background:linear-gradient(140deg,var(--brand),var(--teal));border:none;border-radius:999px;
   padding:11px 18px;cursor:pointer;white-space:nowrap;box-shadow:0 8px 20px rgba(15,163,180,.28);transition:.18s cubic-bezier(.4,0,.2,1);}
@@ -2447,6 +2802,39 @@ details.dh>summary:hover{color:var(--brand);}
 .dsc-link{display:inline-flex;flex-direction:column;gap:1px;padding:8px 14px;border-radius:11px;background:var(--panel);border:1px solid #D7E3F2;color:var(--brand2);text-decoration:none;font-size:13px;font-weight:700;line-height:1.25;transition:.16s;box-shadow:var(--shadow-sm);}
 .dsc-link:hover{background:#EAF3FD;border-color:#9DC7EC;transform:translateY(-1px);color:var(--brandD);}
 .dsc-link small{font-weight:500;color:var(--ink3);font-size:11px;}
+/* —— 公开讨论 Top5 —— */
+.dsc-top-h,.pb-h,.dsc-more-h{font-size:12.5px;font-weight:800;color:var(--brandD);margin:12px 0 7px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;}
+.dsc-top-h span,.pb-h span{font-weight:500;font-size:11px;color:var(--ink3);}
+.dsc-more-h{margin-top:13px;padding-top:11px;border-top:1px dashed #C9D9EE;color:var(--ink2);}
+ol.dsc-top{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px;}
+.dt-link{display:block;text-decoration:none;color:inherit;background:var(--panel);border:1px solid #DCE7F6;border-radius:11px;padding:9px 11px;transition:.16s;}
+.dt-link:hover{border-color:#9DC7EC;box-shadow:var(--shadow-sm);transform:translateY(-1px);}
+ol.dsc-top>li{background:var(--panel);border:1px solid #DCE7F6;border-radius:11px;padding:9px 11px;}
+.dt-row{display:flex;align-items:flex-start;gap:8px;}
+.dt-ch{flex:0 0 auto;font-size:10.5px;font-weight:800;padding:1px 7px;border-radius:6px;border:1px solid;line-height:1.6;margin-top:1px;}
+.dt-title{font-size:13px;font-weight:700;color:var(--ink1);line-height:1.5;}
+.dt-link:hover .dt-title{color:var(--brandD);}
+.dt-intro{font-size:11.5px;color:var(--ink3);line-height:1.55;margin:4px 0 0 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.dt-meta{display:flex;justify-content:space-between;gap:10px;margin-top:5px;font-size:10.5px;color:var(--ink3);}
+.dt-date{flex:0 0 auto;}
+/* —— 套路拆解折叠卡 —— */
+.pb-list{display:flex;flex-direction:column;gap:7px;}
+.pb-item{background:var(--panel);border:1px solid #DCE7F6;border-left:3px solid var(--brand2);border-radius:10px;overflow:hidden;}
+.pb-item.pb-warn{border-left-color:#e06a3b;background:#FFF8F4;}
+.pb-item.pb-note{border-left-color:#e0a53b;background:#FFFCF3;}
+.pb-item.pb-good{border-left-color:#2faa6a;background:#F4FCF8;}
+.pb-item summary{list-style:none;cursor:pointer;padding:9px 11px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.pb-item summary::-webkit-details-marker{display:none;}
+.pb-tag{flex:0 0 auto;font-size:10.5px;font-weight:800;color:#fff;background:var(--brand2);border-radius:6px;padding:1px 8px;line-height:1.7;}
+.pb-warn .pb-tag{background:#e06a3b;} .pb-note .pb-tag{background:#e0a53b;} .pb-good .pb-tag{background:#2faa6a;}
+.pb-title{flex:1 1 auto;font-size:12.5px;font-weight:700;color:var(--ink1);line-height:1.5;min-width:0;}
+.pb-badge{flex:0 0 auto;font-size:10px;font-weight:800;border:1px solid currentColor;border-radius:6px;padding:0 7px;line-height:1.7;color:var(--brand2);}
+.pb-warn .pb-badge{color:#d45a2c;} .pb-note .pb-badge{color:#cf951f;} .pb-good .pb-badge{color:#239056;}
+.pb-item[open] .pb-badge{display:none;}
+.pb-body{padding:0 11px 10px 11px;font-size:12px;line-height:1.65;color:var(--ink2);}
+.pb-why{margin-bottom:5px;} .pb-guard{color:var(--ink1);}
+.pb-body b{color:var(--brandD);}
+@media(max-width:600px){.dsc-link{padding:7px 11px;}.dt-title{font-size:12.5px;}}
 
 /* ---- 滚动条 / 焦点 / 动效 ---- */
 ::-webkit-scrollbar{width:11px;height:11px;}
@@ -2568,15 +2956,42 @@ table.ht td.num,table.ht th.num{font-variant-numeric:tabular-nums;}
 .gm-col.ft .gm-link{color:#B97409;}
 .gm-link:hover{text-decoration:underline;}
 .gm-tbl{padding:6px 21px 2px;}
-.gm-tbl-h{font-size:12.5px;font-weight:800;color:var(--ink2);margin:8px 0 8px;}
-.gm-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;}
-table.gm-tab{width:100%;border-collapse:collapse;min-width:720px;font-size:13px;}
-.gm-tab th{text-align:left;font-weight:800;color:var(--ink3);font-size:11.5px;padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap;}
-.gm-tab td{padding:9px 10px;border-bottom:1px solid var(--line2);white-space:nowrap;}
-.gm-tab tr:last-child td{border-bottom:none;}
-.gm-tab .nm{font-weight:800;color:var(--ink);}
-.gm-tab .cd{font-family:var(--mono);font-size:11.5px;color:var(--ink3);margin-left:5px;}
-.gm-tab .wait{color:var(--ink3);font-size:12px;}
+.gm-tbl-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12.5px;font-weight:800;color:var(--ink2);margin:8px 0 8px;}
+.gm-tbl-n{font-size:11.5px;font-weight:700;color:var(--ink3);}
+.gm-scroll{max-height:648px;overflow-y:auto;overflow-x:auto;-webkit-overflow-scrolling:touch;
+  border:1px solid var(--line2);border-radius:12px;margin-bottom:4px;
+  scrollbar-width:thin;scrollbar-color:#C3CCE0 transparent;}
+.gm-scroll::-webkit-scrollbar{width:9px;height:9px;}
+.gm-scroll::-webkit-scrollbar-thumb{background:#C3CCE0;border-radius:99px;border:2px solid #fff;background-clip:content-box;}
+.gm-scroll::-webkit-scrollbar-thumb:hover{background:#A9B5D2;background-clip:content-box;}
+.gm-scroll::-webkit-scrollbar-track{background:transparent;}
+table.gm-tab{width:100%;border-collapse:collapse;min-width:640px;font-size:12.5px;}
+.gm-tab thead th{position:sticky;top:0;z-index:2;background:#F4F7FE;box-shadow:inset 0 -1px 0 var(--line);}
+.gm-tab th{text-align:left;font-weight:800;color:var(--ink3);font-size:11px;padding:9px 11px;border-bottom:1px solid var(--line);white-space:nowrap;}
+.gm-tab th.num{text-align:right;}
+.gm-tab td{padding:8px 11px;border-bottom:1px solid var(--line2);vertical-align:middle;}
+.gm-tab tbody tr:hover td{background:#F7FAFF;}
+.gm-tab tbody tr:last-child td{border-bottom:none;}
+.gi-row.is-wait{background:linear-gradient(90deg,rgba(216,138,15,.045),transparent 40%);}
+.gi-co{display:flex;align-items:center;gap:7px;min-width:0;}
+.gi-dot{width:7px;height:7px;border-radius:50%;flex:none;}
+.gi-dot.done{background:#B6BFCF;}
+.gi-dot.soon{background:var(--gold);box-shadow:0 0 0 3px var(--goldS);}
+.gi-dot.now{background:var(--green);box-shadow:0 0 0 3px var(--greenS);}
+.gi-meta{display:flex;align-items:center;gap:8px;margin-top:2px;padding-left:14px;}
+.gi-ind{font-size:11px;color:var(--ink3);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:230px;}
+.gi-num{text-align:right;}
+.gi-main{font-weight:800;color:var(--ink);white-space:nowrap;}
+.gi-dt{color:var(--brandD);}
+.gi-sub{font-size:10.5px;color:var(--ink3);font-weight:600;margin-top:1px;white-space:nowrap;}
+.gi-ft{display:flex;align-items:center;gap:6px;}
+.gi-row .nm{font-weight:800;color:var(--ink);font-size:13px;}
+.gi-row .cd{font-family:var(--mono);font-size:11px;color:var(--ink3);}
+.gm-note-btn{flex:none;font-family:var(--sans);font-size:11px;font-weight:800;color:var(--brandD);background:var(--brandS);
+  border:1px solid #D4E0FF;border-radius:7px;padding:2px 8px;cursor:pointer;transition:.15s;white-space:nowrap;}
+.gm-note-btn:hover{background:#E2EBFF;}
+.gm-note-btn.on{color:#fff;background:var(--brand);border-color:var(--brand);}
+.gm-tab .wait{color:var(--ink3);font-size:12px;font-weight:600;}
 .gm-tab .dt{font-weight:800;color:var(--brandD);}
 .gm-ctd{display:inline-block;font-size:10.5px;font-weight:800;border-radius:999px;padding:2px 7px;margin-left:6px;}
 .gm-ctd.soon{color:#B97409;background:var(--goldS);}
@@ -2590,17 +3005,38 @@ table.gm-tab{width:100%;border-collapse:collapse;min-width:720px;font-size:13px;
 .gm-px.up{color:var(--pos);}
 .gm-px.down{color:var(--green);}
 .gm-px.flat{color:var(--ink2);}
-.gm-chg{display:block;font-size:11px;font-weight:700;font-family:var(--mono);margin-top:1px;}
+.gm-chg{font-size:11px;font-weight:700;font-family:var(--mono);margin-left:5px;white-space:nowrap;}
 .gm-chg.up{color:var(--pos);}
 .gm-chg.down{color:var(--green);}
 .gm-chg.flat{color:var(--ink3);}
-.gm-note-row td{background:#FAFBFE;font-size:11.5px;color:var(--ink3);line-height:1.6;padding:7px 10px 9px;}
+.gm-note-row td{background:#FAFBFE!important;font-size:11.5px;color:var(--ink2);line-height:1.7;padding:10px 14px 12px 30px;}
+.gm-note-row .gm-noteb{color:var(--brandD);font-weight:800;margin-bottom:2px;}
 .gm-noteb{color:var(--brandD);font-weight:800;margin-right:6px;}
 tr.listed,tr.listed td{color:var(--ink3);background:#FAFBFE;}
 tr.listed:hover td{background:#F3F5FA;}
 .stock-tab.listed{opacity:.55;}
 .st-done{background:#D7DDE8!important;color:#6B7484!important;}
 .st-listed{background:#EEF1F6;color:var(--ink3);}
+@media(max-width:760px){
+  .gm-scroll{max-height:none;overflow-x:hidden;border:none;border-radius:0;}
+  table.gm-tab{min-width:0;}
+  .gm-tab thead{display:none;}
+  .gm-tab tbody{display:block;}
+  .gm-tab tr.gi-row{display:grid;grid-template-columns:1fr auto;gap:2px 10px;
+    padding:13px 4px;border-bottom:1px solid var(--line2);align-items:start;}
+  .gm-tab tr.gi-row:hover td{background:none;}
+  .gm-tab td{display:block;border-bottom:none!important;padding:2px 0;white-space:normal;}
+  .gi-row td:nth-child(1){grid-column:1;}
+  .gi-row td:nth-child(2){grid-column:2;text-align:right;}
+  .gi-row td:nth-child(3){grid-column:1;}
+  .gi-row td:nth-child(4){grid-column:2;text-align:right;}
+  .gi-row td:nth-child(5){grid-column:1;}
+  .gi-row td:nth-child(6){grid-column:2;text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:3px;}
+  .gi-num,.gi-row td:nth-child(4){text-align:right;}
+  .gi-ind{max-width:170px;}
+  .gm-chg{display:inline;margin-left:5px;}
+  .gm-note-row td{padding-left:4px!important;}
+}
 .gm-f{padding:11px 21px 15px;font-size:11.5px;color:var(--ink3);line-height:1.72;border-top:1px solid var(--line2);margin-top:10px;}
 
 /* ---- 通用微交互与渐入 ---- */
@@ -2631,10 +3067,35 @@ main section{animation:secIn .5s cubic-bezier(.4,0,.2,1) both;}
 tbody tr{transition:background .15s ease;}
 tbody tr:hover td{background:#F6F8FE;}
 @media(prefers-reduced-motion:reduce){.hero-kpis .hkpi,.card{transition:none;}}
-'''
 
-_JS = r'''/* ================= 港股打新评分 + 中签率预测 前端逻辑 ================= */
-let D = window.__IPO_DATA__;
+/* ===== 做盘信号：结构性风险分组 ===== */
+.sig-group{margin-top:12px}
+.sig-group+.sig-group{margin-top:16px}
+.sig-g-h{font-size:14px;font-weight:800;color:var(--ink);display:flex;align-items:baseline;gap:8px;margin-bottom:8px}
+.sig-g-h span{font-size:12px;font-weight:500;color:var(--ink3)}
+.sig-disclaimer{margin-top:14px;padding:10px 12px;border-radius:10px;background:#f4f6fb;color:var(--ink2);font-size:12px;line-height:1.7}
+/* ===== 市场打新经验对照卡 ===== */
+.ec-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px;margin-top:4px}
+.ec-row{display:flex;gap:10px;padding:12px 12px;border-radius:12px;background:#f8fafc;border:1px solid #eef1f6}
+.ec-badge{flex:0 0 24px;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;color:#fff}
+.ec-good .ec-badge{background:#1FA463}.ec-warn .ec-badge{background:#E8890C}.ec-neutral .ec-badge{background:#8A94A6}.ec-wait .ec-badge{background:#5B7BFF}
+.ec-body{min-width:0}
+.ec-k{font-size:13px;font-weight:800;color:var(--ink);display:flex;align-items:center;gap:8px;margin-bottom:3px}
+.ec-k em{font-style:normal;font-size:11px;font-weight:700;padding:1px 7px;border-radius:20px;background:#eef1f6;color:var(--ink2)}
+.ec-good .ec-k em{background:#e3f6ec;color:#157f4c}.ec-warn .ec-k em{background:#fdf0dd;color:#b56b08}.ec-wait .ec-k em{background:#e7ecff;color:#3451d8}
+.ec-v{font-size:12.5px;line-height:1.65;color:var(--ink2)}
+/* ===== 保荐人层级标签 ===== */
+.sp-list{display:inline-flex;flex-wrap:wrap;gap:6px}
+.sp-chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:20px;font-size:12.5px;font-weight:600;border:1px solid #e6e9f0;background:#fff;max-width:100%}
+.sp-chip i{font-style:normal;font-size:11px;font-weight:800;padding:0 7px;border-radius:20px;color:#fff;line-height:17px}
+.sp-chip.t-1{border-color:#bcd9ff;background:#f0f6ff}.sp-chip.t-1 i{background:#2f6bff}
+.sp-chip.t-2{border-color:#cfe8dd;background:#f1faf5}.sp-chip.t-2 i{background:#1FA463}
+.sp-chip.t-3{border-color:#e6e0cf;background:#fbf7ea}.sp-chip.t-3 i{background:#b08a2e}
+.sp-cap{display:block;margin-top:7px;font-size:12px;color:var(--ink3)}
+.sp-row .dl-v{max-width:100%}
+@media(max-width:640px){.ec-grid{grid-template-columns:1fr}.sp-chip{font-size:12px}}'''
+
+_JS = r'''let D = window.__IPO_DATA__;
 let DIMS = D.dims, STOCKS = D.stocks;
 let GREY = window.__IPO_GREY__ || {};
 let cur = null, mode = 'open';
@@ -2743,30 +3204,44 @@ const CONNECT_GATE_HKD = 93.03e8;   /* 港股通纳入市值门槛（恒生综�
 const CONNECT_GATE_YI = 93;         /* 上述门槛的展示用整数（亿港元），避免与模型口径打架 */
 const AB_LIMIT_HKD = 5000000;       /* 甲/乙组分界：申购总额 500 万港元 */
 
-/* 一手中签率点值（%）。X=公开发售超购（最终或孖展等效），L=公开发售初始可配手数 */
+/* 一手中签率点值（%）。X=公开发售超购（最终或孖展等效），L=公开发售初始可配手数
+   四段连续衔接（冷温区 → S 形过渡带 → 中温区 → 超热区），全程无阶跃 discontinuity。 */
+const FHR_A = 12, FHR_B = 24;                    /* 过渡带（对数刻度）；拉宽以压平中段斜率 */
+const FHR_PA = 100*Math.pow(FHR_A/2.0, -0.32);   /* 过渡带起点 ≈56.4%（与冷温区末端重合） */
+const FHR_PB = 10;                               /* 过渡带终点 ≈10%（约对应袁记 22.6× 实配） */
+function hotBase(X){                             /* 超热区基准：关键点 (1000,5)(2000,3)(3000,1.5)，
+                                                    边界处按 ±100 倍宽带平滑过渡，消除 2000/3000× 阶跃 */
+  const ss=(t)=>(t<=0?0:t>=1?1:t*t*(3-2*t));
+  if(X<1900) return 5;
+  if(X<2100) return 5+(3-5)*ss((X-1900)/200);
+  if(X<2900) return 3;
+  if(X<3100) return 3+(1.5-3)*ss((X-2900)/200);
+  return 1.5;
+}
 function firstHandRate(X, L){
   if(X == null || isNaN(X)) return null;
   L = L || 13000;
   if(X < 1) return 100;                         /* 认购不足：红鞋保底，接近 100% */
   const logX = Math.log10(X);
   let p;
-  if(X < 14){
-    /* 冷温区：2×≈100% 缓降到 14×≈53%（锚点登临/宏芯宇/一微） */
+  if(X < FHR_A){
+    /* 冷温区：2×≈100% 缓降到 12×≈56%（锚点登临/宏芯宇/一微） */
     p = 100 * Math.pow(Math.max(X,2)/2.0, -0.32);
     p = Math.min(100, Math.max(50, p));
-  } else if(X < 22.6){
-    /* 过渡带：14×≈53% 陡降到 22.6×≈10%（锚点一微→袁记）；与冷/中温区相接，消除 15× 处断点 */
-    const t = (logX - Math.log10(14)) / (Math.log10(22.6) - Math.log10(14));
-    p = 53.5 * Math.pow(10/53.5, t);
+  } else if(X < FHR_B){
+    /* 过渡带：12×≈56% 经 S 形（端点斜率为 0）平滑降到 24×≈10%，
+       取代旧版 14×→22.6× 的陡降，20× 一带相邻斜率显著变缓 */
+    const t = (logX - Math.log10(FHR_A)) / (Math.log10(FHR_B) - Math.log10(FHR_A));
+    const s = t*t*(3-2*t);
+    p = FHR_PA + (FHR_PB - FHR_PA) * s;
   } else if(X < 1000){
-    /* 中温区：22.6×≈10% 对数缓降到 1000×≈5% */
-    const t = (logX - Math.log10(22.6)) / (Math.log10(1000) - Math.log10(22.6));
-    p = 10 * Math.pow(5/10, t);
+    /* 中温区：24×≈10% 对数缓降到 1000×≈5% */
+    const t = (logX - Math.log10(FHR_B)) / (Math.log10(1000) - Math.log10(FHR_B));
+    p = FHR_PB * Math.pow(5/FHR_PB, t);
   } else {
-    /* 超热区：基准随超购降，再按公开盘子手数相对 13000 手修正 */
-    let base = (X < 2000) ? 5 : (X < 3000 ? 3 : 1.5);
+    /* 超热区：基准随超购连续下降，再按公开盘子手数相对 13000 手修正 */
     const f = Math.min(3.0, Math.max(0.55, L/13000));
-    p = Math.min(15, base * f);
+    p = Math.min(15, hotBase(X) * f);
   }
   return Math.round(p*10)/10;
 }
@@ -2998,31 +3473,45 @@ function renderGrey(){
     const greyD=dd(it.grey_date);
     let ctd='';
     if(greyD!=null){ if(greyD>0) ctd='<span class="gm-ctd soon">'+greyD+' 天后</span>'; else if(greyD===0) ctd='<span class="gm-ctd now">今日</span>'; else ctd='<span class="gm-ctd done">已收盘</span>'; }
-    const cell=v=> (v!==''&&v!=null)? esc(v) : '<span class="wait">—</span>';
-    const stcls=it.grey_status==='已收暗盘'?' done':(it.grey_status==='今日暗盘'?' now':' soon');
-    const note=it.grey_note?'<tr class="gm-note-row"><td colspan="10"><span class="gm-noteb">口径说明</span>'+esc(it.grey_note)+'</td></tr>':'';
-    return '<tr>'+
-      '<td><span class="nm">'+esc(it.name)+'</span><span class="cd">'+esc(it.code)+'</span></td>'+
-      '<td>'+cell(it.industry)+'</td>'+
-      '<td class="num">'+(it.final_price!=null?esc(String(it.final_price)):'<span class="wait">待定</span>')+'</td>'+
-      '<td>'+cell(it.oversub)+'</td>'+
-      '<td>'+cell(it.lottery)+'</td>'+
-      '<td><span class="gm-st '+stcls+'">'+esc(it.grey_status||'')+'</span></td>'+
-      '<td class="dt">'+(it.grey_date?md(it.grey_date):'<span class="wait">未定</span>')+ctd+'</td>'+
-      '<td>'+(it.listing_date?md(it.listing_date):'—')+'</td>'+
+    const v0=v=> (v!==''&&v!=null)?esc(v):'<span class="wait">—</span>';
+    const isWait=it.grey_status!=='已收暗盘';
+    const stcls=isWait?(it.grey_status==='今日暗盘'?' now':' soon'):' done';
+    const dot=isWait?(it.grey_status==='今日暗盘'?' now':' soon'):' done';
+    const ind=it.industry?'<span class="gi-ind">'+esc(it.industry)+'</span>':'';
+    const lot=it.lottery?'<span class="gi-sub">中签 '+esc(it.lottery)+'</span>':'';
+    const note=it.grey_note?'<tr class="gm-note-row" hidden><td colspan="6"><div class="gm-noteb">口径说明</div>'+esc(it.grey_note)+'</td></tr>':'';
+    const noteBtn=it.grey_note?'<button class="gm-note-btn" type="button" aria-label="展开口径说明">口径</button>':'';
+    return '<tr class="gi-row '+(isWait?'is-wait':'is-done')+'">'+
+      '<td><div class="gi-co"><span class="gi-dot '+dot+'"></span><span class="nm">'+esc(it.name)+'</span><span class="cd">'+esc(it.code)+'</span></div>'+
+        '<div class="gi-meta">'+ind+'<span class="gm-st '+stcls+'">'+esc(it.grey_status||'')+'</span></div></td>'+
+      '<td class="num gi-num"><div class="gi-main">'+(it.final_price!=null?esc(String(it.final_price)):'<span class="wait">待定</span>')+'</div>'+lot+'</td>'+
+      '<td class="num">'+v0(it.oversub)+'</td>'+
+      '<td><div class="gi-main gi-dt">'+(it.grey_date?md(it.grey_date):'<span class="wait">未定</span>')+ctd+'</div>'+
+        '<div class="gi-sub">'+(it.listing_date?'上市 '+md(it.listing_date):'')+'</div></td>'+
       '<td class="gm-pxcell">'+pxCell(it.phillip,it.phillip_chg)+'</td>'+
-      '<td class="gm-pxcell">'+pxCell(it.futu,it.futu_chg)+'</td>'+
+      '<td class="gm-pxcell"><div class="gi-ft">'+pxCell(it.futu,it.futu_chg)+'</div>'+noteBtn+'</td>'+
     '</tr>'+note;
   };
   el.innerHTML='<div class="gm-wrap">'+
     '<div class="gm-h"><h3>新股暗盘 · <span class="gm2">二套</span>对照</h3><span class="gm-s">'+esc(g.session||'')+'</span></div>'+
     '<p class="gm-note">暗盘在新股正式挂牌的<b>前一个交易日收市后</b>由券商内部撮合成交，被视为大盘正式开盘前的先行指标。市场基本由「辉立系」与「富途系」<b>两大独立系统</b>分治，系统之间互不联通、报价常有价差——同一只新股，两套系统价格可能相差 2%–5%。</p>'+
     '<div class="gm-cols">'+sys.map(sysCard).join('')+'</div>'+
-    (items.length?'<div class="gm-tbl"><div class="gm-tbl-h">暗盘日程 · 定价 / 公开超购 / 一手中签率 / 二套收盘</div><div class="gm-scroll"><table class="gm-tab"><thead><tr>'+
-      '<th>公司</th><th>行业</th><th>定价</th><th>公开超购</th><th>一手中签率</th><th>暗盘状态</th><th>暗盘日期</th><th>上市日期</th><th>辉立暗盘</th><th>富途暗盘</th>'+
-      '</tr></thead><tbody>'+items.map(rowHtml).join('')+'</tbody></table></div></div>':'')+
-    '<div class="gm-f">辉立/富途分系统价据公开报道与第三方暗盘统计回填，未披露即标「未披露」，不以其他系统价格冒充；实时报价仅在暗盘时段（16:15–18:30）的对应券商行情端可见。暗盘日按上市日前一交易日自动推算。数据来源：'+esc(g.source?g.source:'')+(g.generated_at?' · 更新 '+g.generated_at:'')+'</div>'+
+    (items.length?'<div class="gm-tbl"><div class="gm-tbl-h">暗盘日程 · 公开超购 / 二套收盘<span class="gm-tbl-n">共 '+items.length+' 只 · 默认显示最近 10 只，上下滚动查看更多</span></div><div class="gm-scroll"><table class="gm-tab"><thead><tr>'+
+      '<th>公司</th><th>定价 / 中签</th><th>公开超购</th><th>暗盘日 / 上市日</th><th>辉立暗盘</th><th>富途暗盘</th>'+
+      '</tr></thead><tbody id="gmBody">'+items.map(rowHtml).join('')+'</tbody></table></div></div>':'')+
+    '<div class="gm-f">辉立/富途分系统价据公开报道与第三方暗盘统计回填，未披露即标「未披露」，不以其他系统价格冒充；点每行末「口径」可展开来源与说明；实时报价仅在暗盘时段（16:15–18:30）的对应券商行情端可见。暗盘日按上市日前一交易日自动推算。数据来源：'+esc(g.source?g.source:'')+(g.generated_at?' · 更新 '+g.generated_at:'')+'</div>'+
   '</div>';
+  const gmBody=document.getElementById('gmBody');
+  if(gmBody){
+    gmBody.addEventListener('click',e=>{
+      const btn=e.target.closest('.gm-note-btn'); if(!btn) return;
+      const tr=btn.closest('tr'); const note=tr.nextElementSibling;
+      if(note&&note.classList.contains('gm-note-row')){
+        const open=!note.hidden; note.hidden=open; btn.classList.toggle('on',!open);
+        btn.textContent=open?'口径':'收起';
+      }
+    });
+  }
 }
 
 /* ================= 顶部股票胶囊 ================= */
@@ -3044,6 +3533,50 @@ function renderStockTabs(){
     renderStockTabs(); renderDetail(); renderLottery(); renderSim(); renderHistory();
     document.getElementById('sec-detail').scrollIntoView({behavior:'smooth',block:'start'});
   }));
+}
+
+/* 孖展/认购五卡：已公布配发结果 -> 以最终公开发售超购为准；招股中 -> 实时孖展；
+   已上市股招股首日凌晨的不足额快照（<1×，如 0.3/0.0）不再当“超购倍数”展示，避免误导 */
+function marginStripHtml(s,hkfTxt){
+  const r=s.result||{}, m=s.margin||{};
+  const finalX=(r.hk_oversub!=null && r.hk_oversub>0)?r.hk_oversub:null;
+  const liveOk=(m.times!=null && m.times>=1);
+  const liveX=liveOk?m.times:null;
+  const listed=isArchived(s);
+  const mdate=(m.date||'').slice(5,16);
+  let demandV, demandK, demandS;
+  if(finalX!=null){
+    demandV=finalX.toFixed(1); demandK='公開發售超購（最終）';
+    demandS='配发结果 · 最终口径'+(r.valid_apps?(' · 有效申请 '+(r.valid_apps>=10000?(r.valid_apps/10000).toFixed(1)+' 万':r.valid_apps.toLocaleString())+' 份'):'');
+  }else if(liveX!=null && !listed){
+    demandV=liveX.toFixed(0); demandK='孖展超購（實時）';
+    demandS=(mdate?mdate+' · ':'')+(m.source||'华富财经《新股情報》');
+  }else if(liveX!=null && listed){
+    demandV=liveX.toFixed(0); demandK='招股期孖展（參考）';
+    demandS=(mdate?mdate+' · 招股期快照，最终以配发为准':'');
+  }else if(!listed && m.times!=null && m.times<1){
+    demandV='<1'; demandK='孖展暫未足額'; demandS=(mdate?mdate+' · ':'')+'招股早期，券商借出尚少';
+  }else{
+    demandV='—'; demandK='公開發售超購'; demandS='暂无孖展明细';
+  }
+  const apps=r.valid_apps?((r.valid_apps>=10000)?(r.valid_apps/10000).toFixed(1)+' 万':r.valid_apps.toLocaleString()):null;
+  return '<div class="mg-strip">'+
+    '<div class="mg-card"><div class="k">'+demandK+'</div><div class="v">'+demandV+'<small> ×</small></div><div class="s">'+esc(demandS)+'</div></div>'+
+    '<div class="mg-card"><div class="k">券商借出孖展額</div><div class="v">'+(m.total_yi!=null?m.total_yi.toFixed(2):'—')+'<small> 億</small></div><div class="s">'+(m.n_brokers?m.n_brokers+' 家券商合計（招股期）':'主要券商合計')+'</div></div>'+
+    '<div class="mg-card"><div class="k">有效申請人數</div><div class="v">'+(apps||'—')+(apps?'':'')+'</div><div class="s">'+(apps?'配发结果披露':'待公布（配发结果）')+'</div></div>'+
+    '<div class="mg-card"><div class="k">國際配售認購</div><div class="v">'+(r.intl_oversub!=null?r.intl_oversub.toFixed(2):'—')+(r.intl_oversub!=null?'<small> ×</small>':'')+'</div><div class="s">'+(r.intl_oversub!=null?'機構需求（最終）':'未披露')+'</div></div>'+
+    '<div class="mg-card"><div class="k">公開發售集資額</div><div class="v">'+hkfTxt+'</div><div class="s">公開發售 × 定價（孖展倍數基數）</div></div>'+
+  '</div>';
+}
+function marginFootnoteHtml(s){
+  const m=s.margin||{}, finalX=s.result&&s.result.hk_oversub;
+  if(finalX!=null){
+    return '<div class="mg-note">已公布配發結果：<b>最終公開發售超購 '+finalX.toFixed(1)+'×</b> 為權威口徑；下方逐家券商孖展為招股期實時觀測（截至 '+esc((m.date||'').slice(0,10)||'—')+'），僅還原當時情緒，兩者口徑不同、不必相等。</div>';
+  }
+  if(m){
+    return '<div class="mg-note">逐家明細口徑：各券商借出新股孖展額（億港元），合計 ÷ 香港公開發售集資額得超購倍數；來自華富財經《新股情報》每日匯總，券商自行上報、時點不同，招股早期倍數會偏低，僅供研判當日情緒，最終以配發結果為準。</div>';
+  }
+  return '<div class="mg-note">暫未接入孖展明細（華富財經《新股情報》最近窗口無該標的孖展稿），招股期可於券商 App 查詢實時超購。</div>';
 }
 
 /* 孖展逐家券商明细 */
@@ -3162,6 +3695,8 @@ function renderDetail(){
       ((s.crowd_tags&&s.crowd_tags.length)?'<div class="crowd-box"><div class="crowd-h">本标的扣分项 · 合计 −'+s.crowd_pen+' 分</div><div class="crowd-tags">'+s.crowd_tags.map(t=>'<span class="crowd-tag">'+esc(t)+'</span>').join('')+'</div></div>':'<div class="crowd-box ok"><div class="crowd-h">无拥挤扣分</div><div class="crowd-tags"><span class="crowd-tag ok">当前拥挤度低，资金效率佳</span></div></div>')+
     '</div>'+
 
+    expChecklistCard(s)+
+
     '<div class="card block"><div class="block-h">關鍵日期 <span class="en">KEY DATES</span></div><div class="timeline">'+tlHtml+'</div></div>'+
 
     '<div class="card block"><div class="block-h">發行詳情與機制 <span class="en">OFFER TERMS</span></div><div class="dl-grid two"><div class="dl">'+
@@ -3175,7 +3710,7 @@ function renderDetail(){
       row('公開發售分配', o.mechanism_b? '機制B · 無強制回撥，最多可回撥至 '+(o.hk_ratio_max||15)+'%' : '機制A · 按超購倍數回撥（上限 50%）')+
       row('國際配售', (o.intl_shares?o.intl_shares.toLocaleString()+' 股（'+(100-(o.hk_ratio||10))+'%）':'—'))+
       row('超額配股權（綠鞋）', o.greenshoe?'有':'無')+
-      row('保薦人', o.sponsor||'公告封面（待接入）', !o.sponsor)+
+      sponsorRowHtml(o)+
     '</div></div></div>'+
 
     '<div class="card block"><div class="block-h">基石投資者與鎖倉 <span class="en">CORNERSTONE</span></div><div class="dl">'+
@@ -3192,15 +3727,9 @@ function renderDetail(){
     '</div>'+
 
     '<div class="card block"><div class="block-h">孖展與認購 <span class="en">MARGIN &amp; DEMAND</span></div>'+
-      '<div class="mg-strip">'+
-      '<div class="mg-card"><div class="k">孖展超購倍數</div><div class="v">'+((s.margin&&s.margin.times!=null)?s.margin.times.toFixed(0):'—')+'<small> ×</small></div><div class="s">'+((s.margin&&s.margin.date)?esc(s.margin.date.slice(5,16))+' · ':'')+esc((s.margin&&s.margin.source)||'华富财经《新股情報》')+'</div></div>'+
-      '<div class="mg-card"><div class="k">券商借出孖展額</div><div class="v">'+((s.margin&&s.margin.total_yi!=null)?s.margin.total_yi.toFixed(2):'—')+'<small> 億</small></div><div class="s">'+((s.margin&&s.margin.n_brokers)?s.margin.n_brokers+' 家券商合計':'主要券商合計')+'</div></div>'+
-      '<div class="mg-card"><div class="k">公開認購（最終）</div><div class="v">'+(r.hk_oversub?r.hk_oversub.toFixed(1):'—')+'<small> ×</small></div><div class="s">'+(r.hk_oversub?'已公布配發結果':'待公布')+'</div></div>'+
-      '<div class="mg-card"><div class="k">國際配售認購</div><div class="v">'+(r.intl_oversub!=null?r.intl_oversub.toFixed(1):'—')+'<small> ×</small></div><div class="s">'+(r.intl_oversub!=null?'機構需求':'未披露')+'</div></div>'+
-      '<div class="mg-card"><div class="k">公開發售集資額</div><div class="v">'+hkfTxt+'</div><div class="s">公開發售部分 × 定價（融資認購倍數以此為基數）</div></div>'+
-      '</div>'+
+      marginStripHtml(s,hkfTxt)+
       mgBrokerHtml(s.margin)+
-      '<div class="mg-note">'+(s.margin?'逐家明細口徑：各券商借出新股孖展額（億港元），合計 ÷ 香港公開發售集資額得超購倍數。數據來自華富財經《新股情報》每日匯總，由各券商自行上報、時點略有不同，僅供研判當日情緒。':'暫未接入孖展明細（華富財經《新股情報》最近窗口無該標的孖展稿）。')+'</div>'+
+      marginFootnoteHtml(s)+
     '</div>'+
 
     '<div class="card block"><div class="block-h">基礎與角色數據 <span class="en">KEY DATA</span></div><div class="dl-grid two"><div class="dl">'+
@@ -3223,8 +3752,203 @@ function renderDetail(){
 function row(k,v,muted,mono){
   return '<div class="dl-row"><span class="dl-k">'+k+'</span><span class="dl-v'+(muted?' muted':'')+''+(mono?' num':'')+'">'+(v==null?'—':v)+'</span></div>';
 }
+/* 市场打新经验对照：综合公开大V/券商框架的常见经验阈值，对该股数据逐条打勾/警示。
+   仅作经验解读，不参与成色分计算（避免与八维重复计分）。 */
+function expChecklistCard(s){
+  const o=s.offer||{}, r=s.result||{};
+  const X=(r.hk_oversub!=null)?r.hk_oversub:((s.margin&&s.margin.times>=1)?s.margin.times:null);
+  const cs=o.cs_ratio_pct!=null?o.cs_ratio_pct:null;
+  const fee=(o.lot&&(r.final_price||o.price_cap))?o.lot*(r.final_price||o.price_cap)*ENTRY_FEE_RATE:null;
+  const t=tierOf(o.sponsor||'');
+  const sponsors=splitSponsors(o.sponsor||'');
+  const items=[];
+  const add=(tone,k,v)=>items.push({tone,k,v});
+  if(X==null) add('wait','认购热度','配发结果与足额孖展暂未公布，招股早期以初始公配占比代理，临近截止再看实时超购');
+  else if(X>=100) add('good','认购热度','超购约 '+Math.round(X)+'×（≥100×），市场追捧度高、回拨至 50%，但需防过热与一手中签率极低');
+  else if(X<15) add('warn','认购热度','超购约 '+X.toFixed(1)+'×（<15×），不触发回拨、散户货少，冷门小盘易被炒也易破发，分化大');
+  else if(X>=15&&X<=100) add('warn','认购热度','超购约 '+Math.round(X)+'× 落在 15–100×“回拨尴尬区”：货已回拨给散户、情绪又非顶格，历史首日相对偏弱');
+  else add('neutral','认购热度','超购约 '+Math.round(X)+'×，热度中性偏温');
+  add(o.greenshoe?'good':'warn','绿鞋护盘',o.greenshoe?'设超额配股权（绿鞋），破发时稳定价格操作人可在30天内托价，有缓冲':'未设绿鞋，破发时缺少承销商稳价缓冲，波动更直接');
+  if(o.cornerstone){
+    if(cs!=null){
+      if(cs>=40) add('good','基石背书','基石认购约占全球发售 '+cs+'%（≥40%），锁定6个月、初期抛压小，机构认可度高'+((o.star_cornerstones||[]).length?'，含知名机构':'，但仍需看名单成色'));
+      else if(cs>=25) add('neutral','基石背书','基石占比约 '+cs+'%（25–40%），有一定锁仓与背书');
+      else add('warn','基石背书','基石占比约 '+cs+'%（<25%），锁仓与背书偏弱');
+    } else add('neutral','基石背书','已引入基石（名单见招股章程），占比未识别，建议核对是否含顶级机构/主权基金');
+  } else add('warn','基石背书','未引入基石投资者，缺少上市前机构锁仓背书');
+  if(!sponsors.length) add('wait','保荐人','保荐人待识别');
+  else if(t==='一线') add('good','保荐人层级','含头部保荐人（'+sponsors.join('、')+'），定价与护盘历史口碑相对更强');
+  else if(t==='二线') add('neutral','保荐人层级','最高为二线保荐人，护盘与定价能力中等');
+  else add('warn','保荐人层级','均为中小保荐人，历史护盘能力一般，需更看重基本面与热度');
+  if(fee!=null){
+    if(fee>20000) add('warn','入场门槛','一手入场费约 '+Math.round(fee).toLocaleString()+' 港元（>2万），单户占用资金大、杠杆成本高');
+    else if(fee>10000) add('neutral','入场门槛','一手入场费约 '+Math.round(fee).toLocaleString()+' 港元（1–2万），门槛中等');
+    else add('good','入场门槛','一手入场费约 '+Math.round(fee).toLocaleString()+' 港元（<1万），散户参与门槛低');
+  } else add('wait','入场门槛','发售价未公布，入场费待定');
+  add('neutral','回拨机制', o.mechanism_b?'机制B：公开发售比例固定、不强制回拨，散户货量不随超购放大':'机制A：按超购 15/50/100× 回拨至 30/40/50%，超购越高散户货越多');
+  if(o.has_oldshares) add('warn','老股销售','含销售股份（老股东套现），非纯公司募资');
+  const icon={good:'✓',warn:'!',neutral:'·',wait:'…'};
+  const label={good:'有利',warn:'留意',neutral:'中性',wait:'待披露'};
+  const rows=items.map(it=>'<div class="ec-row ec-'+it.tone+'"><span class="ec-badge">'+icon[it.tone]+'</span><div class="ec-body"><div class="ec-k">'+esc(it.k)+'<em>'+label[it.tone]+'</em></div><div class="ec-v">'+esc(it.v)+'</div></div></div>').join('');
+  return '<div class="card block"><div class="block-h">市场打新经验对照 <span class="en">PRACTITIONER CHECKLIST</span></div>'+
+    '<p class="block-note">综合公开打新框架（大V/券商常用经验：热度与回拨尴尬区、绿鞋护盘、基石占比与名单、保荐人层级、入场费），对该股数据逐条核对。<b>这是经验视角的旁注，不改变成色分</b>；成色分仍以八维加权为准。</p>'+
+    '<div class="ec-grid">'+rows+'</div></div>';
+}
+
+/* 保荐人：独家逐家展示；联席拆成多家、各标层级，评分口径取最高档 */
+function sponsorRowHtml(o){
+  const raw=o.sponsor||'';
+  if(!raw) return row('保薦人','公告封面（待接入）',true);
+  const list=splitSponsors(raw);
+  if(list.length<=1){
+    const t=tierOf(raw);
+    return '<div class="dl-row sp-row"><span class="dl-k">保薦人 · 獨家</span><span class="dl-v"><span class="sp-chip t-'+({'一线':'1','二线':'2','中小':'3'}[t]||'3')+'">'+esc(raw.replace(/[（(](?:獨家|独家)[)）]\s*$/,''))+'<i>'+t+'</i></span></span></div>';
+  }
+  const tiers=list.map(tierOf);
+  const rank={'一线':1,'二线':2,'中小':3};
+  const top=tiers.reduce((a,b)=>rank[a]<rank[b]?a:b);
+  const chips=list.map((nm,i)=>{
+    const t=tiers[i];
+    return '<span class="sp-chip t-'+({'一线':'1','二线':'2','中小':'3'}[t]||'3')+'">'+esc(nm)+'<i>'+t+'</i></span>';
+  }).join('');
+  return '<div class="dl-row sp-row"><span class="dl-k">保薦人 · 聯席 '+list.length+' 家</span><span class="dl-v"><span class="sp-list">'+chips+'</span><span class="sp-cap">各標層級；評分按「聯席取最高檔」記為 <b>'+top+'</b></span></span></div>';
+}
 
 /* ================= 做盘 / 炒作信号面板 ================= */
+/* 结构性风险特征：全部取自该股公告/配发结果已有字段，逐条可核实，不作任何“庄家”认定。
+   依据香港证监会股权高度集中警示的共性特征与公开打新经验：
+   小盘、低公开发售占比、含老股套现、极端超购/暗盘爆炒、中小保荐人 + 无绿鞋。 */
+function splitSponsors(sp){
+  if(!sp) return [];
+  return String(sp)
+    .replace(/[（(](?:獨家|独家|聯席|联席)[)）]\s*$/,'')
+    .split(/[、，,；;]|(?:聯席|联席)/).map(x=>x.trim())
+    .map(x=>x.replace(/[（(](?:獨家|独家|聯席|联席)[)）]\s*$/,'').trim())
+    .map(x=>x.replace(/^[（(]\s*/,'').replace(/\s*[)）]$/,'').trim())
+    .filter(x=>x&&!/^[（()）]+$/.test(x));
+}
+function structuralSignals(s){
+  const o=(s&&s.offer)||{}, r=(s&&s.result)||{}, out=[];
+  const funds=s&&s.funds_hkd;
+  const hkRatio=o.hk_ratio!=null?o.hk_ratio:10;
+  const over=r.hk_oversub!=null?r.hk_oversub:((s.margin&&s.margin.times!=null)?s.margin.times:null);
+  const sponsors=splitSponsors(o.sponsor);
+  const smallSp=sponsors.length?sponsors.filter(x=>tierOf(x)==='中小'):[];
+  // 1 小盘（募资额，上限口径）
+  if(funds!=null){
+    if(funds<2e8) out.push({level:'mid',kind:'小盘易控盘',text:'全球发售募资上限仅 '+(funds/1e8).toFixed(2)+' 亿港元，属于微型新股，少量资金即可显著影响股价（香港证监会警示标的多为 10 亿市值以下小盘）。',src:'招股书·发售股数与发售价'});
+    else if(funds<5e8) out.push({level:'low',kind:'盘子偏小',text:'全球发售募资上限 '+(funds/1e8).toFixed(2)+' 亿港元，盘子偏小，流动性与波动需留意。',src:'招股书·发售股数与发售价'});
+  }
+  // 2 公开发售占比低
+  if(hkRatio!=null && hkRatio<=5){
+    out.push({level:'mid',kind:'散户货少',text:'香港公开发售初始占比仅 '+hkRatio+'%，散户可获筹码少、筹码更集中，上市初期易被少量资金拉动；机制B不设强制回拨时该比例固定。',src:'招股书·发售结构'+(o.mechanism_b?'（机制B不回拨）':'')});
+  }
+  // 3 含老股销售（套现）
+  if(o.has_oldshares){
+    out.push({level:'mid',kind:'老股套现',text:'发售含销售股份（老股东套现），并非全部为公司募资，早期股东有离场动机，需关注其锁定期安排。',src:'招股书·发售股份类别'});
+  }
+  // 4 极端超购
+  if(over!=null){
+    if(over>=1000) out.push({level:'low',kind:'情绪过热',text:(r.hk_oversub!=null?'最终公开发售超购':'招股期孖展超购')+'约 '+Math.round(over)+'×，认购极度拥挤，一手中签率被压低、暗盘易现爆炒后回落。',src:r.hk_oversub!=null?'配发结果':'华富财经《新股情報》孖展'});
+    else if(over<1) out.push({level:'low',kind:'认购不足额',text:(r.hk_oversub!=null?'最终公开发售超购':'招股期孖展超购')+'不足 1×（约 '+over.toFixed(2)+'×），需求清淡，需依赖国际配售与稳价支撑。',src:r.hk_oversub!=null?'配发结果':'华富财经《新股情報》孖展'});
+  }
+  // 5 中小保荐人且无绿鞋
+  if(smallSp.length===sponsors.length && sponsors.length>0 && !o.greenshoe){
+    out.push({level:'low',kind:'无护盘缓冲',text:'保荐人「'+smallSp.join('、')+'」不在头部名单，且未设超额配股权（绿鞋），破发时缺少承销商稳价缓冲，波动可能更大。',src:'招股书·参与各方 + 超额配股权'});
+  }
+  // 6 暗盘异常爆炒（来自已录入暗盘）
+  try{
+    const gi=(GREY&&GREY.items||[]).find(x=>(x.code||'').replace('.HK','')===s.code);
+    if(gi){
+      const chg=[gi.phillip_chg,gi.futu_chg].filter(v=>v!=null);
+      if(chg.length){
+        const mx=Math.max.apply(null,chg.map(Number));
+        if(Math.abs(mx)>=80) out.push({level:'mid',kind:'暗盘异动',text:'暗盘相对发行价波动达 '+mx.toFixed(0)+'%，属极端异动；暗盘暴涨后首日高位回落风险高，需防追高。',src:'辉立/富途暗盘报价'});
+      }
+    }
+  }catch(e){}
+  return out;
+}
+function playbookTips(rec) {
+  var o = rec.offer || {}, r = rec.result || {}, tips = [];
+  var funds = rec.funds_hkd || 0;
+  var hkRatio = (o.hk_ratio != null ? o.hk_ratio : 10);
+  var over = (r.hk_oversub != null) ? r.hk_oversub : ((rec.margin && rec.margin.times != null) ? rec.margin.times : null);
+  var csPct = (o.cs_ratio_pct != null) ? o.cs_ratio_pct : (o.cornerstone ? (o.cs_ratio_pct||0) : 0);
+  var lot = o.lot || 0, fee = o.entry_fee || 0;
+  var overLabel = r.hk_oversub != null ? '最终公开发售超购' : '招股期孖展超购';
+
+  // 1 机制B + 低公配：筹码集中、散户无回拨制衡（全包盘套路的制度土壤）
+  if (o.mechanism_b && hkRatio <= 10) {
+    tips.push({tag:'机制B锁筹', level:'warn',
+      title:'机制B公开发售仅 ' + hkRatio + '% 且不设强制回拨，国际配售方掌握约 ' + (100-hkRatio) + '% 筹码',
+      why:'公开报道的“全包盘”收割，正是利用机制B下限10%、不回拨的规则，由少数账户把持绝大多数筹码，散户难以用申购量制衡；上市后若货源归边，少量资金即可拉抬或砸盘。',
+      guard:'看配发结果里的“认购人数/甲组乙组分布”与上市后首周成交额；成交额极小而涨幅巨大的，警惕拉高出货，不追高。'});
+  }
+  // 2 微型盘
+  if (funds && funds < 3e8) {
+    tips.push({tag:'微型盘', level:'warn',
+      title:'本次募资上限约 ' + (funds/1e8).toFixed(2) + ' 亿港元，属微型新股',
+      why:'香港证监会年内点名“股权高度集中”的17家公司，普遍是数亿市值、日成交极小的小盘，小资金就能撬动暴涨暴跌（如新吉奥房车被点名后四个交易日跌近40%）。',
+      guard:'盘子越小越要控仓；只现金一手、不上孖展杠杆，暗盘/首日冲高即兑现，不留过夜。'});
+  }
+  // 3 无绿鞋 + 无基石：无护盘缓冲
+  if (!o.greenshoe && !(o.cornerstone || csPct > 0)) {
+    tips.push({tag:'无护栏', level:'warn',
+      title:'无绿鞋（超额配股权）且无基石投资者',
+      why:'破发时没有承销商稳价托盘，也没有基石锁仓减少流通盘；情绪一旦逆转缺少承接，首日常见高开低走。无锚状态下，最终超购倍数几乎是唯一的方向先行指标。',
+      guard:'重点盯最终超购：显著不足额(<1×)或过热(>500×)都需谨慎；不重仓、不做孖展。'});
+  }
+  // 4 极端超购：情绪过热 / 拥挤
+  if (over != null && over >= 300) {
+    tips.push({tag:'情绪过热', level:'warn',
+      title:overLabel + '约 ' + Math.round(over) + '×，认购极度拥挤',
+      why:'万倍级超购是2026年狂热期标志，一手中签率被压到极低，中签者倾向暗盘抢跑，易现“暗盘爆炒、首日回落”。热度越高，押对的赔率反而下降。',
+      guard:'用一手现金参与“彩票”，暗盘涨幅>30%兑现一半、>50%兑现大半，不把情绪当基本面。'});
+  } else if (over != null && over < 1) {
+    tips.push({tag:'认购不足', level:'warn',
+      title:overLabel + '不足 1×（约 ' + Number(over).toFixed(2) + '×），认购未足额',
+      why:'散户与机构需求清淡时，定价与上市初期表现更依赖国际配售与稳价人；若再叠加无绿鞋，破发概率上升。',
+      guard:'不足额票原则上回避，除非基石/稳价人/保荐人组合特别强且估值明显便宜。'});
+  } else if (over != null && over >= 15 && over < 100) {
+    tips.push({tag:'回拨尴尬区', level:'note',
+      title:overLabel + '约 ' + Math.round(over) + '×，落在约 15–100× 的“回拨尴尬区”',
+      why:'机制A下这一区间通常触发回拨、公开发售占比上升，货多了但情绪又没到狂热，首日反而容易“高不成低不就”；是打新经验里胜率不稳定的区间。',
+      guard:'结合基石成色与保荐人层级判断，不宜只因“有几十倍超购”就重仓。'});
+  }
+  // 5 老股套现
+  if (o.has_oldshares) {
+    tips.push({tag:'老股套现', level:'warn',
+      title:'发售含销售股份（老股东卖旧股套现）',
+      why:'并非全部募资进公司，老股东借上市离场意味着其对短期估值的判断偏谨慎；若叠加低公配，流通盘结构更需警惕。',
+      guard:'看清楚旧股股东身份与锁定期；财务投资人/PE 集中退出的，别在暗盘追高。'});
+  }
+  // 6 大V“内部国配/兜底/分成”杀猪盘（恒常风险提示，不针对个股下定论）
+  tips.push({tag:'防杀猪盘', level:'warn',
+    title:'警惕“能拿内部国配份额 / 保本兜底 / 翻倍分成”的大V收费荐新',
+    why:'公开案例（ZD Group、B类医药股等）显示，套路是：用“内部份额+兜底协议+赚了分成”诱导入金，暗盘破发后安抚“有护盘资金”，掩护庄家先出货；微信群/QQ群为封闭生态，无法核实。',
+    guard:'正规公开发售人人可在券商App申购，不存在“付费才能拿到的散户份额”；凡承诺兜底、拉群带单、收益分成的，一律视为高风险，不转账、不签代持。'});
+  // 7 入通拉高出货（针对临近门槛/小市值）
+  if (funds && funds < 1.2e9) {
+    tips.push({tag:'入通套路', level:'note',
+      title:'警惕“冲刺入港股通后高位派发”的次新股剧本',
+      why:'做盘团队常先拉升股价做高市值冲刺纳入港股通，再借南向资金接盘时出货；妖股往往在入通前后见顶，点名后迅速“打回原形”。',
+      guard:'对“为入通而急涨”的次新股不追高；入通是流动性事件、不是基本面背书。'});
+  }
+  // 8 相对安全垫（正向提示，避免只吓唬人）
+  var good = [];
+  if (o.greenshoe) good.push('有绿鞋稳价');
+  if (csPct >= 25) good.push('基石占比约' + Math.round(csPct) + '%');
+  if ((o.cornerstone_names||[]).length) good.push('已引入基石(' + o.cornerstone_names.length + '家)');
+  if (fee && fee <= 5000) good.push('入场费约' + fee.toLocaleString() + '港元、现金一手门槛低');
+  if (good.length) {
+    tips.push({tag:'相对安全垫', level:'good',
+      title:'这只票相对有缓冲的地方：' + good.slice(0,3).join('、'),
+      why:'绿鞋提供破发时的稳价买入，基石锁定部分流通盘并背书，低入场费让你能用亏得起的钱参与——但这些只降低短期波动，不保证不破发。',
+      guard:'安全垫决定“能不能小仓位试”，最终仍以定价、超购与基本面为准，首日兑现为主。'});
+  }
+  return tips;
+}
 function discussLinks(s){
   if(!s) return '';
   const nm=(s.name||'').replace(/[-－](B|P|W|S)$/,'').trim();
@@ -3237,31 +3961,87 @@ function discussLinks(s){
     link('微博','https://s.weibo.com/weibo?q='+enc(nm+' 打新'),'实时热议')+
     link('淘股吧','https://www.tgb.cn/search?keyword='+enc(nm),'论坛帖')+
     link('富途牛牛圈','https://www.futunn.com/hk/search?keyword='+enc(nm),'社区');
-  return '<div class="dsc-box"><div class="dsc-h">相关讨论入口 <span class="en">COMMUNITY</span></div>'+
-    '<span class="dsc-note">股吧/雪球/小红书/微博等平台的个股讨论与打新观点（含大V博主），点击直达检索页自行查阅；<b>微信群、QQ 群为封闭生态，无法自动采集</b>。</span>'+
-    '<div class="dsc-links">'+items+'</div></div>';
+
+  // —— 公开讨论 Top5：真实帖子，按相关度+时效取前 5 ——
+  const disc=(s.discussions||[]).slice(0,5);
+  const chColor={'股吧':'#e8743b','财经号':'#2f6fed','华富':'#0a8a8a','热议':'#d9534f'};
+  let topHtml='';
+  if(disc.length){
+    topHtml='<div class="dsc-top-h">公开讨论 · 相关度 Top'+disc.length+' <span>来自股吧 / 财经号 / 华富稿，按相关度与时效排序，点击标题核实原文</span></div>'+
+      '<ol class="dsc-top">'+disc.map(function(d){
+        const ch=d.ch||'讨论';
+        const dot=chColor[ch]||'#2f6fed';
+        const title=esc(d.title||'');
+        const sub=(d.intro?esc(d.intro):'');
+        const inner='<div class="dt-row"><span class="dt-ch" style="color:'+dot+';border-color:'+dot+'33;background:'+dot+'14">'+esc(ch)+'</span>'+
+          '<span class="dt-title">'+title+'</span></div>'+
+          (sub?'<div class="dt-intro">'+sub+'</div>':'')+
+          '<div class="dt-meta"><span class="dt-src">'+esc(d.source||'')+'</span>'+(d.date?'<span class="dt-date">'+esc(d.date)+'</span>':'')+'</div>';
+        return '<li>'+(d.url?('<a class="dt-link" target="_blank" rel="noopener" href="'+esc(d.url)+'">'+inner+'</a>'):inner)+'</li>';
+      }).join('')+'</ol>';
+  }else{
+    topHtml='<div class="dsc-top-h">公开讨论 · Top5 <span>本只暂未抓到合规的近期公开讨论，下方入口可直达各平台检索（微信/QQ 封闭群无法采集）</span></div>';
+  }
+
+  // —— 打新套路 / 做盘逻辑拆解：优先用数据里预算好的，缺失时前端实时按规则计算 ——
+  const tips=(s.playbook&&s.playbook.length)?s.playbook:(typeof playbookTips==='function'?playbookTips(s):[]);
+  const lvMap={warn:['风险','pb-warn'],note:['留意','pb-note'],good:['安全垫','pb-good']};
+  let pbHtml='';
+  if(tips.length){
+    pbHtml='<div class="pb-h">打新套路与做盘逻辑 · 个股提示 <span>结合公开监管案例与大V经验，按该股招股数据自动匹配</span></div>'+
+      '<div class="pb-list">'+tips.map(function(t){
+        const lv=lvMap[t.level]||lvMap.note;
+        return '<details class="pb-item '+lv[1]+'"><summary>'+
+          '<span class="pb-tag">'+esc(t.tag)+'</span>'+
+          '<span class="pb-title">'+esc(t.title)+'</span>'+
+          '<span class="pb-badge">'+lv[0]+'</span></summary>'+
+          '<div class="pb-body"><div class="pb-why"><b>背后逻辑：</b>'+esc(t.why)+'</div>'+
+          (t.guard?'<div class="pb-guard"><b>怎么防：</b>'+esc(t.guard)+'</div>':'')+'</div></details>';
+      }).join('')+'</div>';
+  }
+
+  return '<div class="dsc-box"><div class="dsc-h">市场讨论与做盘逻辑 <span class="en">COMMUNITY &amp; PLAYBOOK</span></div>'+
+    '<span class="dsc-note">聚合公开渠道（股吧 / 财经号 / 雪球 / 华富等）的真实讨论，按相关度取 <b>Top 5</b>，并结合监管案例与大V打新经验，逐条拆解这只票对应的<b>做盘套路与防范要点</b>；内容仅供参考、不作“庄家”认定与投资建议。<b>微信群、QQ 群为封闭生态，无法自动采集</b>。</span>'+
+    topHtml+pbHtml+
+    '<div class="dsc-more-h">更多平台自行检索</div><div class="dsc-links">'+items+'</div></div>';
 }
 function signalBody(s){
   const g=s&&s.signals;
-  if(!g||!g.count){
-    return '<div class="sig-empty">未发现明显做盘 / 炒作信号 —— 港交所官方警示、暗盘与爆炒稿、股吧与财经号提及均未命中该标的。</div>'+discussLinks(s);
+  const struct=structuralSignals(s);
+  const ext=(g&&g.items)||[];
+  if(!struct.length && !ext.length){
+    return '<div class="sig-empty">未发现明显做盘 / 炒作信号 —— 官方股权集中警示、暗盘爆炒、小盘低公配、老股套现等特征均未命中该标的。</div>'+discussLinks(s);
   }
   const fmap={high:['高','sig-high'],mid:['中','sig-mid'],low:['低','sig-low']};
-  const f=fmap[g.flag]||['低','sig-low'];
+  const f=fmap[(g&&g.flag)||'low']||['低','sig-low'];
+  const nHigh=struct.filter(x=>x.level==='high').length+ext.filter(x=>x.level==='high').length;
+  const nMid=struct.filter(x=>x.level==='mid').length+ext.filter(x=>x.level==='mid').length;
+  const riskLvl=nHigh?'偏高':(nMid>=2?'中等':(struct.length||ext.length?'偏低':'—'));
+  const head='<div class="sig-head"><span class="sig-flag '+(nHigh?'sig-high':(nMid>=2?'sig-mid':'sig-low'))+'">结构风险 '+riskLvl+'</span>'+
+    '<span class="sig-count">'+struct.length+' 条结构特征'+(ext.length?' · '+ext.length+' 条公开信号':'')+'</span></div>';
+  const sCard=struct.length?('<div class="sig-group"><div class="sig-g-h">结构性风险特征 <span>据该股公告/配发数据自动识别，逐条可核实</span></div>'+
+    struct.map(function(it){
+      const lv=fmap[it.level]||fmap.low;
+      return '<div class="sig-item '+lv[1]+'">'+
+        '<div class="si-top"><span class="si-tag">'+esc(it.kind)+'</span><span class="si-lv">'+lv[0]+'</span></div>'+
+        '<div class="si-txt">'+esc(it.text)+'</div>'+
+        '<span class="si-src">依据：'+esc(it.src)+'</span></div>';
+    }).join('')+'</div>'):'';
   const tmap={official:'港交所官方警示',concentration:'港交所官方警示',hype:'暗盘/炒作',rumor:'公开提及',sponsor:'保荐人历史',buzz:'股吧/财经号舆情'};
-  const head='<div class="sig-head"><span class="sig-flag '+f[1]+'">信号强度 '+f[0]+'</span>'+
-    '<span class="sig-count">共 '+g.count+' 条可溯源公开信号</span></div>';
-  const rows=g.items.map(function(it){
-    const lv=fmap[it.level]||['低','sig-low'];
-    const tag=tmap[it.type]||esc(it.type||'信号');
-    return '<div class="sig-item '+lv[1]+'">'+
-      '<div class="si-top"><span class="si-tag">'+tag+'</span><span class="si-lv">'+lv[0]+'</span></div>'+
-      '<div class="si-txt">'+esc(it.text||'')+'</div>'+
-      (it.url?'<a class="si-src" target="_blank" rel="noopener" href="'+esc(it.url)+'">来源：'+esc(it.source||'')+' ↗</a>'
-            :'<span class="si-src">来源：'+esc(it.source||'')+'</span>')+
-    '</div>';
-  }).join('');
-  return '<div class="sig-box">'+head+rows+'</div>'+discussLinks(s);
+  const eCard=ext.length?('<div class="sig-group"><div class="sig-g-h">公开可溯源信号 <span>命中官方/媒体/股吧，点击链接核实</span></div>'+
+    ext.map(function(it){
+      const lv=fmap[it.level]||fmap.low;
+      const tag=tmap[it.type]||esc(it.type||'信号');
+      return '<div class="sig-item '+lv[1]+'">'+
+        '<div class="si-top"><span class="si-tag">'+tag+'</span><span class="si-lv">'+lv[0]+'</span></div>'+
+        '<div class="si-txt">'+esc(it.text||'')+'</div>'+
+        (it.url?'<a class="si-src" target="_blank" rel="noopener" href="'+esc(it.url)+'">来源：'+esc(it.source||'')+' ↗</a>'
+              :'<span class="si-src">来源：'+esc(it.source||'')+'</span>')+
+      '</div>';
+    }).join('')+'</div>'):'';
+  return '<div class="sig-box">'+head+sCard+eCard+
+    '<div class="sig-disclaimer">以上为基于公开资料的<b>风险特征提示，不构成对任何主体的“庄家/做盘”认定，亦不构成投资建议</b>；股权高度集中以香港证监会正式警示为准，请结合招股章程自行核实。</div>'+
+    '</div>'+discussLinks(s);
 }
 
 /* ================= 中签率预测 ================= */
@@ -3269,10 +4049,21 @@ const PRESET_M=[100,500,2300];
 let curM=PRESET_M.slice();
 let useClaw=true;
 
-/* 切换标的时，把该股实时孖展倍数带入中间情景档 */
+/* 切换标的时，把该股“最新可核实需求”带入中签率三档：
+   已公布配发结果 -> 最终公开发售超购；招股中且孖展足额 -> 实时孖展；
+   招股中孖展不足额(<1×) -> 按 1× 冷场处理；完全无数据 -> 中性 100× */
+function realDemandOf(s){
+  if(!s) return null;
+  const r=s.result||{};
+  if(r.hk_oversub!=null && r.hk_oversub>0) return {m:r.hk_oversub,kind:'最终公开超购'};
+  const mt=(s.margin&&s.margin.times!=null)?s.margin.times:null;
+  if(mt!=null && mt>=1) return {m:mt,kind:'实时孖展超购'};
+  return null;
+}
 function applyRealMargin(s){
-  const mt=(s&&s.margin&&s.margin.times!=null)?Math.round(s.margin.times):null;
-  if(mt&&mt>=2){
+  const d=realDemandOf(s);
+  if(d){
+    const mt=Math.max(1,Math.round(d.m));
     curM=[Math.max(1,Math.round(mt/4)),mt,Math.round(mt*2)];
   }else{
     curM=PRESET_M.slice();
@@ -3287,7 +4078,8 @@ function renderLottery(){
   const isB=!!o.mechanism_b;
   const claw = useClaw && !isB;
 
-  /* 顶部摘要卡（按第一档倍数=当前最乐观/中间情景） */
+  /* 顶部摘要卡：第②栏锚定该股最新可核实需求（最终超购优先） */
+  const demand=realDemandOf(s);
   const mFocus=curM[1]||curM[0];
   const Meff=effectiveMultiple(mFocus,hkRatio0,claw);
   const p1=firstHandRate(Meff,L);
@@ -3301,7 +4093,8 @@ function renderLottery(){
     '<div class="ls-card"><div class="k">甲尾中籤率（預測）</div><div class="v" style="color:'+(pA>=99?'var(--green)':pA>=30?'var(--gold)':'var(--pos)')+'">'+(pA==null?'—':pA.toFixed(1))+'<small> %</small></div><div class="s">'+(aHands?aHands.hands.toLocaleString()+' 手、約 '+fmtCap(aHands.hands*entry):'—')+'</div></div>';
 
   /* 控制条 */
-  const realM=(s.margin&&s.margin.times!=null&&s.margin.times>=2)?Math.round(s.margin.times):null;
+  const realM=demand?Math.max(1,Math.round(demand.m)):null;
+  const realKind=demand?demand.kind:'';
   let presetList=[50,100,500,1000,2300,4500];
   if(realM&&presetList.indexOf(realM)<0){presetList.push(realM);presetList.sort((a,b)=>a-b);}
   let presetBtns=presetList.map(m=>
@@ -3434,8 +4227,9 @@ function simCalc(){
   const lot=o.lot||100, cap=o.price_cap||r.final_price||0;
   const fee=lot*cap*ENTRY_FEE_RATE;
   const wRange=(o.price_floor&&cap)?(cap-o.price_floor)/o.price_floor:0;
-  const rowM=Math.max(1,(s.margin&&s.margin.times!=null)?Math.round(s.margin.times):(r.hk_oversub?Math.round(r.hk_oversub):100));
-  if(!SIM||SIM.code!==s.code){ SIM={code:s.code, M:rowM, N:(s.concurrent!=null?s.concurrent:1), G:25, m0:rowM, n0:(s.concurrent!=null?s.concurrent:1)}; }
+  const _dem=realDemandOf(s);
+  const rowM=Math.max(1,_dem?Math.round(_dem.m):100);
+  if(!SIM||SIM.code!==s.code){ SIM={code:s.code, M:rowM, N:(s.concurrent!=null?s.concurrent:1), G:25, m0:rowM, n0:(s.concurrent!=null?s.concurrent:1), demKind:_dem?_dem.kind:'中性默认'}; }
   const sc=Object.assign({},s.scores);
   // 滑块保持默认时沿用该股公告实测热度/资金分，确保「默认预演」与主评分完全一致
   if(SIM.M!==SIM.m0) sc.heat=heatOfSim(SIM.M);
@@ -3824,7 +4618,7 @@ async function tryRefresh(){
     const spByCode={};
     try{ ((window.__IPO_HIST__&&window.__IPO_HIST__.items)||[]).forEach(function(x){ if(x&&x.code&&x.sp) spByCode[String(x.code).padStart(5,'0')]=x.sp; }); }catch(e){}
     const nd=await IPORUNNER.build({
-      days:45, concurrency:4, pdfText:makePdfText(pdfjs), sponsorHistory:{}, sponsorByCode:spByCode,
+      days:45, concurrency:6, pdfText:makePdfText(pdfjs), sponsorHistory:{}, sponsorByCode:spByCode,
       onLog:(m)=>{ logs.push(m); const bd=document.getElementById("modalBody"); if(bd) bd.innerHTML=progressHtml(logs); }
     });
     let ngrey=null;
@@ -3914,14 +4708,24 @@ function yearOverviewHtml(){
   _yearHistRef=HIST; _yearHtml=_r; return _r;
 }
 
+// 联席保荐人一律以顿号/分号分隔；中文逗号仅为"（中金，獨家）"这类句内标点，不能当分隔符。
+// 先剥掉圆括号整段（含"，獨家""，聯席"等说明），再拆分，避免产生"獨家）"脏品牌。
+function splitSponsors(n){
+  return String(n==null?'':n).replace(/（[^）]*）/g,' ').replace(/\([^)]*\)/g,' ')
+    .split(/[、；;]/).map(s=>s.trim()).filter(Boolean);
+}
 function brandOf(n){
   if(!n) return '';
-  const first=String(n).split(/[、,，;；\/]/)[0].trim();
+  const first=splitSponsors(n)[0]||String(n).trim();
   for(let i=0;i<BRAND_ALIAS.length;i++){ if(first.toUpperCase().indexOf(BRAND_ALIAS[i][0].toUpperCase())>=0) return BRAND_ALIAS[i][1]; }
   for(let i=0;i<SPONSOR_BRANDS.length;i++){ if(first.indexOf(SPONSOR_BRANDS[i])>=0) return SPONSOR_BRANDS[i]; }
   const s=String(n);
   for(let i=0;i<SPONSOR_BRANDS.length;i++){ if(s.indexOf(SPONSOR_BRANDS[i])>=0) return SPONSOR_BRANDS[i]; }
-  return first.replace(/(金融控股|融資|證券|國際|控股|有限公司|（香港）|\(香港\))/g,'').slice(0,6);
+  return first.replace(/(金融控股|金融集團|融資|證券|國際|控股|集團|資本|有限公司|（香港）|\(香港\)|香港)/g,'').replace(/[（(].*?[)）]/g,'').trim().slice(0,8);
+}
+// 返回一只新股的全部联席保荐人品牌（去重、保序）
+function brandsOf(sp){
+  return splitSponsors(sp).map(brandOf).filter((v,i,a)=>v&&a.indexOf(v)===i);
 }
 function hItems(){ return ((HIST&&HIST.items)||[]).filter(x=>x.fc!=null&&!isNaN(x.fc)); }
 function hStat(rows){
@@ -3953,15 +4757,23 @@ function hTable(rows,labelHead){
       '<td class="num">'+(b!=null?b.toFixed(0)+'%':'—')+'</td></tr>';}).join('')+
     '</tbody></table>';
 }
-function hMine(sp){
-  const br=brandOf(sp); if(!br) return '';
-  const mine=hItems().filter(x=>brandOf(x.sp)===br);
+function hMineOne(br){
+  const mine=hItems().filter(x=>brandsOf(x.sp).indexOf(br)>=0);
   if(!mine.length) return '';
   const st=hStat(mine);
+  const thin=st.n<3?'<span class="h-mine-thin">样本仅 '+st.n+' 只，胜率参考性弱</span>':'';
   return '<div class="h-mine"><div class="h-mine-h">同一保荐人 · '+esc(br)+' 的历史项目（'+st.n+' 只）</div>'+
-    '<div class="h-mine-s">首日胜率 <b>'+st.win.toFixed(0)+'%</b>　平均首日 <b style="color:'+pTone(st.avg)+'">'+pct(st.avg)+'</b>　破发率 '+st.br.toFixed(0)+'%</div>'+
+    '<div class="h-mine-s">首日胜率 <b>'+st.win.toFixed(0)+'%</b>　平均首日 <b style="color:'+pTone(st.avg)+'">'+pct(st.avg)+'</b>　破发率 '+st.br.toFixed(0)+'%'+thin+'</div>'+
     '<div class="h-mine-list">'+mine.slice(0,10).map(x=>'<span class="h-chip">'+esc(x.name||x.code)+
       '<em style="color:'+pTone(x.fc)+'">'+pct(x.fc)+'</em></span>').join('')+'</div></div>';
+}
+// 联席保荐人逐家展示（如中信建投＋平安各一张），按样本数从多到少
+function hMine(sp){
+  const brands=brandsOf(sp); if(!brands.length) return '';
+  const items=hItems();
+  const ranked=brands.map(b=>({b:b,n:items.filter(x=>brandsOf(x.sp).indexOf(b)>=0).length}))
+                     .sort((a,c)=>c.n-a.n).map(x=>x.b);
+  return ranked.map(hMineOne).join('');
 }
 const _ENTRY_BK=[[15000,'≥1.5 万'],[8000,'0.8–1.5 万'],[3000,'0.3–0.8 万'],[0,'<0.3 万']];
 const _SUB_BK=[[1000,'≥1000×'],[200,'200–1000×'],[50,'50–200×'],[0,'<50×']];
@@ -4050,7 +4862,7 @@ function tierBrandStats(){
     const t0=x.tier||'';
     if(out[t0]){ out[t0].proj++; if(x.fc!=null&&!isNaN(x.fc)) out[t0].fc.push(x.fc); }
     const seen={};
-    sp.split('、').map(s=>s.trim()).filter(Boolean).forEach(nm=>{
+    splitSponsors(sp).forEach(nm=>{
       const t=tierOf(nm); if(!t) return;
       const b=brandOf(nm)||nm;
       if(seen[t+'|'+b]) return; seen[t+'|'+b]=1;
@@ -4116,9 +4928,9 @@ function renderHistory(){
   const panel= hf ? ('<div class="hd-panel"><div class="hd-panel-h">'+esc(hf.short)+'</div>'+hf.body+'</div>')
                   : '<div class="hd-panel"><div class="h-empty">该维度暂无历史样本</div></div>';
 
-  // 保荐人战绩榜
+  // 保荐人战绩榜：联席保荐人逐家计入（同一项目内同品牌只计一次）
   const map={};
-  items.forEach(x=>{ if(!x.sp) return; const b=brandOf(x.sp); (map[b]=map[b]||[]).push(x); });
+  items.forEach(x=>{ if(!x.sp) return; brandsOf(x.sp).forEach(b=>{ (map[b]=map[b]||[]).push(x); }); });
   const board=Object.keys(map).map(k=>({label:k, st:hStat(map[k])})).filter(r=>r.st.n>=2)
     .sort((a,b)=>b.st.n-a.st.n||b.st.win-a.st.win).slice(0,14);
   const boardHtml=board.length?('<table class="ht"><thead><tr><th>保荐人</th><th>样本</th><th>首日胜率</th><th>平均首日</th><th>破发率</th></tr></thead><tbody>'+
@@ -4130,7 +4942,7 @@ function renderHistory(){
   const latest=items.slice(0,18);
   const latestHtml='<table class="ht"><thead><tr><th>新股</th><th>上市日</th><th>保荐人</th><th>超购</th><th>首日</th></tr></thead><tbody>'+
     latest.map(x=>'<tr><td>'+esc(x.name||x.code)+' <em class="hbar-n">'+esc(x.code)+'</em></td><td class="num">'+esc((x.listing||'—').slice(5))+'</td>'+
-      '<td>'+esc((x.sp||'—').split(/[、,， ]/)[0])+'</td><td class="num">'+(x.sub!=null?x.sub.toFixed(0)+'×':'—')+'</td>'+
+      '<td>'+esc((x.sp||'—').split(/[、；;]/)[0])+'</td><td class="num">'+(x.sub!=null?x.sub.toFixed(0)+'×':'—')+'</td>'+
       '<td class="num" style="color:'+pTone(x.fc)+'">'+(x.fc!=null?pct(x.fc):'—')+'</td></tr>').join('')+'</tbody></table>';
 
   const tn=(HIST&&HIST.items)?HIST.items.length:0;
@@ -4194,6 +5006,7 @@ function rerenderAll(){
 function init(){
   const op=STOCKS.filter(isOpen);
   cur = STOCKS.find(s=>s.status==='招股中') || op.sort((a,b)=>b.total-a.total)[0] || STOCKS[0] || null;
+  applyRealMargin(cur);
   renderHero(); renderCalendar(); renderGrey(); renderStockTabs(); renderTabs(); renderTable();
   renderDetail(); renderLottery(); renderSim(); renderHistory(); renderMethod(); renderPlaybook(); renderFoot();
   applyOnlineUI();
@@ -4212,8 +5025,7 @@ function init(){
   document.getElementById('modalX').addEventListener('click',closeModal);
   document.getElementById('modalMask').addEventListener('click',e=>{if(e.target.id==='modalMask')closeModal();});
 }
-init();
-'''
+init();'''
 
 _CORE = r'''/* ============================================================================
  * 港股打新 · 浏览器端引擎（HK IPO Web Engine）
@@ -4758,8 +5570,7 @@ _CORE = r'''/* =================================================================
       return null;
     }
   };
-});
-'''
+});'''
 
 _RUNNER = r'''/*
  * 港股打新 · 浏览器端编排（ipo_runner.js）
@@ -4986,7 +5797,7 @@ _RUNNER = r'''/*
     var body = {}; body[type] = param;
     var p = { uid: '', keyword: keyword, type: [type], client: 'web', clientType: 'web', clientVersion: 'curr', param: body };
     var url = EM_SEARCH + encodeURIComponent(JSON.stringify(p));
-    var txt = await (await fetch(url)).text();
+    var txt = await (await fetch(url, { headers: { 'Referer': 'https://so.eastmoney.com/', 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/124.0' } })).text();
     var j; try { j = JSON.parse(txt); } catch (e) { return []; }
     return ((j.result || {})[type]) || [];
   }
@@ -4995,7 +5806,7 @@ _RUNNER = r'''/*
     var byCode = {};
     await Promise.all(recs.map(async function (rec) {
       var code = String(rec.code || '').trim();
-      var kw = (rec.name || '').replace(/[-－](B|P|W|S)$/, '').trim();
+      var kw = (rec.name || '').replace(/[-－]\s*[ＢBPWSｂｐｗｓ]\s*$/, '').trim();
       if (!kw) return;
       var res = await Promise.all([
         emSearch(kw, 'gubaArticle', 10).catch(function () { return []; }),
@@ -5031,10 +5842,262 @@ _RUNNER = r'''/*
     return byCode;
   }
 
+  /* ============== 公开讨论 Top5（多渠道：股吧 + 财经号 + 华富稿，真实可点） ============== */
+  // 繁体名 -> 公开媒体常用简体/别名词（东财等简体渠道按简体名收录，繁体会漏检）
+  var DISC_ALIAS = {
+    '03671':['优艾智合','优艾智合机器人'], '03917':['昆仑新材','昆仑新能源材料'],
+    '06155':['曦华科技'], '09875':['瑶芯微'], '03257':['精实测控'], '06678':['芯天下'],
+    '06800':['晶存科技','存储黑马'], '09941':['先通医药','先通医药-B','核药第一股'], '00977':['酷芯'], '02437':['坦博尔','坦博尔控股'],
+    '07682':['保济元和','保济元和TCM','保济丸','保济元'], '03275':['微亿智造'], '02681':['宏芯宇'],
+    '03364':['袁记食品','袁记云饺','饺子第一股'], '02206':['新荷花'], '09917':['登临科技','登临科技-P'],
+    '03707':['贝斯特材','贝斯特'], '06935':['国星宇航'], '07672':['芯德半导体','芯德'], '02065':['一微科技']
+  };
+  // 股吧散户帖相关语境（股吧讨论多用暗语、标题常不含公司名，故语境放宽）
+  var DISC_GB_RE = /招股|申购|打新|孖展|超购|超額|中签|暗盘|暗盤|首日|破发|基石|绿鞋|綠鞋|回拨|配发|定价|认购|发行价|招股价|套牢|惡莊|恶庄|筹码|籌碼|仙股|跳水|换手|核药/;
+  // 目标：给每只股票聚合最多 5 条真实、近期、相关的公开讨论，按相关度+时效打分排序；
+  // 抓不到就返回空数组，由前端如实降级为“检索入口”，绝不编造帖子。
+  function _discScore(title, intro, keys, code, ts) {
+    var t = (title||'') + ' ' + (intro||'');
+    var sc = 0;
+    if (keys.some(function(k){return t.indexOf(k)>=0;})) sc += 8;  // 命中公司任一名称
+    if (t.indexOf(code) >= 0) sc += 8;                             // 命中股票代码
+    if (/招股|申购|打新|孖展|超购|超额认购|超额|中签|暗盘|暗盤|首日|基石|绿鞋|綠鞋|保荐|保薦|回拨|定价|破发|上市|聆讯|递表|挂牌/.test(t)) sc += 4;
+    if (/超购|超購|孖展|倍/.test(t)) sc += 1;
+    var days = ts ? (Date.now() - ts) / 864e5 : 999;
+    if (days <= 3) sc += 5; else if (days <= 7) sc += 3; else if (days <= 15) sc += 1.5; else if (days <= 30) sc += 0.5;
+    return sc;
+  }
+  async function fetchDiscussions(recs, ctx, onLog) {
+    var byCode = {};
+    await Promise.all(recs.map(async function (rec) {
+      var code = String(rec.code || '').padStart(5, '0');
+      var rawName = (rec.name || '').replace(/[-－]\s*[ＢBPWSｂｐｗｓ]\s*$/, '').trim();
+      if (!rawName) return;
+      var keys = [rawName].concat(DISC_ALIAS[code] || []);
+      var seenK = {}, uniqKeys = [];
+      keys.forEach(function(k){ if(k && !seenK[k]){seenK[k]=1;uniqKeys.push(k);} });
+      keys = uniqKeys;
+      var pool = [];
+      var seenUrl = {};
+      function push(it) {
+        var key = (it.url || '') + '|' + (it.title || '');
+        if (!it.title || seenUrl[key]) return;
+        seenUrl[key] = 1; pool.push(it);
+      }
+      // 1) 东方财富股吧散户帖 + 财经号（已验证可用）。多关键词依次回退：
+      //    先用主名/简体别名，命中不足再用短核心词，合并去重，凑满即停，控制请求数。
+      var queryList = [];
+      if (DISC_ALIAS[code] && DISC_ALIAS[code][0]) queryList.push(DISC_ALIAS[code][0]);
+      queryList.push(rawName);
+      if (code) queryList.push(code);
+      (DISC_ALIAS[code] || []).slice(1).forEach(function(k){ if(queryList.indexOf(k)<0) queryList.push(k); });
+      var qSeen = {}, queries = [];
+      queryList.forEach(function(q){ if(q && !qSeen[q]){qSeen[q]=1;queries.push(q);} });
+      function ingestEm(g, art) {
+        (g || []).forEach(function (a) {
+          var title = _cleanEm(a.title || '');
+          var intro = _cleanEm(a.introduction || a.summary || a.content || '').slice(0, 140);
+          var ts = Date.parse((a.date || '').replace(/-/g, '/'));
+          var days = isNaN(ts) ? 999 : (Date.now() - ts) / 864e5;
+          if (days > 60) return;
+          var aliasHit = keys.some(function(k){return title.indexOf(k) >= 0;}) || title.indexOf(code) >= 0;
+          if (!aliasHit || !DISC_GB_RE.test(title + ' ' + intro)) return;
+          var bar = _cleanEm(a.gubaName || '');
+          var selfName = keys.some(function(k){return bar.indexOf(k.replace(/[-－].*$/, '')) >= 0;});
+          push({ ch: '股吧', source: selfName ? ('东方财富股吧·' + bar) : '东方财富股吧·跨吧相关讨论', title: title.slice(0, 60), intro: intro,
+                 date: (a.date || '').slice(0, 10), ts: isNaN(ts)?0:ts,
+                 url: a.id ? ('https://guba.eastmoney.com/news,hk' + code + ',' + a.id + '.html')
+                           : ('https://guba.eastmoney.com/list,hk' + code + '.html'),
+                 sc: _discScore(title, intro, keys, code, isNaN(ts)?null:ts) });
+        });
+        (art || []).forEach(function (a) {
+          var title = _cleanEm(a.title || '');
+          var intro = _cleanEm(a.content || a.introduction || '').slice(0, 140);
+          var ts = Date.parse((a.date || '').replace(/-/g, '/'));
+          var days = isNaN(ts) ? 999 : (Date.now() - ts) / 864e5;
+          if (days > 60) return;
+          push({ ch: '财经号', source: '财经号' + (a.nickname ? '·' + _cleanEm(a.nickname) : ''), title: title.slice(0, 60),
+                 intro: intro, date: (a.date || '').slice(0, 10), ts: isNaN(ts)?0:ts,
+                 url: a.url || '', sc: _discScore(title, intro, keys, code, isNaN(ts)?null:ts) });
+        });
+      }
+      // 多关键词回退：合并多源，凑满 5 条相关结果即提前停，避免无谓请求
+      var IPO_RE = /招股|申购|打新|孖展|超购|超額|中签|暗盘|暗盤|首日|基石|绿鞋|綠鞋|保荐|保薦|回拨|破发|上市|聆讯|递表|挂牌|IPO|配发|定价/;
+      function relevantCount() {
+        return pool.filter(function (x) {
+          var title = x.title || '';
+          var headHit = keys.some(function(k){return title.indexOf(k)>=0;}) || title.indexOf(code) >= 0;
+          return headHit && IPO_RE.test(title + ' ' + (x.intro||''));
+        }).length;
+      }
+      try {
+        for (var qi = 0; qi < queries.length && relevantCount() < 5; qi++) {
+          var gq = await emSearch(queries[qi], 'gubaArticle', 12).catch(function(){return [];});
+          await sleep(220);
+          var aq = await emSearch(queries[qi], 'article', 12).catch(function(){return [];});
+          ingestEm(gq, aq);
+        }
+      } catch (e) { /* 东财失败不致命 */ }
+      // 2) 华富财经《新股情報》暗盘/首日稿（已在 ctx.hypeByCode）
+      try {
+        ((ctx && ctx.hypeByCode && ctx.hypeByCode[code]) || []).forEach(function (h) {
+          var ts = h.date ? Date.parse(h.date.replace(/-/g,'/')) : 0;
+          push({ ch: '华富', source: '华富财经《新股情報》', title: h.title, intro: '',
+                 date: h.date || '', ts: ts||0, url: h.url || '',
+                 sc: _discScore(h.title, '', keys, code, ts||null) + 2 });
+        });
+      } catch (e) {}
+      // 3) 东财做盘舆情命中（ctx.buzzByCode，带庄家/爆炒关键词的讨论）
+      try {
+        ((ctx && ctx.buzzByCode && ctx.buzzByCode[code]) || []).forEach(function (b) {
+          var ts = b.date ? Date.parse(b.date.replace(/-/g,'/')) : 0;
+          push({ ch: '热议', source: b.source || '股吧热议', title: b.title, intro: (b.kws||[]).join('、'),
+                 date: b.date || '', ts: ts||0, url: b.url || '',
+                 sc: _discScore(b.title, (b.kws||[]).join(' '), keys, code, ts||null) + 1 });
+        });
+      } catch (e) {}
+      // 相关性：标题必须命中公司任一名称/代码（防止“三江转债”这类同名噪声混入），
+      // 摘要再作打新主题校验；打新主题已在打分中加权，相关财经稿自然靠前。
+      // 分渠道过滤：股吧已在 ingestEm 用「别名命中 + 讨论语境」筛过；财经号要求名称命中 + IPO 主题
+      pool = pool.filter(function (x) {
+        var title = x.title || '';
+        if (x.ch === '股吧' || x.ch === '热议' || x.ch === '华富') return true;
+        var headHit = keys.some(function(k){return title.indexOf(k)>=0;}) || (title.indexOf(code) >= 0);
+        if (!headHit) return false;
+        var body = title + ' ' + (x.intro||'');
+        var ipo = /招股|申购|打新|孖展|超购|超額|中签|暗盘|暗盤|首日|基石|绿鞋|綠鞋|保荐|保薦|回拨|破发|上市|聆讯|递表|挂牌|IPO|配发|定价/.test(body);
+        return ipo || x.sc >= 12;
+      });
+      // 排序：保证股吧真实声音与财经号深度分析都有——先各取再合并凑满 5
+      pool.sort(function (a, b) { return b.sc - a.sc || b.ts - a.ts; });
+      var gbItems = pool.filter(function(x){return x.ch === '股吧';});
+      var otherItems = pool.filter(function(x){return x.ch !== '股吧';});
+      var merged = [], picked = {};
+      function take(arr, n) { var c = 0; for (var i = 0; i < arr.length && c < n; i++) { if (!picked[arr[i].title]) { picked[arr[i].title] = 1; merged.push(arr[i]); c++; } } }
+      take(gbItems, 2);
+      for (var i2 = 0; i2 < otherItems.length && merged.length < 5; i2++) { if (!picked[otherItems[i2].title]) { picked[otherItems[i2].title] = 1; merged.push(otherItems[i2]); } }
+      if (merged.length < 5) take(gbItems.slice(2), 5 - merged.length);
+      var top = merged.slice(0, 5);
+      if (top.length) byCode[code] = top;
+    }));
+    if (onLog) onLog('公开讨论 Top5 抓取完成，覆盖 ' + Object.keys(byCode).length + ' 只');
+    return byCode;
+  }
+
+  /* ============== 打新套路 / 做盘逻辑规则库（数据驱动，逐条可核实） ============== */
+  // 依据公开报道与监管案例归纳（升能集团单日暴跌98%、ZD Group 全包盘、香港证监会股权高度集中警示、
+  // 机制B锁筹、大V“国配/兜底”杀猪盘等）。仅在该股自身招股书/配发数据命中时提示，并解释“为什么适用它”。
+  // 返回 [{tag, level, title, why, guard}]，level: warn(风险) / note(中性) / good(相对安全)
+  function playbookTips(rec) {
+    var o = rec.offer || {}, r = rec.result || {}, tips = [];
+    var funds = rec.funds_hkd || 0;
+    var hkRatio = (o.hk_ratio != null ? o.hk_ratio : 10);
+    var over = (r.hk_oversub != null) ? r.hk_oversub : ((rec.margin && rec.margin.times != null) ? rec.margin.times : null);
+    var csPct = (o.cs_ratio_pct != null) ? o.cs_ratio_pct : (o.cornerstone ? (o.cs_ratio_pct||0) : 0);
+    var lot = o.lot || 0, fee = o.entry_fee || 0;
+    var overLabel = r.hk_oversub != null ? '最终公开发售超购' : '招股期孖展超购';
+
+    // 1 机制B + 低公配：筹码集中、散户无回拨制衡（全包盘套路的制度土壤）
+    if (o.mechanism_b && hkRatio <= 10) {
+      tips.push({tag:'机制B锁筹', level:'warn',
+        title:'机制B公开发售仅 ' + hkRatio + '% 且不设强制回拨，国际配售方掌握约 ' + (100-hkRatio) + '% 筹码',
+        why:'公开报道的“全包盘”收割，正是利用机制B下限10%、不回拨的规则，由少数账户把持绝大多数筹码，散户难以用申购量制衡；上市后若货源归边，少量资金即可拉抬或砸盘。',
+        guard:'看配发结果里的“认购人数/甲组乙组分布”与上市后首周成交额；成交额极小而涨幅巨大的，警惕拉高出货，不追高。'});
+    }
+    // 2 微型盘
+    if (funds && funds < 3e8) {
+      tips.push({tag:'微型盘', level:'warn',
+        title:'本次募资上限约 ' + (funds/1e8).toFixed(2) + ' 亿港元，属微型新股',
+        why:'香港证监会年内点名“股权高度集中”的17家公司，普遍是数亿市值、日成交极小的小盘，小资金就能撬动暴涨暴跌（如新吉奥房车被点名后四个交易日跌近40%）。',
+        guard:'盘子越小越要控仓；只现金一手、不上孖展杠杆，暗盘/首日冲高即兑现，不留过夜。'});
+    }
+    // 3 无绿鞋 + 无基石：无护盘缓冲
+    if (!o.greenshoe && !(o.cornerstone || csPct > 0)) {
+      tips.push({tag:'无护栏', level:'warn',
+        title:'无绿鞋（超额配股权）且无基石投资者',
+        why:'破发时没有承销商稳价托盘，也没有基石锁仓减少流通盘；情绪一旦逆转缺少承接，首日常见高开低走。无锚状态下，最终超购倍数几乎是唯一的方向先行指标。',
+        guard:'重点盯最终超购：显著不足额(<1×)或过热(>500×)都需谨慎；不重仓、不做孖展。'});
+    }
+    // 4 极端超购：情绪过热 / 拥挤
+    if (over != null && over >= 300) {
+      tips.push({tag:'情绪过热', level:'warn',
+        title:overLabel + '约 ' + Math.round(over) + '×，认购极度拥挤',
+        why:'万倍级超购是2026年狂热期标志，一手中签率被压到极低，中签者倾向暗盘抢跑，易现“暗盘爆炒、首日回落”。热度越高，押对的赔率反而下降。',
+        guard:'用一手现金参与“彩票”，暗盘涨幅>30%兑现一半、>50%兑现大半，不把情绪当基本面。'});
+    } else if (over != null && over < 1) {
+      tips.push({tag:'认购不足', level:'warn',
+        title:overLabel + '不足 1×（约 ' + Number(over).toFixed(2) + '×），认购未足额',
+        why:'散户与机构需求清淡时，定价与上市初期表现更依赖国际配售与稳价人；若再叠加无绿鞋，破发概率上升。',
+        guard:'不足额票原则上回避，除非基石/稳价人/保荐人组合特别强且估值明显便宜。'});
+    } else if (over != null && over >= 15 && over < 100) {
+      tips.push({tag:'回拨尴尬区', level:'note',
+        title:overLabel + '约 ' + Math.round(over) + '×，落在约 15–100× 的“回拨尴尬区”',
+        why:'机制A下这一区间通常触发回拨、公开发售占比上升，货多了但情绪又没到狂热，首日反而容易“高不成低不就”；是打新经验里胜率不稳定的区间。',
+        guard:'结合基石成色与保荐人层级判断，不宜只因“有几十倍超购”就重仓。'});
+    }
+    // 5 老股套现
+    if (o.has_oldshares) {
+      tips.push({tag:'老股套现', level:'warn',
+        title:'发售含销售股份（老股东卖旧股套现）',
+        why:'并非全部募资进公司，老股东借上市离场意味着其对短期估值的判断偏谨慎；若叠加低公配，流通盘结构更需警惕。',
+        guard:'看清楚旧股股东身份与锁定期；财务投资人/PE 集中退出的，别在暗盘追高。'});
+    }
+    // 6 大V“内部国配/兜底/分成”杀猪盘（恒常风险提示，不针对个股下定论）
+    tips.push({tag:'防杀猪盘', level:'warn',
+      title:'警惕“能拿内部国配份额 / 保本兜底 / 翻倍分成”的大V收费荐新',
+      why:'公开案例（ZD Group、B类医药股等）显示，套路是：用“内部份额+兜底协议+赚了分成”诱导入金，暗盘破发后安抚“有护盘资金”，掩护庄家先出货；微信群/QQ群为封闭生态，无法核实。',
+      guard:'正规公开发售人人可在券商App申购，不存在“付费才能拿到的散户份额”；凡承诺兜底、拉群带单、收益分成的，一律视为高风险，不转账、不签代持。'});
+    // 7 入通拉高出货（针对临近门槛/小市值）
+    if (funds && funds < 1.2e9) {
+      tips.push({tag:'入通套路', level:'note',
+        title:'警惕“冲刺入港股通后高位派发”的次新股剧本',
+        why:'做盘团队常先拉升股价做高市值冲刺纳入港股通，再借南向资金接盘时出货；妖股往往在入通前后见顶，点名后迅速“打回原形”。',
+        guard:'对“为入通而急涨”的次新股不追高；入通是流动性事件、不是基本面背书。'});
+    }
+    // 8 相对安全垫（正向提示，避免只吓唬人）
+    var good = [];
+    if (o.greenshoe) good.push('有绿鞋稳价');
+    if (csPct >= 25) good.push('基石占比约' + Math.round(csPct) + '%');
+    if ((o.cornerstone_names||[]).length) good.push('已引入基石(' + o.cornerstone_names.length + '家)');
+    if (fee && fee <= 5000) good.push('入场费约' + fee.toLocaleString() + '港元、现金一手门槛低');
+    if (good.length) {
+      tips.push({tag:'相对安全垫', level:'good',
+        title:'这只票相对有缓冲的地方：' + good.slice(0,3).join('、'),
+        why:'绿鞋提供破发时的稳价买入，基石锁定部分流通盘并背书，低入场费让你能用亏得起的钱参与——但这些只降低短期波动，不保证不破发。',
+        guard:'安全垫决定“能不能小仓位试”，最终仍以定价、超购与基本面为准，首日兑现为主。'});
+    }
+    return tips;
+  }
+
   // 汇总一只标的的做盘信号（官方警示 + 暗盘/爆炒 + 传闻提及 + 保荐人历史警示）
+  function structuralRiskSignals(rec) {
+    var o = rec.offer || {}, r = rec.result || {}, out = [];
+    var funds = rec.funds_hkd;
+    var hkRatio = (o.hk_ratio != null ? o.hk_ratio : 10);
+    var over = (r.hk_oversub != null) ? r.hk_oversub : ((rec.margin && rec.margin.times != null) ? rec.margin.times : null);
+    var sps = String(o.sponsor || '').replace(/[（(](?:獨家|独家|聯席|联席)[)）]\s*$/, '').split(/[、，,；;]|聯席|联席/).map(function(x){return x.replace(/[（(]\s*$/, '').replace(/^\s*[)）]/, '').trim();}).filter(function(x){return x && !/^[（()）]+$/.test(x);});
+    var small = sps.filter(function(x){ return (E.sponsorTier ? E.sponsorTier(x) : '') === '中小'; });
+    if (funds != null) {
+      if (funds < 2e8) out.push({level:'mid', kind:'小盘易控盘', text:'全球发售募资上限仅 '+(funds/1e8).toFixed(2)+' 亿港元，属于微型新股，少量资金即可显著影响股价。', src:'招股书·发售股数与发售价'});
+      else if (funds < 5e8) out.push({level:'low', kind:'盘子偏小', text:'全球发售募资上限 '+(funds/1e8).toFixed(2)+' 亿港元，盘子偏小，流动性与波动需留意。', src:'招股书·发售股数与发售价'});
+    }
+    if (hkRatio != null && hkRatio <= 5) out.push({level:'mid', kind:'散户货少', text:'香港公开发售初始占比仅 '+hkRatio+'%，散户可获筹码少、筹码更集中，上市初期易被少量资金拉动。', src:'招股书·发售结构'+(o.mechanism_b?'（机制B不回拨）':'')});
+    if (o.has_oldshares) out.push({level:'mid', kind:'老股套现', text:'发售含销售股份（老股东套现），并非全部为公司募资，早期股东有离场动机。', src:'招股书·发售股份类别'});
+    if (over != null) {
+      if (over >= 1000) out.push({level:'low', kind:'情绪过热', text:(r.hk_oversub!=null?'最终公开发售超购':'招股期孖展超购')+'约 '+Math.round(over)+'×，认购极度拥挤，一手中签率被压低、暗盘易现爆炒后回落。', src:r.hk_oversub!=null?'配发结果':'华富财经孖展'});
+      else if (over < 1) out.push({level:'low', kind:'认购不足额', text:(r.hk_oversub!=null?'最终公开发售超购':'招股期孖展超购')+'不足 1×（约 '+Number(over).toFixed(2)+'×），需求清淡。', src:r.hk_oversub!=null?'配发结果':'华富财经孖展'});
+    }
+    if (sps.length && small.length === sps.length && !o.greenshoe) out.push({level:'low', kind:'无护盘缓冲', text:'保荐人不在头部名单，且未设超额配股权（绿鞋），破发时缺少承销商稳价缓冲。', src:'招股书·参与各方+超额配股权'});
+    return out;
+  }
+
   function buildSignals(rec, ctx) {
     var code = rec.code;
     var sigs = [];
+    // 0 结构性风险特征（来自该股公告/配发数据，逐条可核实；type=structure 供前端分组）
+    structuralRiskSignals(rec).forEach(function (z) {
+      sigs.push({ level: z.level, type: 'structure', kind: z.kind, text: z.text, url: '', source: z.src });
+    });
     // 1 官方：该股自身若在近窗口被点名（次新股情形）
     var ownConc = (ctx.concByCode[code] || []);
     ownConc.forEach(function (c) {
@@ -5085,6 +6148,143 @@ _RUNNER = r'''/*
 
   /* ------------------------------------------------------------- 主流程 */
   // deps.pdfText(url) => Promise<string>，由浏览器（pdf.js）或 Node 注入
+
+  // ---- 华富财经《新股情報》「今起招股」稿：招股详情通用补全（与 Python 引擎同源）----
+  var HF_RES = [
+    ['offer_shares', /(?:發售股數|发售股数)[：:]\s*([\d,]+(?:\.\d+)?)\s*[萬万]股/],
+    ['hk_shares',    /([\d]+(?:\.\d+)?)\s*[萬万]股\s*\(\s*([\d]+(?:\.\d+)?)\s*%\s*\)\s*(?:為|为)香港發售/],
+    ['intl_shares',  /([\d]+(?:\.\d+)?)\s*[萬万]股\s*\(\s*([\d]+(?:\.\d+)?)\s*%\s*\)\s*(?:為|为)國際發售/],
+    ['price_all',    /(?:發售價|发售价)[：:]\s*([\d]+(?:\.\d+)?)\s*元\s*(?:至\s*([\d]+(?:\.\d+)?)\s*元)?/],
+    ['lot',          /每手(?:股數|股数)[：:]\s*([\d,]+)\s*股/],
+    ['entry',        /入場費[：:]\s*([\d,]+(?:\.\d+)?)\s*元/],
+    ['offer_range',  /公開發售日期[：:]\s*(\d{4})年(\d{1,2})月(\d{1,2})日\s*至\s*(\d{4})年(\d{1,2})月(\d{1,2})日/],
+    ['pricing_raw',  /定價日期[：:]\s*(\d{4})年(\d{1,2})月(\d{1,2})日/],
+    ['listing_raw',  /上市日期[：:]\s*(\d{4})年(\d{1,2})月(\d{1,2})日/],
+    ['sponsor',      /保薦人[：:]\s*([^；;。]+?)\s*(?:；\s*安排行|。|$)/],
+    ['gs',           /另有\s*([\d]+(?:\.\d+)?)\s*%\s*超額配股權/],
+    ['funds_raw',    /集資規模[：:]\s*([\d]+(?:\.\d+)?)\s*億\s*元?\s*(?:至\s*([\d]+(?:\.\d+)?)\s*億\s*元)?/],
+    ['cs_intro',     /基石投資者[：:]\s*[^，。]*?引入\s*(.+?)\s*為基石投資者/],
+    ['cs_amt',       /基石投資者[：:][^。]*?投資金額(?:共約|約|共)?\s*([\d,]+(?:\.\d+)?)\s*(億元|万元|萬元)/]
+  ];
+
+  function _hfPdate(y, m, d) {
+    return ('0000' + y).slice(-4) + '-' + ('0' + m).slice(-2) + '-' + ('0' + d).slice(-2);
+  }
+
+  function _hfParseOffer(text) {
+    var d = {};
+    HF_RES.forEach(function (pair) {
+      var m = pair[1].exec(text);
+      if (!m) return;
+      var g = m;
+      try {
+        switch (pair[0]) {
+          case 'offer_shares': d.offer_shares = Math.round(parseFloat(g[1].replace(/,/g, '')) * 10000); break;
+          case 'hk_shares': d.hk_shares = Math.round(parseFloat(g[1]) * 10000); d.hk_pct = parseFloat(g[2]); break;
+          case 'intl_shares': d.intl_shares = Math.round(parseFloat(g[1]) * 10000); break;
+          case 'price_all': var lo = parseFloat(g[1]); var hi = g[2] ? parseFloat(g[2]) : lo; d.price_floor = lo; d.price_cap = hi; break;
+          case 'lot': d.lot = parseInt(g[1].replace(/,/g, ''), 10); break;
+          case 'entry': d.entry_fee = parseFloat(g[1].replace(/,/g, '')); break;
+          case 'offer_range': d.start_date = _hfPdate(g[1], g[2], g[3]); d.close_date = _hfPdate(g[4], g[5], g[6]); break;
+          case 'pricing_raw': d.pricing_date = _hfPdate(g[1], g[2], g[3]); break;
+          case 'listing_raw': d.listing_date = _hfPdate(g[1], g[2], g[3]); break;
+          case 'sponsor': d.sponsor = g[1].replace(/\s+/g, ''); break;
+          case 'gs': d.greenshoe = true; break;
+          case 'funds_raw': var fl = parseFloat(g[1]); var fh = g[2] ? parseFloat(g[2]) : fl; d.funds_mid_yi = (fl + fh) / 2; break;
+          case 'cs_intro': d.cs_names = g[1].replace(/\s+/g, '').split(/[、及]/).filter(function (x) { return x; }); break;
+          case 'cs_amt': var u = g[2] || '億元'; var v = parseFloat(g[1].replace(/,/g, '')); d.cs_amt_yi = (u === '億元') ? v : v / 10000; break;
+        }
+      } catch (e) {}
+    });
+    return d;
+  }
+
+  function applyHfFacts(rec, f) {
+    if (!rec.offer) rec.offer = {};
+    var o = rec.offer;
+    if (f.sponsor) { o.sponsor = f.sponsor; rec.sponsor_src = 'hf'; }
+    if (f.price_floor != null) o.price_floor = f.price_floor;
+    if (f.price_cap != null) o.price_cap = f.price_cap;
+    if (f.lot) o.lot = f.lot;
+    if (f.offer_shares) o.offer_shares = f.offer_shares;
+    if (f.hk_shares) o.hk_shares = f.hk_shares;
+    if (f.intl_shares) o.intl_shares = f.intl_shares;
+    if (f.hk_pct != null) o.hk_ratio = f.hk_pct;
+    if (f.start_date) o.start_date = f.start_date;
+    if (f.close_date) o.close_date = f.close_date;
+    if (f.pricing_date) o.pricing_date = f.pricing_date;
+    if (f.listing_date) o.listing_date = f.listing_date;
+    if (f.greenshoe) o.greenshoe = true;
+    if (f.entry_fee) o.entry_fee = f.entry_fee;
+    if (f.cs_names && f.cs_names.length) {
+      o.cornerstone = true; o.cornerstone_names = f.cs_names.slice();
+      if (!o.star_cornerstones) o.star_cornerstones = [];
+      if (f.cs_amt_yi && f.funds_mid_yi) o.cs_ratio_pct = Math.round(f.cs_amt_yi / f.funds_mid_yi * 1000) / 10;
+    }
+  }
+
+  var HF_KWS = ['今起招股', '新股情報', '招股'];
+  var HF_CACHE_KEY = 'hkIpoHfSnapshot';
+
+  function _hfMergeInto(out, items) {
+    var added = 0;
+    (items || []).forEach(function (a) {
+      var title = a.title || '';
+      if (title.indexOf('招股') < 0) return;
+      var txt = E._hfText(a.body || '');
+      var codes = (title.match(/[（(](\d{5})[）)]/g) || []).map(function (x) { return x.replace(/[^0-9]/g, ''); });
+      if (!codes.length) codes = (txt.match(/[（(](\d{5})[）)]/g) || []).map(function (x) { return x.replace(/[^0-9]/g, ''); });
+      if (!codes.length) return;
+      var f = _hfParseOffer(txt);
+      if (!(f.sponsor || f.price_cap)) return;
+      codes.forEach(function (c) {
+        if (!out[c] || Object.keys(f).length > Object.keys(out[c]).length) { out[c] = f; added++; }
+      });
+    });
+    return added;
+  }
+
+  function _hfCacheSave(out) {
+    try {
+      if (typeof localStorage !== 'undefined')
+        localStorage.setItem(HF_CACHE_KEY, JSON.stringify({ t: new Date().toISOString(), items: out }));
+    } catch (e) {}
+  }
+
+  function _hfCacheLoad() {
+    try {
+      if (typeof localStorage === 'undefined') return {};
+      var s = localStorage.getItem(HF_CACHE_KEY);
+      if (!s) return {};
+      var c = JSON.parse(s);
+      return (c && c.items) || {};
+    } catch (e) { return {}; }
+  }
+
+  async function fetchHfOffers(onLog) {
+    var out = {};
+    var reached = false;
+    for (var k = 0; k < HF_KWS.length; k++) {
+      var d = null;
+      for (var i = 0; i < 3; i++) {
+        try { d = await quamSearch(HF_KWS[k], 60); break; }
+        catch (e) { if (i === 2) d = null; else await sleep(1500 * (i + 1)); }
+      }
+      if (!d) { if (onLog) onLog('华富检索词「' + HF_KWS[k] + '」抓取失败'); continue; }
+      reached = true;
+      var n = _hfMergeInto(out, d.items);
+      if (onLog) onLog('华富检索词「' + HF_KWS[k] + '」命中 ' + n + ' 只（累计 ' + Object.keys(out).length + ' 只）');
+      if (k === 0 && Object.keys(out).length >= 10) break;
+    }
+    if (!reached) {
+      var c = _hfCacheLoad();
+      if (Object.keys(c).length && onLog) onLog('华富接口不可用，改用本地缓存快照 ' + Object.keys(c).length + ' 只');
+      return c;
+    }
+    if (Object.keys(out).length) _hfCacheSave(out);
+    return out;
+  }
+
   async function build(opts) {
     opts = opts || {};
     var days = opts.days || 45;
@@ -5159,6 +6359,18 @@ _RUNNER = r'''/*
       if (sp) { rec.offer.sponsor = sp; rec.sponsor_src = 'hist'; }
     });
 
+    // 华富财经《新股情報》「今起招股」稿：招股详情规整（保荐人/招股价/每手/基石/日期），
+    // 招股书封面保荐人为 logo、PDF 正则常抓不到，故在此作通用补全（随后锚点表会再覆盖已核实项）
+    try {
+      var _hfOff = await fetchHfOffers(onLog);
+      if (onLog) onLog('华富「今起招股」稿 ' + Object.keys(_hfOff).length + ' 只');
+      recs.forEach(function (rec) {
+        var hc = ('00000' + String(rec.code || '').replace(/\D/g, '')).slice(-5);
+        var hf = _hfOff[hc] || _hfOff[rec.code];
+        if (hf) applyHfFacts(rec, hf);
+      });
+    } catch (e) { if (onLog) onLog('华富今起招股稿失败：' + (e && e.message || e)); }
+
     // 权威锚点表：封面保荐人 / 基石专章 / 绿鞋 / 机制 / 国际配售倍数等 PDF 正文正则提取不到、
     // 但已据招股书·配发结果公告及公开报道核实的事实，在评分前强制回填，保证云端重跑不丢。
     recs.forEach(function (rec) {
@@ -5186,6 +6398,12 @@ _RUNNER = r'''/*
       if (f.lot != null) o.lot = f.lot;
       if (f.priceFloor != null) o.price_floor = f.priceFloor;
       else if (o.price_floor == null && rec.result && rec.result.range_floor != null) o.price_floor = rec.result.range_floor;
+      if (f.priceCap != null) o.price_cap = f.priceCap;
+      else if (o.price_cap == null && rec.result && rec.result.range_cap != null) o.price_cap = rec.result.range_cap;
+      if (f.offerShares != null) o.offer_shares = f.offerShares;
+      if (f.hkShares != null) o.hk_shares = f.hkShares;
+      if (f.startDate) o.start_date = f.startDate;
+      if (f.closeDate) o.close_date = f.closeDate;
       if (f.hkRatio != null) o.hk_ratio = f.hkRatio;
       else if (o.hk_ratio == null && o.hk_shares && o.offer_shares) o.hk_ratio = Math.round(o.hk_shares / o.offer_shares * 1000) / 10;
     });
@@ -5196,7 +6414,7 @@ _RUNNER = r'''/*
     catch (e) { onLog('孖展读取失败（不影响其余评分）：' + (e.message || e)); }
 
     // 做盘信号上下文
-    var ctx = { concByCode: {}, sponsorConcentration: {}, hypeByCode: {}, rumorByCode: {}, buzzByCode: {} };
+    var ctx = { concByCode: {}, sponsorConcentration: {}, hypeByCode: {}, rumorByCode: {}, buzzByCode: {}, discByCode: {} };
     try {
       onLog('读取港交所「股权高度集中」官方警示（近 ' + concDays + ' 天）…');
       var conc = await fetchConcentrationNotices(concDays, 400);
@@ -5206,6 +6424,9 @@ _RUNNER = r'''/*
       var rumP = fetchRumorMentions(onLog).then(function (r) { ctx.rumorByCode = r; }).catch(function (e) { onLog('公开提及抓取失败：' + e.message); });
       var buzzP = fetchEastmoneyBuzz(recs, onLog).then(function (b) { ctx.buzzByCode = b; }).catch(function (e) { onLog('东财舆情抓取失败：' + e.message); });
       await Promise.all([hypeP, rumP, buzzP]);
+      // 公开讨论 Top5（依赖 hypeByCode / buzzByCode 已就绪，单独兜底）
+      try { ctx.discByCode = await fetchDiscussions(recs, ctx, onLog); }
+      catch (e) { onLog('公开讨论 Top5 抓取失败（不影响其余）：' + (e.message || e)); ctx.discByCode = {}; }
 
       // 保荐人历史警示：用历史库 h（若页面已带）关联“保荐人 -> 被警示项目”
       if (opts.sponsorHistory) {
@@ -5249,6 +6470,8 @@ _RUNNER = r'''/*
       rec.verdict = vd[0]; rec.advice = vd[1];
       rec.status = statusOf(rec);
       try { rec.signals = buildSignals(rec, ctx); } catch (e) { rec.signals = { flag: 'none', items: [], count: 0 }; }
+      try { rec.discussions = (ctx.discByCode[String(rec.code||'').padStart(5,'0')] || []).slice(0, 5); } catch (e) { rec.discussions = []; }
+      try { rec.playbook = playbookTips(rec); } catch (e) { rec.playbook = []; }
     });
 
     recs.sort(function (a, b) {
@@ -5523,6 +6746,82 @@ _RUNNER = r'''/*
       "gs": true,
       "stab": null,
       "mechB": true
+    },
+    "03671": {
+      "sponsor": "中國國際金融香港證券有限公司（獨家）",
+      "cs": [
+        "建精東投（合肥國資）"
+      ],
+      "csRatio": 19.61,
+      "stars": [],
+      "gs": true,
+      "stab": "中國國際金融香港證券有限公司",
+      "mechB": false,
+      "hkMax": null,
+      "lot": 200,
+      "priceFloor": 16.20,
+      "priceCap": 16.20,
+      "startDate": "2026-12-21",
+      "closeDate": "2026-12-24",
+      "listingDate": "2026-12-30",
+      "sector": "工業機器人 · 具身智能"
+    },
+    "03917": {
+      "sponsor": "中信建投（國際）融資有限公司、平安證券（香港）資本有限公司（聯席）",
+      "cs": [],
+      "csRatio": null,
+      "stars": [],
+      "gs": false,
+      "stab": null,
+      "mechB": true,
+      "hkMax": null,
+      "lot": 500,
+      "priceFloor": 9.03,
+      "priceCap": 9.03,
+      "offerShares": 44684000,
+      "startDate": "2026-12-18",
+      "closeDate": "2026-12-23",
+      "listingDate": "2026-12-29",
+      "sector": "新能源·储能"
+    },
+    "06155": {
+      "sponsor": "農銀國際融資有限公司（獨家）",
+      "cs": [],
+      "csRatio": null,
+      "stars": [],
+      "gs": false,
+      "stab": null,
+      "mechB": false,
+      "hkMax": null,
+      "lot": 100,
+      "priceFloor": 38.88,
+      "priceCap": 38.88,
+      "offerShares": 11602500,
+      "hkShares": 580200,
+      "startDate": "2026-12-21",
+      "closeDate": "2026-12-24",
+      "listingDate": "2026-12-30",
+      "sector": "半導體 · 端側 AI 芯片"
+    },
+    "03257": {
+      "sponsor": "中國國際金融香港證券有限公司、浦銀國際融資有限公司（聯席）",
+      "cs": [
+        "香港道氏技術（A股 300409 全資子公司）"
+      ],
+      "csRatio": 16.67,
+      "stars": [],
+      "gs": true,
+      "stab": "中國國際金融香港證券有限公司",
+      "mechB": true,
+      "hkMax": null,
+      "lot": 100,
+      "priceFloor": 26.31,
+      "priceCap": 36.83,
+      "offerShares": 11403500,
+      "startDate": "2026-12-21",
+      "closeDate": "2026-12-24",
+      "listingDate": "2026-12-30",
+      "sector": "智能測控裝備"
     }
   };
 
@@ -5559,7 +6858,13 @@ _RUNNER = r'''/*
     '07672': { final_price:8.88, oversub:'9.84倍', lottery:'', phillip:'10.06', phillip_chg:13.29, futu:'10.15', futu_chg:14.30,
       grey_note:'辉立收 10.06（+13.3%）、富途收 10.15（+14.3%）；分系统收盘据阿斯达克 11/09 报道。' },
     '09917': { final_price:231.00, oversub:'2.11倍', lottery:'', phillip:'221.20', phillip_chg:-4.24, futu:'221.00', futu_chg:-4.33,
-      grey_note:'富途收 221.00（-4.33%）；辉立盘中平开 231、每手 25 股账面蚀 245 港元，据此推算收盘约 221.20。' }
+      grey_note:'富途收 221.00（-4.33%）；辉立盘中平开 231、每手 25 股账面蚀 245 港元，据此推算收盘约 221.20。' },
+    '06800': { final_price:218.00, oversub:'713.91倍', lottery:'0.29%', phillip:'275.20', phillip_chg:26.24, futu:'274.00', futu_chg:25.69,
+      grey_note:'辉立收 275.20（+26.2%）、富途收 274.00（+25.7%）；分系统收盘据阿斯达克 12/17 报道。一手中签率 0.29%（约 4.6 万人申购，认购 1200 手方稳获 1 手）。' },
+    '07682': { final_price:1.32, oversub:'3008.28倍', lottery:'1.00%', phillip:'1.24', phillip_chg:-6.06, futu:'1.26', futu_chg:-4.55,
+      grey_note:'辉立收 1.24（-6.06%）、富途收 1.26（-4.55%）；分系统收盘据阿斯达克 12/15 报道。一手中签率 1.00%（78,473 人申购，机制B无回拨，认购 4000 手稳中 1 手）。' },
+    '02437': { final_price:11.00, oversub:'293.80倍', lottery:'', phillip:'10.82', phillip_chg:-1.64, futu:'10.82', futu_chg:-1.64,
+      grey_note:'辉立、富途两套暗盘均收 10.82（-1.64%）；分系统收盘据观点网/经济通 12/14 报道。' }
   };
   // 延迟/终止上市：招股结束后因市况暂缓、未挂牌（无暗盘、不计入打分与当期清单）。
   var POSTPONED = { '00054': 1 };
@@ -5656,8 +6961,7 @@ _RUNNER = r'''/*
     searchUrl: searchUrl,
     statusOf: statusOf
   };
-});
-'''
+});'''
 
 
 
@@ -5759,6 +7063,21 @@ GREY_MANUAL = {
         "phillip": "221.20", "phillip_chg": -4.24, "futu": "221.00", "futu_chg": -4.33,
         "grey_note": "富途收 221.00（-4.33%）；辉立盘中平开 231、每手 25 股账面蚀 245 港元，据此推算收盘约 221.20。",
     },
+    "06800": {  # 晶存科技：定价 218.00（近下限）；12/17 暗盘两套均大涨
+        "final_price": 218.00, "oversub": "713.91倍", "lottery": "0.29%",
+        "phillip": "275.20", "phillip_chg": 26.24, "futu": "274.00", "futu_chg": 25.69,
+        "grey_note": "辉立收 275.20（+26.2%）、富途收 274.00（+25.7%）；分系统收盘据阿斯达克 12/17 报道。一手中签率 0.29%（约 4.6 万人申购，认购 1200 手方稳获 1 手）。",
+    },
+    "07682": {  # 保濟元和ＴＣＭ：定价 1.32（区间中位数偏下）；12/15 暗盘破发
+        "final_price": 1.32, "oversub": "3008.28倍", "lottery": "1.00%",
+        "phillip": "1.24", "phillip_chg": -6.06, "futu": "1.26", "futu_chg": -4.55,
+        "grey_note": "辉立收 1.24（-6.06%）、富途收 1.26（-4.55%）；分系统收盘据阿斯达克 12/15 报道。一手中签率 1.00%（78,473 人申购，机制B无回拨，认购 4000 手稳中 1 手）。",
+    },
+    "02437": {  # 坦博爾：定价 11.00（上限）；12/14 暗盘小幅破发
+        "final_price": 11.00, "oversub": "293.80倍", "lottery": "",
+        "phillip": "10.82", "phillip_chg": -1.64, "futu": "10.82", "futu_chg": -1.64,
+        "grey_note": "辉立、富途两套暗盘均收 10.82（-1.64%）；分系统收盘据观点网/经济通 12/14 报道。",
+    },
 }
 
 # 延迟/终止上市：招股结束后因市况暂缓、未挂牌（无暗盘、不计入打分与当期清单）。
@@ -5796,7 +7115,7 @@ def enrich_grey(data, fetched, recent_days=120):
         c = str(it.get("symbol") or "").zfill(5)
         if c:
             by_code[c] = it
-    today = datetime.date.today()
+    today = _bj_today()
     items = []
     for s in data.get("stocks", []):
         code = str(s.get("code") or "").zfill(5)
@@ -5835,7 +7154,7 @@ def enrich_grey(data, fetched, recent_days=120):
         })
     items.sort(key=lambda x: x["grey_date"], reverse=True)
     return {
-        "generated_at": datetime.datetime.now().strftime("%Y-%m-%d %H:%M"),
+        "generated_at": _bj_now(),
         "source": "阿斯达克财经网 · 新股暗盘 ＋ 港交所配发结果 ＋ 公开暗盘报道（分系统）",
         "source_url": GREY_URL,
         "session": "暗盘交易时段 16:15–18:30（半日市 14:15–16:30）",
@@ -5978,7 +7297,7 @@ def merge_prev_history(out_dir, prev):
     for x in valid:
         if x.get("listing"):
             by_month.setdefault(x["listing"][:7], []).append(x)
-    new["generated_at"] = datetime.datetime.now().strftime("%Y-%m-%d %H:%M")
+    new["generated_at"] = _bj_now()
     new["window"] = {"from": (valid[-1]["listing"] if valid else None),
                      "to": (valid[0]["listing"] if valid else None),
                      "months": w.get("months", 14), "n": len(items), "n_valid": len(valid)}
@@ -5997,6 +7316,70 @@ def merge_prev_history(out_dir, prev):
     json.dump(new, open(hp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print("[merge] 补全字段 %d 处，补回条目 %d 只；样本 %d，有效 %d，保荐人覆盖 %d/%d"
           % (filled, readd, len(items), len(valid), meta["covered"], meta["total"]))
+
+
+def increment_history_from_data(data):
+    """每日增量：把在售数据包里已上市、已公布配发结果但历史库尚未收录的标的补进去（轻量、不抓K线）。
+    首日涨跌(fo/fc/hi/lo)留空，不计入胜率统计(valid 要求 fc 非空)，周日全量重建时再补行情并覆盖。"""
+    hp = os.path.join(os.path.dirname(os.path.abspath(__file__)), "hk_ipo_history.json")
+    if not os.path.exists(hp):
+        return 0
+    try:
+        hist = json.load(open(hp, encoding="utf-8"))
+    except Exception:
+        return 0
+    have = {str(x.get("code")).zfill(5) for x in hist.get("items", [])}
+    added = 0
+    for s in data.get("stocks", []):
+        c = str(s.get("code", "")).zfill(5)
+        o = s.get("offer") or {}
+        r = s.get("result") or {}
+        if c in have:
+            continue
+        if s.get("status") not in ("已上市", "延迟上市"):
+            continue
+        if not r.get("final_price"):
+            continue
+        issue = _ff(r.get("final_price")) or _ff(o.get("price_cap"))
+        pmin = _ff(o.get("price_floor"))
+        pmax = _ff(o.get("price_cap"))
+        lot = o.get("lot")
+        shares = _ff(o.get("offer_shares"))
+        rng = round((pmax - pmin) / pmin * 100, 2) if (pmin and pmax and pmax > pmin) else None
+        sp = (o.get("sponsor") or "").strip()
+        item = {
+            "code": c,
+            "name": s.get("name") or o.get("company") or "",
+            "listing": (o.get("listing_date") or None),
+            "issue": round(issue, 3) if issue else None,
+            "pmin": pmin, "pmax": pmax, "rng": rng,
+            "lot": lot,
+            "entry": round(lot * issue * 1.01008, 0) if (lot and issue) else None,
+            "shares": shares,
+            "funds": (s.get("funds_hkd") or (round(issue * shares, 0) if (issue and shares) else None)),
+            "gs": bool(o.get("greenshoe")), "cs": bool(o.get("cornerstone")),
+            "mb": bool(o.get("mechanism_b")), "old": bool(o.get("has_oldshares")),
+            "stab": bool(o.get("stabilizing")),
+            "sp": sp, "tier": (eng.sponsor_tier(sp) if sp else ""),
+            "fo": None, "fc": None, "hi": None, "lo": None,
+            "latest": None, "diff": None,
+            "sub": (_ff(r.get("hk_oversub")) if r else None),
+            "win": None,
+            "mktcap": (round(_ff(r.get("total_shares")) * issue, 0)
+                       if (_ff(r.get("total_shares")) and issue) else None),
+            "_inc": True,
+        }
+        hist.setdefault("items", []).append(item)
+        have.add(c)
+        added += 1
+    if added:
+        hist["items"].sort(key=lambda x: (x.get("listing") or ""), reverse=True)
+        hist["generated_at"] = _bj_now()
+        w = hist.get("window") or {}
+        w["n"] = len(hist["items"])
+        hist["window"] = w
+        json.dump(hist, open(hp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    return added
 
 
 def main(days=45, hist_months=0):
@@ -6021,6 +7404,13 @@ def main(days=45, hist_months=0):
             merge_prev_history(out_dir, prev_hist)
         except Exception as e:
             print("历史库合并失败：%r（保留重建结果）" % e)
+    # 每日增量回填：把已配发但历史库未收录的新上市股补进样本（首日行情留待周日全量补）
+    try:
+        _added = increment_history_from_data(data)
+        if _added:
+            print("历史库增量回填 %d 只（首日行情待周日全量补）" % _added)
+    except Exception as e:
+        print("历史库增量回填失败：%r（沿用已有历史库）" % e)
     hist = {}
     if os.path.exists(hp):
         with open(hp, encoding="utf-8") as f:
