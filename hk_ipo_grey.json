@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-25 07:44",
+ "generated_at": "2026-12-26 07:40",
  "source": "阿斯达克财经网 · 新股暗盘 ＋ 港交所配发结果 ＋ 公开暗盘报道（分系统）",
  "source_url": "https://www.aastocks.com/sc/stocks/market/ipo/greymarket.aspx",
  "session": "暗盘交易时段 16:15–18:30（半日市 14:15–16:30）",
@@ -105,7 +105,7 @@
    "symbol": "06678",
    "code": "06678.HK",
    "name": "芯天下",
-   "industry": "",
+   "industry": "半导体产品及设备",
    "final_price": null,
    "oversub": "",
    "lottery": "",
@@ -352,24 +352,6 @@
    "futu": "12.95",
    "futu_chg": 30.81,
    "grey_note": "辉立收 13.10（+32.32%）、富途收 12.95（+30.8%）；分系统收盘据公开报道。"
-  },
-  {
-   "symbol": "02206",
-   "code": "02206.HK",
-   "name": "新荷花",
-   "industry": "",
-   "final_price": 40.2,
-   "oversub": "2190.99倍",
-   "lottery": "",
-   "steady": "",
-   "grey_date": "2026-11-10",
-   "listing_date": "2026-11-11",
-   "grey_status": "已收暗盘",
-   "phillip": "49.54",
-   "phillip_chg": 23.23,
-   "futu": "50.55",
-   "futu_chg": 25.75,
-   "grey_note": "辉立收 49.54（+23.2%）、富途收 50.55（+25.7%）；分系统收盘据阿斯达克 11/10 报道。"
   }
  ]
 }
