@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-26 07:40",
+ "generated_at": "2026-12-27 07:38",
  "source": "阿斯达克财经网 · 新股暗盘 ＋ 港交所配发结果 ＋ 公开暗盘报道（分系统）",
  "source_url": "https://www.aastocks.com/sc/stocks/market/ipo/greymarket.aspx",
  "session": "暗盘交易时段 16:15–18:30（半日市 14:15–16:30）",
@@ -316,42 +316,6 @@
    "futu": "26.00",
    "futu_chg": 4.42,
    "grey_note": "辉立收 27.00（+8.43%）、富途收 26.00（+4.42%）；华富财经/阿斯达克 11/12 报道。"
-  },
-  {
-   "symbol": "02681",
-   "code": "02681.HK",
-   "name": "宏芯宇",
-   "industry": "半导体 · 存储器",
-   "final_price": 72.83,
-   "oversub": "2.37倍",
-   "lottery": "100%",
-   "steady": "",
-   "grey_date": "2026-11-11",
-   "listing_date": "2026-11-12",
-   "grey_status": "已收暗盘",
-   "phillip": "72.25",
-   "phillip_chg": -0.8,
-   "futu": null,
-   "futu_chg": null,
-   "grey_note": "辉立收 72.25（-0.80%）；富途分系统收盘价公开渠道未单独披露（盘中一度高开 5.7% 报 77 元后回落），保持「未披露」，不以其他系统口径代替。一手中签率 100%（4,625 份申请，机制B无回拨）。"
-  },
-  {
-   "symbol": "02065",
-   "code": "02065.HK",
-   "name": "一微科技",
-   "industry": "",
-   "final_price": 9.9,
-   "oversub": "13.95倍",
-   "lottery": "",
-   "steady": "",
-   "grey_date": "2026-11-11",
-   "listing_date": "2026-11-12",
-   "grey_status": "已收暗盘",
-   "phillip": "13.10",
-   "phillip_chg": 32.32,
-   "futu": "12.95",
-   "futu_chg": 30.81,
-   "grey_note": "辉立收 13.10（+32.32%）、富途收 12.95（+30.8%）；分系统收盘据公开报道。"
   }
  ]
 }
