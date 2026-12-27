@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-27 07:38",
+ "generated_at": "2026-12-28 05:38",
  "source": "阿斯达克财经网 · 新股暗盘 ＋ 港交所配发结果 ＋ 公开暗盘报道（分系统）",
  "source_url": "https://www.aastocks.com/sc/stocks/market/ipo/greymarket.aspx",
  "session": "暗盘交易时段 16:15–18:30（半日市 14:15–16:30）",
@@ -130,7 +130,7 @@
    "steady": "",
    "grey_date": "2026-12-28",
    "listing_date": "2026-12-29",
-   "grey_status": "待暗盘",
+   "grey_status": "今日暗盘",
    "phillip": null,
    "phillip_chg": null,
    "futu": null,
@@ -141,14 +141,14 @@
    "symbol": "09875",
    "code": "09875.HK",
    "name": "瑤芯微",
-   "industry": "半导体产品及设备",
+   "industry": "",
    "final_price": null,
    "oversub": "",
    "lottery": "",
    "steady": "",
    "grey_date": "2026-12-28",
    "listing_date": "2026-12-29",
-   "grey_status": "待暗盘",
+   "grey_status": "今日暗盘",
    "phillip": null,
    "phillip_chg": null,
    "futu": null,
@@ -298,24 +298,6 @@
    "futu": "51.35",
    "futu_chg": -1.25,
    "grey_note": "辉立收 49.32（-5.15%）、富途收 51.35（-1.25%）；次日 11/24 上市首日破发。"
-  },
-  {
-   "symbol": "06935",
-   "code": "06935.HK",
-   "name": "國星宇航",
-   "industry": "",
-   "final_price": 24.9,
-   "oversub": "3.43倍",
-   "lottery": "",
-   "steady": "",
-   "grey_date": "2026-11-12",
-   "listing_date": "2026-11-13",
-   "grey_status": "已收暗盘",
-   "phillip": "27.00",
-   "phillip_chg": 8.43,
-   "futu": "26.00",
-   "futu_chg": 4.42,
-   "grey_note": "辉立收 27.00（+8.43%）、富途收 26.00（+4.42%）；华富财经/阿斯达克 11/12 报道。"
   }
  ]
 }
